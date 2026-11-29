@@ -610,8 +610,9 @@ namespace MosquitoSim
             bool images = ch.CaptureImages && m_Area.cameras != null;
             bool mark = (m_P.MarkMosquito || m_P.TopView) && images;
             if (images && m_P.TopView) // only the image condition gets this line (the images are not sent without images)
-                instruction = instruction.Replace("[출력]", "이미지: 1) 모기 시점, 2) 위에서 내려다본 방(빨간 M = 모기, 흰 H = 사람 머리, " +
-                    "노란 P = 후보 지점, 두꺼운 선 = 벽·칸막이, 덩어리 = 가구).\n[출력]");
+                instruction = instruction.Replace("[출력]", "이미지: 1) 모기 시점(하늘색 S = 피부, 노란 P = 후보 지점), 2) 위에서 내려다본 방, 위쪽이 북쪽" +
+                    "(빨간 M = 모기, 흰 H = 사람 머리, 노란 P = 후보 지점, 방 가장자리와 방 안의 회색 선 = 벽과 칸막이, " +
+                    "그 밖의 물체 = 가구).\n[출력]");
             else if (mark)
                 instruction = instruction.Replace("[출력]", "이미지: 방 전경 4장에 모기의 현재 위치가 빨간 M으로 표시되어 있다.\n[출력]");
             j.Key("instruction").Value(instruction);
