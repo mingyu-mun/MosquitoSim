@@ -68,9 +68,12 @@ class Writer:
         # the full attention matrix
         self.be = TransformersBackend(model, attn="sdpa")
 
-    def __call__(self, system: str, user: str, max_new_tokens: int) -> str:
+    def __call__(self, system: str, user, max_new_tokens: int) -> str:
+        """user: text, or a list of text strings and {"type": "image", "image": path} parts in order."""
+        parts = [user] if isinstance(user, str) else user
+        content = [p if isinstance(p, dict) else {"type": "text", "text": p} for p in parts]
         msgs = [{"role": "system", "content": [{"type": "text", "text": system}]},
-                {"role": "user", "content": [{"type": "text", "text": user}]}]
+                {"role": "user", "content": content}]
         be = self.be
         inputs = be.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True,
                                                   return_tensors="pt").to(be.net.device)

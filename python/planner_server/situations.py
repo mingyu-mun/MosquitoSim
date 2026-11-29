@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import collections
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 SUBGOALS = ("APPROACH", "HIDE", "MOVE_TO", "EVADE")
@@ -37,11 +37,17 @@ def canonical(tags) -> str:
     return " + ".join(t for t in TAG_ORDER if t in set(tags))
 
 
+GOOD_AFTER = {"경계 끝까지 무사", "지시 달성", "에피소드 끝: 흡혈 성공"}
+BAD_AFTER = {"손 움직임", "경계 시작", "지시 시간 초과", "숨은 곳에서 경계 지속", "에피소드 끝: 잡힘",
+             "에피소드 끝: 90초 시간 초과"}
+
 # Words for situations and targets that map to what the planner reads in its own instruction
 SITUATION_WORDS = ("에피소드 시작, 평온, 경계 시작, 경계 중, 경계 끝, 손이 움직임, 지시 시간 초과, 지시 달성, 착지 중(흡혈 중), "
-                   "숨은 곳에서 경계 지속, 착지 실패로 표시된 피부, 사람이 걷는 중")
+                   "숨은 곳에서 경계 지속, 착지 실패로 표시된 피부, 사람이 걷는 중, "
+                   "이미지로 판단하는 말: 사람이 모기 쪽을 봄 / 다른 쪽을 봄")
 TARGET_WORDS = ("피부: 부위 이름(머리, 왼팔, 오른팔, 왼쪽 종아리, 오른쪽 종아리), 가장 가까운 피부, 착지 실패로 표시되지 않은 피부. "
-                "후보 지점: 높은 곳 / 낮은 곳, 머리에서 먼 편 / 가까운 편, 모기에서 가까운 편 / 먼 편, 지금 숨은 곳 / 다른 곳")
+                "후보 지점: 높은 곳 / 낮은 곳, 머리에서 먼 편 / 가까운 편, 모기에서 가까운 편 / 먼 편, 지금 숨은 곳 / 다른 곳. "
+                "이미지로 판단하는 말: 사람 시야 밖 / 시야 안, 가구 뒤, 사람 등 뒤 쪽")
 
 _RE_SKIN = re.compile(r"(S\d) ([^,\d]+?) ([\d.]+)m(\(착지 실패\))?")
 _RE_CAND = re.compile(r"(P\d+) ([\d.]+)m / ([\d.]+)m / ([\d.]+)m(\(지금 숨은 곳\))?")
@@ -165,6 +171,14 @@ class Decision:
     after_s: float
     caught_10s: bool
     result: str           # episode result
+    images: List[str] = field(default_factory=list)   # what the planner saw (mosquito view, overviews)
+    sim_time: float = 0.0
+
+    def good(self) -> Optional[bool]:
+        """Did the decision end well right after? None when the next event says little either way."""
+        if self.caught_10s or self.after in BAD_AFTER:
+            return False
+        return True if self.after in GOOD_AFTER else None
 
 
 def collect(episodes: Dict[str, dict], decisions: Dict[str, List[dict]], skip=()) -> Dict[str, List[Decision]]:
@@ -188,7 +202,7 @@ def collect(episodes: Dict[str, dict], decisions: Dict[str, List[dict]], skip=()
             out[key].append(Decision(short, key, sg, describe_action(cmd, v), target_attrs(cmd, v),
                                      state_of(d.get("instruction") or ""), lab, dt,
                                      e.get("caught") == "True" and end - _f(d.get("sim_time")) <= 10.0,
-                                     episode_result(e)))
+                                     episode_result(e), list(d.get("images") or []), _f(d.get("sim_time"))))
     return dict(out)
 
 
@@ -223,3 +237,25 @@ def table(key: str, rows: List[Decision], samples: int = 2, min_attr: int = 3) -
         for r in sorted(rs, key=lambda r: r.episode)[:samples]:
             lines.append(f"- {r.episode}: {r.state} → {r.action} → {r.after_s:.1f}초 뒤 {r.after} | 에피소드: {r.result}")
     return "\n".join(lines)
+
+
+def contrast(rows: List[Decision], have_image=None) -> Optional[Tuple[Decision, Decision]]:
+    """A decision that ended well and one that ended badly, with the same subgoal in the same situation (the
+    subgoal tried most often that has both), so the planner's images of the two can be compared."""
+    have_image = have_image or (lambda d: bool(d.images))
+    by = collections.defaultdict(list)
+    for r in rows:
+        if r.subgoal in SUBGOALS and have_image(r):
+            by[r.subgoal].append(r)
+    for sg, rs in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        rs = sorted(rs, key=lambda r: (r.episode, r.sim_time))
+        # the clearest cases first: a calm-down or a meal over merely arriving; a hand, a catch or a lost
+        # instruction over the clock simply running out
+        good = sorted((r for r in rs if r.good() is True), key=lambda r: r.after == "지시 달성")
+        order = {"에피소드 끝: 잡힘": 0, "손 움직임": 0, "경계 시작": 1, "숨은 곳에서 경계 지속": 1,
+                 "지시 시간 초과": 2, "에피소드 끝: 90초 시간 초과": 3}
+        bad = sorted((r for r in rs if r.good() is False), key=lambda r: (0 if r.caught_10s else order.get(r.after, 2)))
+        good, bad = (good[0] if good else None), (bad[0] if bad else None)
+        if good and bad:
+            return good, bad
+    return None

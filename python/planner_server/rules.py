@@ -122,6 +122,10 @@ PLANNER = (
     "이동. EVADE: 다가오는 손에서 멀어짐.\n"
     "[사람] 모기 소리를 들으면 경계하며 둘러보고, 모기를 보면 손으로 친다. 경계는 몇 초 뒤 풀리지만 모기가 계속 보이면 "
     "이어질 수 있다.")
+IMAGE_NOTE = ("[예시 이미지] 아래는 위 상황들에서 같은 행동이 좋게 끝난 결정과 나쁘게 끝난 결정이다. 이미지는 그 결정 때 "
+              "플래너가 본 방 전경(방 모서리 두 곳)이다. 빨간 M은 모기, 하늘색 S는 피부, 노란 P는 후보 지점이다. 사람이 "
+              "어느 쪽을 보는지, 모기나 후보 지점이 가구에 가려지는지 두 예를 비교한다. 번호는 방마다 다르므로 규칙에는 "
+              "번호 대신 보이는 차이(사람 시야 밖, 가구 뒤 등)를 쓴다.")
 AFTER_NOTE = ("[표 읽는 법] '직후 사건'은 그 결정 다음에 일어난 일이다. 손 움직임·잡힘은 위험, 경계 끝까지 무사·흡혈 "
               "성공은 좋음, 경계 시작은 사람이 모기를 알아챔, 지시 달성은 지시대로 도착함, 지시 시간 초과는 8초 안에 "
               "못 가서 시간을 잃음. '10초 안에 잡힘'은 그 결정 뒤 10초 안에 잡힌 수다.")
@@ -130,6 +134,7 @@ ASK = """[쓰는 법]
 - 상황에 쓸 말: {situation_words}.
 - 대상에 쓸 말: {target_words}.
 - 피부·후보 번호(S1, P3)와 거리·시각·횟수 숫자는 쓰지 않는다(방마다 다르다).
+- 예시 이미지에서 좋게 끝난 예와 나쁘게 끝난 예의 차이가 보이면, 그 차이를 규칙의 조건이나 대상으로 쓴다.
 - 점수가 나빠진 시도의 규칙은 지우거나 고친다. 좋았던 시도의 규칙은 지킨다. 표에서 반복되며 시간을 잃는 행동이 보이면, 그만두고 다른 행동으로 바꾸는 조건을 규칙에 넣는다.
 - 지난 시도와 똑같은 규칙 목록은 쓰지 않는다.
 JSON 하나만 출력한다:
@@ -167,9 +172,23 @@ def change_table(base: Dict[str, list], new: Dict[str, list], top: int = 8) -> s
     return "\n".join(lines)
 
 
-def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 3) -> Tuple[str, dict]:
+def pick_images(paths: List[str], n: int = 2) -> List[str]:
+    """Two room overviews from opposite corners (overview0, overview2), else the first overviews."""
+    ov = [p for p in paths if "overview" in Path(p).name]
+    pref = [p for p in ov if Path(p).stem.endswith(("overview0", "overview2"))]
+    return (pref + [p for p in ov if p not in pref])[:n]
+
+
+def as_text(parts) -> str:
+    return "".join(p if isinstance(p, str) else f"\n<이미지: {p['image']}>\n" for p in parts)
+
+
+def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 3, images: bool = True,
+                 n_images: int = 2, exists=None) -> Tuple[list, dict]:
     """Every attempt with its score; how the latest run changed against a reference run (the best attempt, or
-    the one before when the latest is the best); the latest run's situation tables."""
+    the one before when the latest is the best); the latest run's situation tables; per situation, the planner's
+    images of one decision that ended well and one that ended badly. Returns text and image parts."""
+    exists = exists or (lambda p: Path(p).exists())
     atts = hist["attempts"]
     best = max(atts, key=rank)
     latest = atts[-1]
@@ -177,7 +196,7 @@ def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 3
     parts = [PLANNER, "", "[지난 시도: 점수 낮은 순]"]
     parts += [attempt_text(a) for a in sorted(atts, key=rank)]
     parts += ["", f"가장 좋은 시도: {best['id']}. 가장 최근 시도: {latest['id']}."]
-    meta = {"best": best["id"], "latest": latest["id"], "reference": ref["id"] if ref else None}
+    meta = {"best": best["id"], "latest": latest["id"], "reference": ref["id"] if ref else None, "images": []}
     el, dl = load(Path(latest["run"]))
     gl = S.collect(el, dl)
     if ref is not None:
@@ -191,10 +210,30 @@ def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 3
         er, dr = load(Path(ref["run"]))
         parts += ["", f"[상황별 행동 변화: {ref['id']} → {latest['id']}]", change_table(S.collect(er, dr), gl, top=6)]
     parts += ["", AFTER_NOTE, "", f"[가장 최근 시도 {latest['id']}의 상황별 집계]"]
-    for k, rows in sorted(gl.items(), key=lambda kv: -len(kv[1]))[:top_situations]:
+    top = sorted(gl.items(), key=lambda kv: -len(kv[1]))[:top_situations]
+    for k, rows in top:
         parts += [S.table(k, rows, samples=1, min_attr=8), ""]
-    parts.append(ASK.format(max_rules=max_rules, situation_words=S.SITUATION_WORDS, target_words=S.TARGET_WORDS))
-    return "\n".join(parts), meta
+    text = ["\n".join(parts)]
+    if images:
+        shown = []
+        for k, rows in top:
+            pair = S.contrast(rows, have_image=lambda d: len([p for p in pick_images(d.images, n_images)
+                                                              if exists(p)]) == n_images)
+            if not pair:
+                continue
+            for tag, d in (("좋게 끝남", pair[0]), ("나쁘게 끝남", pair[1])):
+                imgs = pick_images(d.images, n_images)
+                shown.append({"situation": k, "episode": d.episode, "sim_time": d.sim_time, "tag": tag,
+                              "action": d.action, "after": d.after, "images": imgs})
+                text.append(f"\n[{k}] {tag}: {d.episode} {d.sim_time:.1f}초, {d.state} → {d.action} → "
+                            f"{d.after_s:.1f}초 뒤 {d.after}\n")
+                text += [{"type": "image", "image": p} for p in imgs]
+        if shown:
+            text.insert(1, "\n\n" + IMAGE_NOTE + "\n")
+        meta["images"] = shown
+    text.append("\n\n" + ASK.format(max_rules=max_rules, situation_words=S.SITUATION_WORDS,
+                                      target_words=S.TARGET_WORDS))
+    return text, meta
 
 
 def check(obj: Optional[dict], hist: dict, max_rules: int) -> Tuple[List[str], List[str]]:
@@ -243,8 +282,9 @@ def cmd_write(args) -> int:
         return 1
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    prompt, meta = build_prompt(hist, args.max_rules)
-    (out / "prompt.txt").write_text(SYSTEM + "\n\n" + prompt + "\n", encoding="utf-8")
+    prompt, meta = build_prompt(hist, args.max_rules, images=not args.no_images)
+    (out / "prompt.txt").write_text(SYSTEM + "\n\n" + as_text(prompt) + "\n", encoding="utf-8")
+    print(f"prompt: {len(as_text(prompt))} chars, {len(meta['images'])} example decisions with images", flush=True)
     write = runs.Writer(args.model)
     tries = []
     user = prompt
@@ -258,7 +298,7 @@ def cmd_write(args) -> int:
         print(f"try {i + 1}: {len(rules)} rules, problems: {bad or '-'} ({time.time() - t0:.0f} s)", flush=True)
         if not bad:
             break
-        user = (prompt + "\n\n[직전 답의 문제] " + "; ".join(bad) + "\n위 문제를 고쳐 JSON 하나만 다시 출력한다.")
+        user = prompt + ["\n\n[직전 답의 문제] " + "; ".join(bad) + "\n위 문제를 고쳐 JSON 하나만 다시 출력한다."]
     (out / "answer.json").write_text(json.dumps({**meta, "tries": tries}, ensure_ascii=False, indent=2),
                                      encoding="utf-8")
     if not rules:
@@ -285,6 +325,7 @@ def main() -> int:
     w.add_argument("--max-rules", type=int, default=MAX_RULES)
     w.add_argument("--max-new-tokens", type=int, default=700)
     w.add_argument("--tries", type=int, default=3)
+    w.add_argument("--no-images", action="store_true", help="text only (no example images)")
     args = ap.parse_args()
     return cmd_record(args) if args.cmd == "record" else cmd_write(args)
 
