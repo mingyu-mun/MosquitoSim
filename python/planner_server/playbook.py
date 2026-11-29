@@ -332,6 +332,10 @@ def resolve(pb: Playbook, situations, agree: float, log: List[str], notes: Optio
         else:
             win, share = decide(acts, agree, pruned)
             content = acts[win]["content"] if win else ""
+            if win and format_problem("strategies", content):   # evidence from before the format rule (11/29)
+                log.append(head + f"보류: {win} {share:.0%}이지만 근거 문장이 형식 위반 "
+                                  f"({format_problem('strategies', content)})")
+                continue
             src = acts[win]["episodes"][0] if win else ""
             why = f"에피소드 제안 {share:.0%}"
             if not win:
