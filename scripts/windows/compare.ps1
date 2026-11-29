@@ -14,7 +14,9 @@ param(
   [string]$Params = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1",
   [string]$Unity = "$env:USERPROFILE\Documents\MosquitoSim\Source\repos\MosquitoSim\unity",
   [int]$Timeout = 3600,
-  [int]$ImageSize = 448
+  [int]$ImageSize = 448,
+  # playbook.json the planner server appends to its system prompt (11/29); "" = no memory
+  [string]$Playbook = ""
 )
 $ErrorActionPreference = "Continue"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -32,7 +34,7 @@ $PyEval = Join-Path $Root ".venv\Scripts\python.exe"
 $PolicyPath = Join-Path $Root $Policy
 $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
-Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px"
+Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  playbook [$Playbook]"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
 
 $GpuCsv = Join-Path $Out "gpu.csv"
@@ -41,10 +43,16 @@ $GpuProc = Start-Process -FilePath "nvidia-smi" -WindowStyle Hidden -PassThru `
 $Server = $null
 
 foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+  if ($cond -like "vlm*" -and (Health)) { Say "WARNING: a planner server was already running; its playbook may differ: $((Health) | ConvertTo-Json -Compress)" }
   if ($cond -like "vlm*" -and -not (Health)) {
-    $Server = Start-Process -FilePath $PyPlan -WindowStyle Minimized -PassThru `
-      -ArgumentList @("-u", "`"$Root\python\planner_server\server.py`"", "--backend", "transformers",
-                      "--model", "`"$Root\models\Qwen3-VL-4B-Instruct`"", "--warmup", "2") `
+    $sargs = @("-u", "`"$Root\python\planner_server\server.py`"", "--backend", "transformers",
+               "--model", "`"$Root\models\Qwen3-VL-4B-Instruct`"", "--warmup", "2")
+    if ($Playbook) {
+      if (-not (Test-Path $Playbook)) { Say "MISSING playbook: $Playbook"; break }
+      $sargs += @("--playbook", "`"$((Resolve-Path $Playbook).Path)`"")
+      Copy-Item $Playbook (Join-Path $Out "playbook_used.json")
+    }
+    $Server = Start-Process -FilePath $PyPlan -WindowStyle Minimized -PassThru -ArgumentList $sargs `
       -RedirectStandardOutput (Join-Path $Out "server_out.txt") -RedirectStandardError (Join-Path $Out "server_err.txt")
     $t = 0; while (-not (Health) -and $t -lt 300 -and -not $Server.HasExited) { Start-Sleep 2; $t += 2 }
     if (-not (Health)) { Say "FAILED: planner server did not come up (server_err.txt)"; break }

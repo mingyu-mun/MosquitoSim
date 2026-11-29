@@ -18,6 +18,19 @@ SYSTEM_PROMPT = (
 
 NOIMG_NOTE = "이미지는 주어지지 않는다. 글로 된 상황만 보고 고른다."
 
+# 11/29: playbook (lessons from earlier runs) appended to the system prompt; empty = no memory.
+PLAYBOOK_HEADER = "[플레이북: 지난 실험에서 정리한 규칙. 지금 상황에 맞는 항목만 따른다]"
+_playbook = ""
+
+
+def set_playbook(text: str) -> None:
+    global _playbook
+    _playbook = (text or "").strip()
+
+
+def system_prompt() -> str:
+    return SYSTEM_PROMPT + ("\n\n" + PLAYBOOK_HEADER + "\n" + _playbook if _playbook else "")
+
 MAX_NEW_TOKENS = 32
 
 
@@ -32,6 +45,6 @@ def chat_messages(instruction: str, image_paths: Sequence[str], use_images: bool
         content.extend({"type": "image", "image": p} for p in image_paths)
     content.append({"type": "text", "text": user_text(instruction, use_images)})
     return [
-        {"role": "system", "content": [{"type": "text", "text": SYSTEM_PROMPT}]},
+        {"role": "system", "content": [{"type": "text", "text": system_prompt()}]},
         {"role": "user", "content": content},
     ]

@@ -28,6 +28,7 @@ from backends import make_backend  # noqa: E402
 
 class PlannerHandler(BaseHTTPRequestHandler):
     backend = None
+    playbook_info = None
     lock = threading.Lock()
 
     def log_message(self, fmt, *args):  # quiet
@@ -43,7 +44,8 @@ class PlannerHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self._send(200, {"ok": True, "backend": self.backend.name, "model": self.backend.model})
+            self._send(200, {"ok": True, "backend": self.backend.name, "model": self.backend.model,
+                             "playbook": self.playbook_info})
         else:
             self._send(404, {"error": "not found"})
 
@@ -81,7 +83,24 @@ def main() -> int:
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8008)
+    ap.add_argument("--playbook", default=None,
+                    help="playbook.json (or a text file) appended to the system prompt (11/29); omit for no memory")
+    ap.add_argument("--playbook-top", type=int, default=0, help="keep the best N bullets (0 = all)")
     args = ap.parse_args()
+
+    if args.playbook:
+        from mosquitosim.prompt import set_playbook
+        p = Path(args.playbook)
+        if p.suffix == ".json":
+            from playbook import Playbook
+            pb = Playbook.load(p)
+            text = pb.render(top=args.playbook_top, counters=False)
+            PlannerHandler.playbook_info = {"file": str(p), "bullets": pb.count(), "shown": text.count("::")}
+        else:
+            text = p.read_text(encoding="utf-8")
+            PlannerHandler.playbook_info = {"file": str(p)}
+        set_playbook(text)
+        print(f"playbook {p}: {PlannerHandler.playbook_info}")
 
     PlannerHandler.backend = make_backend(args)
     for _ in range(args.warmup if args.backend != "mock" else 0):

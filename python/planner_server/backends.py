@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from mosquitosim.prompt import MAX_NEW_TOKENS, SYSTEM_PROMPT, chat_messages, user_text  # noqa: E402
+from mosquitosim.prompt import MAX_NEW_TOKENS, chat_messages, system_prompt, user_text  # noqa: E402
 
 _SKIN_RE = re.compile(r"(S\d) [^,\n]*? ([\d.]+)m")
 
@@ -97,7 +97,7 @@ class OpenAIBackend:
         content.append({"type": "text", "text": user_text(instruction, use_images)})
         body = {
             "model": self.model,
-            "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": content}],
+            "messages": [{"role": "system", "content": system_prompt()}, {"role": "user", "content": content}],
             "max_tokens": MAX_NEW_TOKENS,
             "temperature": 0,
         }
