@@ -49,6 +49,8 @@ Set-Content -Path $Lock -Value $PID
 if (-not (Get-Process -Name "Unity" -ErrorAction SilentlyContinue)) { Say "FAILED: the Unity Editor is not running; open the project and run again"; exit 1 }
 $Req = Join-Path $Unity "AutoTest\request.txt"
 if (Test-Path $Req) { Say "FAILED: $Req is still there (the Editor did not pick up an earlier request); delete it, check the Editor, run again"; exit 1 }
+$Active = Join-Path $Unity "AutoTest\active.txt"
+if (Test-Path $Active) { Say "FAILED: the Editor is in Play for an earlier request ($Active); stop Play in the Editor, delete $Active and any request.txt, run again"; exit 1 }
 
 $GpuCsv = Join-Path $Out "gpu.csv"
 $GpuProc = Start-Process -FilePath "nvidia-smi" -WindowStyle Hidden -PassThru `
