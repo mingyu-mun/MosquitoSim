@@ -25,6 +25,13 @@ namespace MosquitoSim
         public float Stage0PointMix;
         /// <summary>The alert counts for planning: stage 2+, or the HIDE scenario at any stage.</summary>
         public bool AlertKnown => (Stage >= 2 || HideSituation) && Human.Alert;
+        /// <summary>11/29: seconds at the current hiding spot (0 when not hiding) and where it is.</summary>
+        public float HideElapsed;
+        public Vector3 HidePos;
+        /// <summary>hide_swap on, hiding, still alert after HideSwapSeconds: the spot is not working.</summary>
+        public bool HideStale => Planners.HideSwap && Current.Subgoal == Subgoal.Hide && AlertKnown &&
+                                 HideElapsed >= Planners.HideSwapSeconds;
+        public bool NearHide(Vector3 p) => Current.Subgoal == Subgoal.Hide && Vector3.Distance(p, HidePos) < Planners.HideSwapMinDist;
 
         public IEnumerable<SkinZone> AllowedSkins()
         {
@@ -158,6 +165,10 @@ namespace MosquitoSim
         /// human sees the mosquito now, and keeps hiding until the alert ends; unseen, it keeps feeding.
         /// </summary>
         public static int OracleVariant;
+        /// <summary>11/29 evaluation option (hide_swap): leave a hiding spot where the alert has not ended after
+        /// HideSwapSeconds, for a candidate at least HideSwapMinDist away. Training never swaps.</summary>
+        public static bool HideSwap;
+        public const float HideSwapSeconds = 4f, HideSwapMinDist = 0.5f;
 
         public static PlannerCommand Rule(PlannerContext c)
         {
@@ -170,15 +181,17 @@ namespace MosquitoSim
                 hideNow = c.AlertKnown && (c.Human.Spotted || c.Current.Subgoal == Subgoal.Hide);
             if (hideNow && c.Candidates.Count > 0)
             {
+                // 11/29 (hide_swap): the alert has outlasted this spot: somewhere else.
+                bool stale = c.HideStale;
                 Candidate? best = null;
                 foreach (var k in c.Candidates)
-                    if (k.Hidden && (best == null || k.Dist < best.Value.Dist)) best = k;
+                    if (k.Hidden && !(stale && c.NearHide(k.Pos)) && (best == null || k.Dist < best.Value.Dist)) best = k;
                 if (best == null)
                 {
                     foreach (var k in c.Candidates)
                     {
                         bool behind = Vector3.Dot(k.Pos - c.Human.HeadPos, c.Human.GazeDir) < 0f;
-                        if (behind && (best == null || k.Dist < best.Value.Dist)) best = k;
+                        if (behind && !(stale && c.NearHide(k.Pos)) && (best == null || k.Dist < best.Value.Dist)) best = k;
                     }
                 }
                 if (best == null) best = NearestCandidate(c, false);
@@ -426,10 +439,15 @@ namespace MosquitoSim
             if (v.Stage >= 2 && v.HandActive && v.HandDist < ThreatDistance) return new PlannerCommand(Subgoal.Evade, null);
             if ((v.Stage >= 2 || v.Situation == "hide") && v.Alert && v.Candidates.Count > 0)
             {
-                var far = v.Candidates[0];
+                // 11/29 (hide_swap): the alert has outlasted the current spot: skip it (if anything else is left).
+                bool skip = v.HideStale && v.Candidates.Exists(k => !k.NearHide);
+                PlannerView.Point? far = null;
                 foreach (var k in v.Candidates)
-                    if (k.HeadDist > far.HeadDist || (k.HeadDist == far.HeadDist && k.Dist < far.Dist)) far = k;
-                return new PlannerCommand(Subgoal.Hide, far.Id);
+                {
+                    if (skip && k.NearHide) continue;
+                    if (far == null || k.HeadDist > far.Value.HeadDist || (k.HeadDist == far.Value.HeadDist && k.Dist < far.Value.Dist)) far = k;
+                }
+                return new PlannerCommand(Subgoal.Hide, far.Value.Id);
             }
             PlannerView.Skin? near = null;
             foreach (var s in v.Skins)

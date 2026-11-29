@@ -58,7 +58,11 @@ namespace MosquitoSim
         public int OracleVariant;
         public bool AlertLethal;        // 11/28: see HumanController.Lethal (default on)
         public bool StrictHuman;        // 11/28: see HumanController.Strict (option, default off)
-        public float SpawnMinDist;      // 11/28: the mosquito starts at least this far (horizontal) from the human       // evaluation option (11/28): Planners.OracleVariant
+        public float SpawnMinDist;      // 11/28: the mosquito starts at least this far (horizontal) from the human
+        public float EpisodeSeconds;    // 11/29: episode length (default 60 s)
+        public float AlertMin, AlertMax; // 11/29: alert duration range (default 3-5 s)
+        public bool HideSwap;           // 11/29 evaluation option: planners leave a hiding spot where the alert does not end
+        public float CandClearance;     // 11/29: free radius around candidate points (default 0.1 m)
         public float CollisionPenalty;  // per collision step (11/26; default 0.01)
 
         public static EnvParams Read()
@@ -98,6 +102,11 @@ namespace MosquitoSim
                 AlertLethal = p.GetWithDefault("alert_lethal", 1f) > 0.5f,
                 // 11/28: start farther from the human so a straight dash at it gives the human time to react (was 1 m).
                 SpawnMinDist = p.GetWithDefault("spawn_min_dist", 2.5f),
+                EpisodeSeconds = p.GetWithDefault("episode_seconds", 60f),
+                AlertMin = p.GetWithDefault("alert_min", HumanController.DefaultAlertMin),
+                AlertMax = p.GetWithDefault("alert_max", HumanController.DefaultAlertMax),
+                HideSwap = p.GetWithDefault("hide_swap", 0f) > 0.5f,
+                CandClearance = p.GetWithDefault("cand_clearance", 0.1f),
             };
             // Auto test (Editor Play without Python): the only place test arguments override parameters.
             if (SimSettings.ManualPlay)
@@ -135,6 +144,11 @@ namespace MosquitoSim
                 e.StrictHuman = AutoTestRunner.F("human_strict", e.StrictHuman ? 1f : 0f) > 0.5f;
                 e.AlertLethal = AutoTestRunner.F("alert_lethal", e.AlertLethal ? 1f : 0f) > 0.5f;
                 e.SpawnMinDist = AutoTestRunner.F("spawn_min_dist", e.SpawnMinDist);
+                e.EpisodeSeconds = AutoTestRunner.F("episode_seconds", e.EpisodeSeconds);
+                e.AlertMin = AutoTestRunner.F("alert_min", e.AlertMin);
+                e.AlertMax = AutoTestRunner.F("alert_max", e.AlertMax);
+                e.HideSwap = AutoTestRunner.F("hide_swap", e.HideSwap ? 1f : 0f) > 0.5f;
+                e.CandClearance = AutoTestRunner.F("cand_clearance", e.CandClearance);
                 e.Stage0PointMix = AutoTestRunner.F("stage0_point_mix", e.Stage0PointMix);
             }
             if (e.Split != EnvSplit.Train)

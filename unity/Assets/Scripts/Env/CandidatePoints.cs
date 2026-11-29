@@ -30,6 +30,9 @@ namespace MosquitoSim
         public const float MinSeparation = 0.5f;
         static readonly float[] k_Heights = { 0.5f, 1.0f, 1.5f, 2.0f };
 
+        /// <summary>Free radius around a candidate point (11/29: cand_clearance, default 0.1 m).</summary>
+        public static float Clearance = 0.1f;
+
         readonly List<Vector3> m_Grid = new List<Vector3>();
         public readonly List<Candidate> Current = new List<Candidate>();
         public IReadOnlyList<Vector3> Grid => m_Grid;
@@ -44,7 +47,7 @@ namespace MosquitoSim
             foreach (float y in k_Heights)
             {
                 Vector3 p = o + new Vector3(x, y, z);
-                if (Physics.CheckSphere(p, 0.1f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (Physics.CheckSphere(p, Clearance, ~0, QueryTriggerInteraction.Ignore)) continue;
                 if (area.Net != null && area.Net.Contains(p)) continue;
                 m_Grid.Add(p);
             }
@@ -200,7 +203,7 @@ namespace MosquitoSim
 
         bool TryAddFree(List<Vector3> pts, Vector3 p)
         {
-            if (Physics.CheckSphere(p, 0.1f, NavGrid.Mask, QueryTriggerInteraction.Ignore)) return false;
+            if (Physics.CheckSphere(p, Clearance, NavGrid.Mask, QueryTriggerInteraction.Ignore)) return false;
             var area = GetComponent<RoomArea>();
             if (area != null && !area.InnerBounds.Contains(p)) return false;
             return TryAdd(pts, p);

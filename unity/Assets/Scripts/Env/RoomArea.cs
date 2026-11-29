@@ -81,6 +81,7 @@ namespace MosquitoSim
                 m_NetYaw = 90f * rng.Next(4) + Range(rng, -10f, 10f);
                 human.Strict = p.StrictHuman;
                 human.Lethal = p.AlertLethal;
+                human.AlertMinSeconds = p.AlertMin; human.AlertMaxSeconds = Mathf.Max(p.AlertMin, p.AlertMax);
                 human.ResetHuman(this, humanRng, walking, p.FastHuman, p.BiteAlertChance);
                 Decor.PlaceStructure(decorRng, this, human, stage >= 1);
                 net.Place(human.transform.position, m_NetYaw, rng.Next(4));
@@ -106,6 +107,7 @@ namespace MosquitoSim
                 Physics.SyncTransforms();
                 human.Strict = p.StrictHuman;
                 human.Lethal = p.AlertLethal;
+                human.AlertMinSeconds = p.AlertMin; human.AlertMaxSeconds = Mathf.Max(p.AlertMin, p.AlertMax);
                 human.ResetHuman(this, humanRng, walking, p.FastHuman, p.BiteAlertChance);
             }
 
@@ -116,6 +118,7 @@ namespace MosquitoSim
             Physics.SyncTransforms();
             if (stage >= 1 || p.Planner == PlannerKind.External || p.Stage0PointMix > 0f)
             {
+                CandidatePoints.Clearance = p.CandClearance;
                 Candidates.BuildGrid(this);
                 Nav.Build(InnerBounds);
                 NetRegion = null;

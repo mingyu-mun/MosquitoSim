@@ -22,9 +22,10 @@ THREAT_DISTANCE = 1.0
 VIEW_KEYS = frozenset({
     "stage", "situation", "sim_time", "episode_seconds", "human_walking", "alert", "hand_active", "hand_dist",
     "hand_closing", "landed", "feed_progress", "feed_time", "skins", "candidates", "current_command",
+    "hide_stale", "hide_elapsed",  # 11/29: how long the planner's own hiding has lasted (hide_swap)
 })
 SKIN_KEYS = frozenset({"id", "name", "dist", "failed"})
-POINT_KEYS = frozenset({"id", "dist", "head_dist", "height"})
+POINT_KEYS = frozenset({"id", "dist", "head_dist", "height", "near_hide"})
 
 
 def masked_rule(view: Mapping) -> Dict[str, str]:
@@ -47,6 +48,9 @@ def masked_rule(view: Mapping) -> Dict[str, str]:
     candidates = view["candidates"]
     hide_scenario = view["situation"] == "hide"
     if (stage >= 2 or hide_scenario) and view["alert"] and candidates:
+        # 11/29 (hide_swap): the alert has outlasted the current spot: skip it if anything else is left.
+        if view.get("hide_stale"):
+            candidates = [c for c in candidates if not c.get("near_hide")] or candidates
         far = max(candidates, key=lambda c: (c["head_dist"], -c["dist"]))
         return {"subgoal": "HIDE", "target": far["id"]}
 

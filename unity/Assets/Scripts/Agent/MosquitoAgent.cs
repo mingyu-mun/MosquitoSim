@@ -129,6 +129,9 @@ namespace MosquitoSim
         string m_FedSkin = "";
         float m_StartDist;
         int m_HideCmds, m_EvadeCmds, m_FeedBreaks, m_Landings;
+        float m_HideSince = -1f; Vector3 m_HidePos; bool m_HideStaleSent; // 11/29 hide_swap
+        bool m_SpotArrived;
+        int m_HideSpots, m_HideArrived; // 11/29 diag: hiding spots given, spots reached (inside the hide radius)
         float m_AlertTime, m_HideTime, m_FeedBest;
         Subgoal m_LastCmd = (Subgoal)(-1);
         public static int RouteEpisodes, RouteFound, RouteDirect, NetEpisodes, NetEntered,
@@ -187,6 +190,13 @@ namespace MosquitoSim
             m_Tracker.MoveToRadius = m_P.MoveToRadius;
             m_Tracker.HideRadius = m_P.HideRadius;
             Planners.OracleVariant = m_P.IsTraining ? 0 : m_P.OracleVariant;
+            Planners.HideSwap = !m_P.IsTraining && m_P.HideSwap;
+            if (m_P.EpisodeSeconds > 0f && Mathf.Abs(m_P.EpisodeSeconds - episodeSeconds) > 0.01f)
+            {
+                episodeSeconds = m_P.EpisodeSeconds; // 11/29: episode_seconds
+                MaxStep = Mathf.RoundToInt(episodeSeconds / Time.fixedDeltaTime);
+            }
+            m_HideSince = -1f; m_HideStaleSent = false;
             m_EpisodeIndex++;
             m_Seed = m_P.IsTraining
                 ? unchecked(System.Environment.TickCount * 31 + m_Area.roomIndex * 7919 + m_EpisodeIndex)
@@ -221,6 +231,7 @@ namespace MosquitoSim
             m_RouteHops = -2;
             m_MoveTos = m_MoveToBlocked = m_Approaches = m_ApproachBlocked = 0;
             m_HideCmds = m_EvadeCmds = m_FeedBreaks = m_Landings = 0;
+            m_HideSpots = m_HideArrived = 0;
             m_AlertTime = m_HideTime = m_FeedBest = 0f;
             m_LastCmd = (Subgoal)(-1);
             m_NetEnterTime = -1f;
@@ -342,6 +353,10 @@ namespace MosquitoSim
                 if (human.Alert && !m_PrevAlert) m_Events.Add("alert_start");
                 if (!human.Alert && m_PrevAlert) m_Events.Add("alert_end");
                 if (hand.Active && !m_PrevHandActive) m_Events.Add("hand_active");
+                // 11/29 (hide_swap): the alert has outlasted the hiding spot
+                if (Planners.HideSwap && !m_HideStaleSent && human.Alert && m_Tracker.Command.Subgoal == Subgoal.Hide &&
+                    m_HideSince >= 0f && m_SimTime - m_HideSince >= Planners.HideSwapSeconds)
+                { m_Events.Add("hide_stale"); m_HideStaleSent = true; }
                 m_PrevAlert = human.Alert;
                 m_PrevHandActive = hand.Active;
             }
@@ -376,6 +391,7 @@ namespace MosquitoSim
             bool hazard = m_Stage >= 2 && hand.Active;
             SubgoalStatus status = m_Tracker.Step(m_SimTime, dt, pos, m_Motor.IsLanded, hazard);
             if (m_Tracker.JustEntered && m_P.HideArriveBonus > 0f) AddReward(m_P.HideArriveBonus);
+            if (m_Tracker.JustEntered && !m_SpotArrived) { m_HideArrived++; m_SpotArrived = true; }
             if (status != SubgoalStatus.Running && m_P.Planner == PlannerKind.Random)
             {
                 // Training progress per subgoal (TensorBoard). Mid-switched subgoals are not counted.
@@ -446,6 +462,8 @@ namespace MosquitoSim
                 ExcludedSkins = m_Excluded,
                 SkinOrder = m_SkinOrder,
                 Current = m_Tracker.Command,
+                HideElapsed = m_Tracker.Command.Subgoal == Subgoal.Hide && m_HideSince >= 0f ? m_SimTime - m_HideSince : 0f,
+                HidePos = m_HidePos,
                 HideSituation = m_HideScenario && !m_Chosen,
                 Stage0PointMix = m_P.Stage0PointMix,
             };
@@ -679,7 +697,13 @@ namespace MosquitoSim
                 var skin = m_Area.human.SkinById(cmd.Target);
                 if (skin != null) m_TargetSkin = skin;
             }
+            bool wasHide = m_Tracker.Command.Subgoal == Subgoal.Hide;
             m_Tracker.Set(cmd, ResolveTarget(cmd, snapshot), m_SimTime, transform.position);
+            if (cmd.Subgoal != Subgoal.Hide) m_HideSince = -1f;
+            else if (!wasHide || m_HideSince < 0f || Vector3.Distance(m_Tracker.Target, m_HidePos) >= Planners.HideSwapMinDist)
+            {   // a new hiding spot (the same spot given again keeps its clock)
+                m_HidePos = m_Tracker.Target; m_HideSince = m_SimTime; m_HideStaleSent = false; m_HideSpots++; m_SpotArrived = false;
+            }
             m_SegOpen = true;
             m_Guide.Reset();
             if (Guided)
@@ -774,7 +798,9 @@ namespace MosquitoSim
                     .Key("feed_breaks").Value(m_FeedBreaks)
                     .Key("feed_best").Value(m_FeedBest)
                     .Key("alert_time").Value(m_AlertTime)
-                    .Key("hide_time").Value(m_HideTime);
+                    .Key("hide_time").Value(m_HideTime)
+                    .Key("hide_spots").Value(m_HideSpots)
+                    .Key("hide_arrived").Value(m_HideArrived);
                 if (m_Probe || m_HideScenario)
                 {
                     j.Key("probe_subgoal").Value(PlannerCommand.WireName(m_ProbeSubgoal))

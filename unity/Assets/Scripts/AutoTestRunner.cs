@@ -92,9 +92,11 @@ namespace MosquitoSim
             foreach (var a in agents)
             {
                 var bp = a.GetComponent<Unity.MLAgents.Policies.BehaviorParameters>();
+                // deterministic=1: mean action, as python/evaluation (OnnxPolicy) uses. 0 samples like training.
+                bp.DeterministicInference = Arg("deterministic", "0") == "1";
                 a.SetModel(bp.BehaviorName, model, Unity.MLAgents.Policies.InferenceDevice.Default);
             }
-            Diagnose("정책", $"학습 정책으로 비행: {path} (에이전트 {agents.Length}개)");
+            Diagnose("정책", $"학습 정책으로 비행: {path} (에이전트 {agents.Length}개, 행동 {(Arg("deterministic", "0") == "1" ? "평균" : "표본")})");
 #else
             Diagnose("정책", "model= 은 에디터에서만 쓸 수 있음");
 #endif

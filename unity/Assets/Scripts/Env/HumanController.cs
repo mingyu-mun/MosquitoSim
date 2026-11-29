@@ -42,7 +42,9 @@ namespace MosquitoSim
         /// <summary>The human is looking at the bitten spot and the mosquito is still on it: the hand reaches anywhere.</summary>
         public bool BiteLocked { get; private set; }
         public const float BuzzToAlert = 0.4f;
-        public const float AlertMinSeconds = 3f, AlertMaxSeconds = 5f;
+        public const float DefaultAlertMin = 3f, DefaultAlertMax = 5f;
+        /// <summary>Alert duration range (11/29: alert_min / alert_max; the HIDE scenario keeps its fixed 5 s).</summary>
+        [System.NonSerialized] public float AlertMinSeconds = DefaultAlertMin, AlertMaxSeconds = DefaultAlertMax;
         /// <summary>Half-angle of the field of view around the head direction.</summary>
         public const float ViewHalfAngle = 60f;
         /// <summary>Head sweep while alert: ±ScanAmplitude degrees, one side per ScanSideSeconds.</summary>

@@ -17,7 +17,7 @@ namespace MosquitoSim
     public class PlannerView
     {
         public struct Skin { public string Id, Name; public float Dist; public bool Failed; } // Failed: APPROACH timed out on it this episode (11/25)
-        public struct Point { public string Id; public float Dist, HeadDist, Height; } // from the mosquito, from the human's head, above the floor
+        public struct Point { public string Id; public float Dist, HeadDist, Height; public bool NearHide; } // from the mosquito, from the human's head, above the floor; NearHide: the current hiding spot (11/29)
 
         public int Stage;
         public float SimTime, EpisodeSeconds;
@@ -26,6 +26,8 @@ namespace MosquitoSim
         public bool HandActive;                  // stage 2+
         public float HandDist, HandClosing;      // only while the hand is active
         public bool Landed;
+        public bool HideStale;                   // 11/29 (hide_swap): hiding for HideSwapSeconds and still alert
+        public float HideElapsed;
         public float FeedProgress, FeedTime;
         public readonly List<Skin> Skins = new List<Skin>();
         public readonly List<Point> Candidates = new List<Point>();
@@ -46,6 +48,8 @@ namespace MosquitoSim
                 .Key("hand_dist").Value(HandDist)
                 .Key("hand_closing").Value(HandClosing)
                 .Key("landed").Value(Landed)
+                .Key("hide_stale").Value(HideStale)
+                .Key("hide_elapsed").Value(HideElapsed)
                 .Key("feed_progress").Value(FeedProgress)
                 .Key("feed_time").Value(FeedTime);
             j.Key("skins").BeginArray();
@@ -56,7 +60,7 @@ namespace MosquitoSim
             j.Key("candidates").BeginArray();
             foreach (var p in Candidates)
                 j.BeginObject().Key("id").Value(p.Id).Key("dist").Value(p.Dist)
-                    .Key("head_dist").Value(p.HeadDist).Key("height").Value(p.Height).EndObject();
+                    .Key("head_dist").Value(p.HeadDist).Key("height").Value(p.Height).Key("near_hide").Value(p.NearHide).EndObject();
             j.EndArray();
             j.Key("current_command"); Current.WriteJson(j);
             j.EndObject();
@@ -81,6 +85,8 @@ namespace MosquitoSim
                 Situation = c.HideSituation ? "hide" : "",
                 HandActive = c.Stage >= 2 && c.Hand.Active,
                 Landed = c.Landed,
+                HideStale = c.HideStale,
+                HideElapsed = c.Current.Subgoal == Subgoal.Hide ? c.HideElapsed : 0f,
                 FeedProgress = c.FeedProgress,
                 FeedTime = c.FeedTime,
                 Current = c.Current,
@@ -106,6 +112,7 @@ namespace MosquitoSim
                     Dist = k.Dist,
                     HeadDist = Vector3.Distance(k.Pos, h.HeadPos),
                     Height = k.Pos.y - floorY,
+                    NearHide = c.NearHide(k.Pos),
                 });
             return v;
         }
@@ -135,6 +142,8 @@ namespace MosquitoSim
                     sb.Append("손: 쉬는 중.\n");
             }
 
+            if (v.HideStale)
+                sb.Append("[주의] 지금 숨은 곳에서 ").Append(F(v.HideElapsed)).Append("초가 지났는데도 사람이 경계 중이다. 이곳은 사람 눈에 띄는 것 같으니 다른 후보로 옮겨라.\n");
             if (v.Landed) sb.Append("모기: 착지 중, 흡혈 ").Append(F(v.FeedProgress)).Append('/').Append(v.FeedTime.ToString("0", k_Inv)).Append("초.\n");
             else sb.Append("모기: 비행 중.\n");
 
@@ -155,6 +164,7 @@ namespace MosquitoSim
                     var p = v.Candidates[i];
                     if (i > 0) sb.Append(", ");
                     sb.Append(p.Id).Append(' ').Append(F(p.Dist)).Append("m / ").Append(F(p.HeadDist)).Append("m / ").Append(F(p.Height)).Append('m');
+                    if (p.NearHide) sb.Append("(지금 숨은 곳)");
                 }
                 sb.Append('\n');
             }

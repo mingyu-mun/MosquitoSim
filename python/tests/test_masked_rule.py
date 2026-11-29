@@ -75,8 +75,18 @@ def test_approach_the_nearest_skin_and_never_move_to():
             assert cmd["subgoal"] != "MOVE_TO"
 
 
+def test_hide_swap_skips_the_current_spot():
+    far = max(view(alert=True)["candidates"], key=lambda c: (c["head_dist"], -c["dist"]))["id"]
+    marked = [dict(c, near_hide=(c["id"] == far)) for c in view()["candidates"]]
+    assert masked_rule(view(alert=True, candidates=marked))["target"] == far  # not stale: stay
+    stale = masked_rule(view(alert=True, candidates=marked, hide_stale=True))
+    assert stale["subgoal"] == "HIDE" and stale["target"] != far
+    only = [dict(c, near_hide=True) for c in view()["candidates"]]
+    assert masked_rule(view(alert=True, candidates=only, hide_stale=True))["subgoal"] == "HIDE"
+
+
 def test_reads_only_view_keys():
-    for v in (view(), view(alert=True), view(hand_active=True, hand_dist=0.5)):
+    for v in (view(), view(alert=True), view(hand_active=True, hand_dist=0.5), view(alert=True, hide_stale=True)):
         seen = set()
         masked_rule(Watched(v, seen))
         top = {k for k in seen if "." not in k}
