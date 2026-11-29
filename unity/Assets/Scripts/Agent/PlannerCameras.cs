@@ -100,9 +100,18 @@ namespace MosquitoSim
             for (int i = n; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
             Render(mosquitoCam, size, paths[0], n);
 
-            // 2) top view: candidates, M and H, labels lifted to just under the camera so furniture never hides them
+            // 2) top view: candidates, M and H, labels lifted above the wall tops so nothing hides them. The camera is
+            // above the room; the ceiling stops being drawn for this one image but keeps casting its shadows.
             var cam = TopCam(area);
-            float top = cam.transform.position.y - 0.3f;
+            float top = area.transform.position.y + area.Size.y + 0.1f;
+            Renderer ceiling = null;
+            if (area.Generator != null)
+            {
+                Transform ct = area.Generator.transform.Find("Ceiling");
+                if (ct != null) ceiling = ct.GetComponent<Renderer>();
+            }
+            var ceilingMode = ceiling != null ? ceiling.shadowCastingMode : UnityEngine.Rendering.ShadowCastingMode.On;
+            if (ceiling != null) ceiling.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
             n = 0;
             foreach (var c in candidates) SetLabel(n++, c.Id, new Vector3(c.Pos.x, top, c.Pos.z), new Color(1f, 0.85f, 0f));
             SetLabel(n++, "H", new Vector3(headPos.x, top, headPos.z), Color.white);
@@ -110,7 +119,8 @@ namespace MosquitoSim
             for (int i = n; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
             // label height: about 6 % of the image
             float scale = 0.06f * 2f * cam.orthographicSize / 0.64f;
-            Render(cam, size, paths[1], n, scale);
+            try { Render(cam, size, paths[1], n, scale); }
+            finally { if (ceiling != null) ceiling.shadowCastingMode = ceilingMode; }
 
             for (int i = 0; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
             return paths;
@@ -132,8 +142,8 @@ namespace MosquitoSim
             }
             Vector3 o = area.transform.position;
             Vector3 s = area.Size;
-            // just under the ceiling (the ceiling box starts at the room height)
-            m_TopCam.transform.position = new Vector3(o.x, o.y + s.y - 0.02f, o.z);
+            // above the room: wall and partition tops show as lines (from inside, under the ceiling, they did not show)
+            m_TopCam.transform.position = new Vector3(o.x, o.y + s.y + 0.6f, o.z);
             m_TopCam.transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
             m_TopCam.orthographicSize = Mathf.Max(s.x, s.z) * 0.5f + 0.15f;
             return m_TopCam;
