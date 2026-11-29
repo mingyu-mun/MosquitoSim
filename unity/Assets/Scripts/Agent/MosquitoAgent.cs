@@ -207,7 +207,11 @@ namespace MosquitoSim
             m_EpisodeId = string.Format("{0}/s{1}/r{2:00}e{3:0000}", EnvParams.SplitName(m_P.Split), m_P.EvalSeed,
                 m_Area.roomIndex, m_EpisodeIndex);
 
-            m_Area.ResetEpisode(m_P, m_Stage, m_Rng);
+            // 11/29 fixed_layout: episodes 1, 2, ... of a room rebuild episode 0's room and human (same generator,
+            // same draws), so only the mosquito's start (and the planner's draws) change. Episode 0 is unchanged.
+            bool sameRoom = m_P.FixedLayout && !m_P.IsTraining && m_EpisodeIndex > 0;
+            m_Area.ResetEpisode(m_P, m_Stage, sameRoom
+                ? new System.Random(EpisodeSeed.Make(m_P.EvalSeed, m_P.Split, m_Area.roomIndex, 0)) : m_Rng);
             // Fixed planner's skin order: its own generator from the episode seed, so every condition sees the
             // same order and the room's random draws are untouched (11/28).
             var skinRng = new System.Random(unchecked(m_Seed * 7 + 12345));

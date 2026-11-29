@@ -101,6 +101,9 @@ def main() -> int:
                     help="--condition probe: the subgoal to check")
     ap.add_argument("--scenario", choices=("none", "hide"), default="none",
                     help="hide: every episode is the HIDE scenario; the condition's planner picks the spot")
+    ap.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
+                    help="extra Unity environment parameter, repeatable (11/29), e.g. --param human_strict=1 "
+                         "--param alert_lethal=0 --param episode_seconds=90 --param alert_min=1.5 --param alert_max=2.5")
     ap.add_argument("--null-policy", action="store_true",
                     help="act with zeros instead of --policy (do-nothing baseline for the probe)")
     args = ap.parse_args()
@@ -135,6 +138,11 @@ def main() -> int:
         "eval_seed": args.eval_seed, "landing_radius": 0.02, "landing_speed": 0.3, "feed_time": 3.0,
         "time_penalty": 0.005, "prev_stage_mix": 0.0,
     }
+    for kv in args.param:
+        key, sep, value = kv.partition("=")
+        if not sep:
+            ap.error(f"--param expects KEY=VALUE, got {kv!r}")
+        params[key.strip()] = float(value)
     needs_images = args.condition == "vlm"
     env = MLAgentsEnv(args.env, params, latency.time_scale, str((out / "images").resolve()),
                       capture_images=needs_images, image_size=args.image_size,

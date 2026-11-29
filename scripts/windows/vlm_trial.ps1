@@ -10,7 +10,10 @@ param(
   [string]$Split = "val",
   [string]$Policy = "policies\stage2_collision\Mosquito_s1.onnx",
   [string]$Unity = "$env:USERPROFILE\Documents\MosquitoSim\Source\repos\MosquitoSim\unity",
-  [int]$PlayTimeout = 1500
+  [int]$PlayTimeout = 1500,
+  [string]$Latency = "fixed:0",
+  # strong human, 90 s episodes, short alerts (11/29 evaluation setting); "" for the code defaults
+  [string]$Params = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5"
 )
 $ErrorActionPreference = "Continue"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -28,7 +31,7 @@ function Health {
   try { return (Invoke-RestMethod -Uri "http://127.0.0.1:8008/health" -TimeoutSec 2) } catch { return $null }
 }
 
-Say "trial $Stamp  backend $Backend  stage $Stage  split $Split  episodes $Episodes  policy $Policy"
+Say "trial $Stamp  backend $Backend  stage $Stage  split $Split  episodes $Episodes  policy $Policy  latency $Latency  params [$Params]"
 $PyPlan = Join-Path $Root ".venv-planner\Scripts\python.exe"
 $PyEval = Join-Path $Root ".venv\Scripts\python.exe"
 $PolicyPath = Join-Path $Root $Policy
@@ -65,9 +68,11 @@ Gpu "1_server_loaded"
 
 # 3. Evaluation (listens on 5004 for the Editor)
 $eargs = @("-u", "`"$Root\python\evaluation\evaluate.py`"", "--policy", "`"$PolicyPath`"", "--stage", $Stage, "--split", $Split,
-           "--condition", "vlm", "--episodes", $Episodes, "--out", "`"$Out\eval`"")
+           "--condition", "vlm", "--episodes", $Episodes, "--latency", $Latency, "--out", "`"$Out\eval`"")
+foreach ($kv in ($Params -split "\s+" | Where-Object { $_ })) { $eargs += @("--param", $kv) }
 $Eval = Start-Process -FilePath $PyEval -ArgumentList $eargs -WindowStyle Minimized -PassThru -WorkingDirectory $Root `
   -RedirectStandardOutput (Join-Path $Out "eval_out.txt") -RedirectStandardError (Join-Path $Out "eval_err.txt")
+$null = $Eval.Handle  # keep the handle so ExitCode is readable after exit
 Say "evaluate.py started (pid $($Eval.Id)); asking the Editor to press Play"
 Start-Sleep -Seconds 4
 
@@ -91,9 +96,20 @@ if (Test-Path $GpuCsv) {
   $rows = Import-Csv $GpuCsv
   $col = ($rows[0].PSObject.Properties.Name | Where-Object { $_ -like "*memory.used*" })
   $tot = ($rows[0].PSObject.Properties.Name | Where-Object { $_ -like "*memory.total*" })
-  $used = $rows | ForEach-Object { [int]($_.$col.Trim()) }
+  $used = $rows | Where-Object { $_.$col } | ForEach-Object { [int]($_.$col.Trim()) }
   $m = $used | Measure-Object -Maximum -Minimum -Average
   Say ("GPU memory used MiB: min {0}, mean {1:N0}, max {2} of {3} ({4} samples)" -f $m.Minimum, $m.Average, $m.Maximum, $rows[0].$tot.Trim(), $m.Count)
+}
+# Copy the first decisions' images to a shallow folder so they are easy to open
+$Samples = Join-Path $Out "sample_images"
+New-Item -ItemType Directory -Force -Path $Samples | Out-Null
+Get-ChildItem -Path (Join-Path $Out "eval") -Recurse -Filter "d00*_*.png" -ErrorAction SilentlyContinue |
+  Select-Object -First 15 | ForEach-Object { Copy-Item $_.FullName (Join-Path $Samples ($_.Directory.Name + "_" + $_.Name)) }
+# Planner response times (service_time) from the decision log
+$Dec = Get-ChildItem -Path (Join-Path $Out "eval") -Recurse -Filter "decisions.jsonl" -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($Dec) {
+  $st = Get-Content $Dec.FullName -Encoding UTF8 | ForEach-Object { ($_ | ConvertFrom-Json).service_time } | Sort-Object
+  if ($st) { Say ("planner service time s: n {0}, median {1:N2}, max {2:N2}" -f $st.Count, $st[[int]($st.Count / 2)], $st[-1]) }
 }
 if ($Server) {
   Say "stopping the planner server"
