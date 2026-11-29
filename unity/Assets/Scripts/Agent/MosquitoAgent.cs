@@ -211,6 +211,11 @@ namespace MosquitoSim
             // 11/29 fixed_layout: episodes 1, 2, ... of a room rebuild episode 0's room and human (same generator,
             // same draws), so only the mosquito's start (and the planner's draws) change. Episode 0 is unchanged.
             bool sameRoom = m_P.FixedLayout && !m_P.IsTraining && m_EpisodeIndex > 0;
+            // 11/29: the mosquito's own colliders (where the last episode ended) must not change any draw of the
+            // room, the human's spot and route, or the start (they differed between planner conditions).
+            var own = GetComponentsInChildren<Collider>();
+            foreach (var c in own) c.enabled = false;
+            Physics.SyncTransforms();
             m_Area.ResetEpisode(m_P, m_Stage, sameRoom
                 ? new System.Random(EpisodeSeed.Make(m_P.EvalSeed, m_P.Split, m_Area.roomIndex, 0)) : m_Rng);
             // Fixed planner's skin order: its own generator from the episode seed, so every condition sees the
@@ -223,10 +228,6 @@ namespace MosquitoSim
                 int k = skinRng.Next(i + 1);
                 (m_SkinOrder[i], m_SkinOrder[k]) = (m_SkinOrder[k], m_SkinOrder[i]);
             }
-            // 11/29: the mosquito's own colliders (where the last episode ended) must not change the draw.
-            var own = GetComponentsInChildren<Collider>();
-            foreach (var c in own) c.enabled = false;
-            Physics.SyncTransforms();
             Vector3 start = m_Area.SampleStart(m_Rng, m_P.SpawnMinDist); // 11/28: 2.5 m (was 1 m)
             foreach (var c in own) c.enabled = true;
             m_Motor.ResetMotor(start);

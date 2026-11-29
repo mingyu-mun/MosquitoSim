@@ -60,6 +60,10 @@ namespace MosquitoSim
         public void ResetEpisode(EnvParams p, int stage, System.Random rng)
         {
             RoomType[] types = p.RoomTypes();
+            // 11/29: the human's body from the last episode (wherever the planner left it) must not block the new
+            // furniture, the human's spot or the start: park it out of the room until it is placed again.
+            human.transform.position = transform.position + Vector3.down * 50f;
+            Physics.SyncTransforms();
             NetRegion = SpawnRegion = null; // rebuilt below; cue placement must not use the last layout's
             Generator.Build(types[rng.Next(types.Length)], rng); // size and colours vary per episode
             Obstacles.Clear();
