@@ -46,7 +46,7 @@ namespace MosquitoSim
         /// Returns [mosquito, overview0..3] file paths.
         /// </summary>
         public string[] Capture(string dir, string prefix, int size, Vector3 mosquitoPos, Vector3 lookAt,
-            IList<Candidate> candidates, IList<SkinZone> skins)
+            IList<Candidate> candidates, IList<SkinZone> skins, bool markMosquito = false)
         {
             Directory.CreateDirectory(dir);
             mosquitoCam.transform.position = mosquitoPos;
@@ -56,6 +56,9 @@ namespace MosquitoSim
             int n = 0;
             foreach (var c in candidates) SetLabel(n++, c.Id, c.Pos, new Color(1f, 0.85f, 0f));
             foreach (var s in skins) SetLabel(n++, s.id, s.Center + Vector3.up * 0.12f, new Color(0f, 0.9f, 1f));
+            // 11/29 (mark_mosquito): the mosquito's own position as a red "M" in the four overview images
+            int mosquitoLabel = -1;
+            if (markMosquito) { mosquitoLabel = n; SetLabel(n++, "M", mosquitoPos, new Color(1f, 0.15f, 0.15f)); }
             for (int i = n; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
 
             var cams = new List<Camera> { mosquitoCam };
@@ -65,6 +68,8 @@ namespace MosquitoSim
             {
                 string tag = i == 0 ? "mosquito" : "overview" + (i - 1);
                 paths[i] = Path.Combine(dir, prefix + "_" + tag + ".png");
+                // The mosquito's own view sits at the mark: hide it there.
+                if (mosquitoLabel >= 0) m_Labels[mosquitoLabel].gameObject.SetActive(i > 0);
                 Render(cams[i], size, paths[i], n);
             }
 

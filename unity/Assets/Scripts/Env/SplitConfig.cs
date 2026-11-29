@@ -63,6 +63,7 @@ namespace MosquitoSim
         public float AlertMin, AlertMax; // 11/29: alert duration range (default 3-5 s)
         public bool HideSwap;           // 11/29 evaluation option: planners leave a hiding spot where the alert does not end
         public float CandClearance;     // 11/29: free radius around candidate points (default 0.1 m)
+        public bool MarkMosquito;       // 11/29: overview images show the mosquito as a red M (VLM condition)
         public bool FixedLayout;        // 11/29 evaluation option: every episode of a room reuses episode 0's room and human; only the start changes
         public float CollisionPenalty;  // per collision step (11/26; default 0.01)
 
@@ -109,6 +110,7 @@ namespace MosquitoSim
                 HideSwap = p.GetWithDefault("hide_swap", 0f) > 0.5f,
                 CandClearance = p.GetWithDefault("cand_clearance", 0.1f),
                 FixedLayout = p.GetWithDefault("fixed_layout", 0f) > 0.5f,
+                MarkMosquito = p.GetWithDefault("mark_mosquito", 0f) > 0.5f,
             };
             // Auto test (Editor Play without Python): the only place test arguments override parameters.
             if (SimSettings.ManualPlay)
@@ -152,6 +154,7 @@ namespace MosquitoSim
                 e.HideSwap = AutoTestRunner.F("hide_swap", e.HideSwap ? 1f : 0f) > 0.5f;
                 e.CandClearance = AutoTestRunner.F("cand_clearance", e.CandClearance);
                 e.FixedLayout = AutoTestRunner.F("fixed_layout", e.FixedLayout ? 1f : 0f) > 0.5f;
+                e.MarkMosquito = AutoTestRunner.F("mark_mosquito", e.MarkMosquito ? 1f : 0f) > 0.5f;
                 e.Stage0PointMix = AutoTestRunner.F("stage0_point_mix", e.Stage0PointMix);
             }
             if (e.Split != EnvSplit.Train)

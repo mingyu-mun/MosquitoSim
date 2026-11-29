@@ -194,8 +194,8 @@ namespace MosquitoSim
                 var cands = room.Candidates;
                 if (cands.Grid.Count == 0) cands.BuildGrid(room); // stage 0 builds no grid; needed for the label test
                 cands.Select(new System.Random(1), agents[0].transform.position, room.human, room.net, room.Cues);
-                string[] paths = room.cameras.Capture(m_Out, "04_planner", 448, agents[0].transform.position,
-                    room.human.Chest, cands.Current, room.Skins);
+                string[] paths = room.cameras.Capture(m_Out, "04_planner", Mathf.RoundToInt(F("image_size", 448f)), agents[0].transform.position,
+                    room.human.Chest, cands.Current, room.Skins, F("mark_mosquito", 0f) > 0.5f);
                 foreach (var p in paths) m_Shots.Add(Path.GetFileName(p));
                 Diagnose("길찾기", $"0번 방 격자 {NavGrid.Cell} m, 빈 칸 {room.Nav.FreeCells}");
                 Diagnose("후보", $"{cands.Current.Count}개, 가려짐 {Count(cands.Current, c => c.Hidden)}, 길 열림 {Count(cands.Current, c => c.ClearPath)}");

@@ -584,14 +584,18 @@ namespace MosquitoSim
             // The masked rule planner (Python) reads only "view"; the instruction is rendered from it.
             PlannerView view = StateDescriber.View(ctx, episodeSeconds);
             j.Key("view"); view.WriteJson(j);
-            j.Key("instruction").Value(StateDescriber.Describe(view));
+            string instruction = StateDescriber.Describe(view);
+            bool mark = m_P.MarkMosquito && ch.CaptureImages && m_Area.cameras != null;
+            if (mark) // only the image condition gets this line (the images are not sent without images)
+                instruction = instruction.Replace("[출력]", "이미지: 방 전경 4장에 모기의 현재 위치가 빨간 M으로 표시되어 있다.\n[출력]");
+            j.Key("instruction").Value(instruction);
 
             if (ch.CaptureImages && m_Area.cameras != null)
             {
                 Vector3 look = m_TargetSkin != null ? m_TargetSkin.Center : m_Area.human.Chest;
                 string dir = System.IO.Path.Combine(ch.ImageDir, m_EpisodeId.Replace('/', '_'));
                 string[] paths = m_Area.cameras.Capture(dir, "d" + m_DecisionIndex.ToString("000"), ch.ImageSize,
-                    transform.position, look, ctx.Candidates, m_Area.Skins);
+                    transform.position, look, ctx.Candidates, m_Area.Skins, mark);
                 j.Key("images").BeginArray();
                 foreach (var p in paths) j.Value(p);
                 j.EndArray();
