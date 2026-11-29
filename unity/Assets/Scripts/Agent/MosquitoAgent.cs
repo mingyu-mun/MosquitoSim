@@ -131,6 +131,7 @@ namespace MosquitoSim
         int m_HideCmds, m_EvadeCmds, m_FeedBreaks, m_Landings;
         float m_HideSince = -1f; Vector3 m_HidePos; bool m_HideStaleSent; // 11/29 hide_swap
         bool m_SpotArrived;
+        string m_StartKey = ""; // 11/29: mosquito start | human head | human yaw, to check identical starts
         int m_HideSpots, m_HideArrived; // 11/29 diag: hiding spots given, spots reached (inside the hide radius)
         float m_AlertTime, m_HideTime, m_FeedBest;
         Subgoal m_LastCmd = (Subgoal)(-1);
@@ -222,7 +223,22 @@ namespace MosquitoSim
                 int k = skinRng.Next(i + 1);
                 (m_SkinOrder[i], m_SkinOrder[k]) = (m_SkinOrder[k], m_SkinOrder[i]);
             }
-            m_Motor.ResetMotor(m_Area.SampleStart(m_Rng, m_P.SpawnMinDist)); // 11/28: 2.5 m (was 1 m)
+            // 11/29: the mosquito's own colliders (where the last episode ended) must not change the draw.
+            var own = GetComponentsInChildren<Collider>();
+            foreach (var c in own) c.enabled = false;
+            Physics.SyncTransforms();
+            Vector3 start = m_Area.SampleStart(m_Rng, m_P.SpawnMinDist); // 11/28: 2.5 m (was 1 m)
+            foreach (var c in own) c.enabled = true;
+            m_Motor.ResetMotor(start);
+            {   // 11/29: the same heading at every start: facing the human
+                Vector3 toH = m_Area.human.transform.position - start; toH.y = 0f;
+                if (toH.sqrMagnitude > 1e-4f) transform.rotation = Quaternion.LookRotation(toH.normalized, Vector3.up);
+            }
+            Physics.SyncTransforms();
+            m_StartKey = string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "{0:F3},{1:F3},{2:F3}|{3:F3},{4:F3},{5:F3}|{6:F1}", start.x, start.y, start.z,
+                m_Area.human.HeadPos.x, m_Area.human.HeadPos.y, m_Area.human.HeadPos.z,
+                m_Area.human.transform.eulerAngles.y);
             m_FedSkin = "";
             { Vector3 f = transform.position - m_Area.human.transform.position; f.y = 0f; m_StartDist = f.magnitude; }
             SetUpProbe();
@@ -796,6 +812,7 @@ namespace MosquitoSim
                     .Key("fixed_skin").Value(m_SkinOrder.Count > 0 ? m_SkinOrder[0] : "")
                     .Key("fed_skin").Value(m_FedSkin)
                     .Key("start_dist").Value(m_StartDist)
+                    .Key("start_key").Value(m_StartKey)
                     .Key("hide_commands").Value(m_HideCmds)
                     .Key("evade_commands").Value(m_EvadeCmds)
                     .Key("landings").Value(m_Landings)

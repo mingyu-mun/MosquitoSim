@@ -129,6 +129,8 @@ namespace MosquitoSim
             transform.position = p;
             transform.rotation = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, 0f);
             GazeDir = transform.forward;
+            var avatar = GetComponentInChildren<HumanAvatar>();
+            if (avatar != null) avatar.ResetPose(); // 11/29: same pose at every start
             if (!walking) m_Waypoints.Add(p);
 
             if (walking)

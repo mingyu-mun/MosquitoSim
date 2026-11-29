@@ -171,9 +171,14 @@ namespace MosquitoSim
         /// <summary>Mosquito start (11/28): at least minDistance from the human, relaxed in steps if no point fits.</summary>
         public Vector3 SampleStart(System.Random rng, float minDistance)
         {
+            // 11/29: only the room counts, not the human's limbs or the mosquito where the last episode ended
+            // (they made the same episode start differently from one planner condition to the next).
+            int mask = Layers.WorldNoHuman;
             for (float d = minDistance; d > 1.0f; d -= 0.25f)
-                if (TrySampleFreePoint(rng, d, -1f, out Vector3 p)) return p;
-            return SampleFreePoint(rng, Mathf.Min(1.0f, minDistance));
+                if (TrySampleFreePoint(rng, d, -1f, out Vector3 p, mask)) return p;
+            if (TrySampleFreePoint(rng, Mathf.Min(1.0f, minDistance), -1f, out Vector3 q, mask)) return q;
+            Debug.LogWarning($"{name}: no free start found");
+            return q;
         }
 
         public Vector3 SampleFreePoint(System.Random rng, float minDistanceFromHuman, float radius = -1f)
@@ -183,7 +188,7 @@ namespace MosquitoSim
             return q;
         }
 
-        bool TrySampleFreePoint(System.Random rng, float minDistanceFromHuman, float radius, out Vector3 result)
+        bool TrySampleFreePoint(System.Random rng, float minDistanceFromHuman, float radius, out Vector3 result, int mask = ~0)
         {
             float r = radius > 0f ? radius : freeRadius;
             Vector3 p = transform.position + Vector3.up * 1.5f;
@@ -191,7 +196,7 @@ namespace MosquitoSim
             {
                 Vector3 q = RandomFloorPoint(rng, wallMargin);
                 p = q + Vector3.up * Range(rng, minHeight, maxHeight);
-                if (Physics.CheckSphere(p, r, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (Physics.CheckSphere(p, r, mask, QueryTriggerInteraction.Ignore)) continue;
                 if (net != null && net.Contains(p)) continue;
                 // The start cell itself must be open space connected to the room (or the net's way in):
                 // not inside a hollow cabinet or drawer (11/25, room 0 of the net check).

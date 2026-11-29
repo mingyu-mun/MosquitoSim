@@ -42,6 +42,18 @@ namespace MosquitoSim
             Build();
         }
 
+        /// <summary>
+        /// 11/29: the pose at an episode start no longer depends on where the last episode's walk cycle stopped:
+        /// back to the controller's default state, evaluated at once (skins and body colliders follow the bones).
+        /// </summary>
+        public void ResetPose()
+        {
+            if (m_Anim == null) return;
+            m_LookWeight = m_HandWeight = 0f;
+            m_Anim.Rebind();
+            m_Anim.Update(0f);
+        }
+
         void Build()
         {
             human.skins.Clear();
