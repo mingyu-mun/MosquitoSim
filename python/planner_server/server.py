@@ -30,6 +30,8 @@ class PlannerHandler(BaseHTTPRequestHandler):
     backend = None
     rules_info = None
     memory = None
+    memory_mode = "count"
+    memory_all_rooms = False
     lock = threading.Lock()
 
     def log_message(self, fmt, *args):  # quiet
@@ -60,7 +62,8 @@ class PlannerHandler(BaseHTTPRequestHandler):
             req = json.loads(self.rfile.read(n).decode("utf-8"))
             instruction, shown = req["instruction"], None
             if self.memory is not None and req.get("context"):   # 11/29: the planner's own past decisions
-                block, shown = self.memory.retrieve(instruction, req["context"])
+                block, shown = self.memory.retrieve(instruction, req["context"], mode=self.memory_mode,
+                                                    exclude_room=not self.memory_all_rooms)
                 instruction = block + instruction
             with self.lock:  # serialize: queue time is excluded from service_time
                 t0 = time.perf_counter()
@@ -94,12 +97,18 @@ def main() -> int:
                     help="rules.txt the planner wrote for itself (rules.py), appended to the system prompt (11/29)")
     ap.add_argument("--memory", default=None,
                     help="memory.json of the planner's own past decisions (memory.py), shown by situation (11/29)")
+    ap.add_argument("--memory-mode", choices=["count", "risk"], default="count",
+                    help="count: actions that most often led to a meal; risk: meals and mistakes side by side")
+    ap.add_argument("--memory-all-rooms", action="store_true",
+                    help="do not leave out the same room id (rooms the memory never saw, e.g. new_room)")
     args = ap.parse_args()
 
     if args.memory:
+        PlannerHandler.memory_mode, PlannerHandler.memory_all_rooms = args.memory_mode, args.memory_all_rooms
         from memory import Memory
         PlannerHandler.memory = Memory.load(Path(args.memory))
-        print(f"memory {args.memory}: {len(PlannerHandler.memory.entries)} decisions")
+        print(f"memory {args.memory}: {len(PlannerHandler.memory.entries)} decisions, mode {args.memory_mode}"
+              + (", all rooms" if args.memory_all_rooms else ", other rooms only"))
 
     if args.rules:
         from mosquitosim.prompt import set_rules

@@ -66,9 +66,10 @@ def entries_of(run: Path) -> List[dict]:
 
 
 def find_runs(root: Path) -> List[Path]:
-    """Every VLM run (with or without rules, any image size) that has a result table."""
+    """Every VLM run on the val rooms (with or without rules or memory, any image size) that has a result table.
+    Runs on other splits (new rooms) are never put in the memory, so they stay unseen."""
     found = []
-    for p in sorted(glob.glob(str(root / "results" / "compare" / "*" / "eval" / "vlm__*"))):
+    for p in sorted(glob.glob(str(root / "results" / "compare" / "*" / "eval" / "vlm__val__*"))):
         p = Path(p)
         if (p / "decisions.jsonl").exists() and ((p / "episodes.csv").exists() or (p / "episodes_partial.csv").exists()):
             found.append(p)
@@ -86,7 +87,7 @@ class Memory:
     def load(path: Path) -> "Memory":
         return Memory(json.loads(Path(path).read_text(encoding="utf-8"))["entries"])
 
-    def _pool(self, key: str, room: int) -> Tuple[str, List[dict]]:
+    def _pool(self, key: str, room: Optional[int]) -> Tuple[str, List[dict]]:
         pool = [e for e in self.by_key.get(key, []) if e["room"] != room]
         if any(e["to_meal"] for e in pool):
             return key, pool
@@ -94,14 +95,21 @@ class Memory:
         pool = [e for k, es in self.by_key.items() if k.split(" + ")[0] == main for e in es if e["room"] != room]
         return main, pool
 
-    def retrieve(self, instruction: str, context: dict, k_good: int = 2, k_bad: int = 1) -> Tuple[str, dict]:
-        """(text block to put before the instruction, what was shown). Empty text when nothing fits."""
+    def retrieve(self, instruction: str, context: dict, k_good: int = 2, k_bad: int = 1, mode: str = "count",
+                 exclude_room: bool = True) -> Tuple[str, dict]:
+        """(text block to put before the instruction, what was shown). Empty text when nothing fits.
+        mode "count": the actions that most often led to a meal (11/29 first runs).
+        mode "risk": actions tried at least MIN_TRIED times, ranked by how often they led to a meal minus how often
+        they went wrong; every line shows both counts.
+        exclude_room: leave out the same room's experience (val rooms); off for rooms the memory never saw."""
+        if mode == "risk":
+            return self._retrieve_risk(instruction, context, k_good, k_bad, exclude_room)
         v = S.view_of(instruction)
         d = {"events": context.get("events") or [], "current_command": context.get("current_command") or {}}
         key = S.canonical(S.situation_tags(d, v))
         if not key:
             return "", {}
-        room = int(f(context.get("room"), -1))
+        room = int(f(context.get("room"), -1)) if exclude_room else None
         used_key, pool = self._pool(key, room)
         tried = collections.Counter(signature(e) for e in pool)
         good = collections.defaultdict(list)
@@ -129,6 +137,49 @@ class Memory:
                                  "example": f"{e['run']}/{e['episode']}@{e['t']}"})
         lines.append("피부와 후보 번호는 방마다 다르다. 지금 목록에서 같은 종류의 대상(부위, 높이, 거리)을 고른다.")
         return "\n".join(lines) + "\n\n", shown
+
+
+MIN_TRIED = 5
+
+
+def _key_of(instruction: str, context: dict) -> str:
+    v = S.view_of(instruction)
+    d = {"events": context.get("events") or [], "current_command": context.get("current_command") or {}}
+    return S.canonical(S.situation_tags(d, v))
+
+
+def _retrieve_risk(self, instruction, context, k_good, k_bad, exclude_room):
+    key = _key_of(instruction, context)
+    if not key:
+        return "", {}
+    room = int(f(context.get("room"), -1)) if exclude_room else None
+    used_key, pool = self._pool(key, room)
+    by = collections.defaultdict(list)
+    for e in pool:
+        by[signature(e)].append(e)
+    stats = {sig: (len(es), sum(e["to_meal"] for e in es), sum(e["went_wrong"] for e in es)) for sig, es in by.items()}
+    enough = {s: v for s, v in stats.items() if v[0] >= MIN_TRIED} or stats
+    if not enough or not any(v[1] or v[2] for v in enough.values()):
+        return "", {"situation": key}
+    rate = lambda v: (v[1] - v[2]) / v[0]
+    good = sorted((s for s in enough if enough[s][1]), key=lambda s: (-rate(enough[s]), -enough[s][0]))[:k_good]
+    bad = sorted((s for s in enough if enough[s][2] and s not in good),
+                 key=lambda s: (-(enough[s][2] / enough[s][0]), -enough[s][0]))[:k_bad]
+    lines = [f"[내 과거 경험: 지금과 같은 상황({used_key})에서, 다른 방에서 내가 한 행동과 그 결과]"]
+    shown = {"situation": key, "used": used_key, "mode": "risk", "good": [], "bad": []}
+    for tag, sigs in (("good", good), ("bad", bad)):
+        for sig in sigs:
+            n, meal, wrong = enough[sig]
+            ex = next((e for e in by[sig] if (e["to_meal"] if tag == "good" else e["went_wrong"])), by[sig][0])
+            lines.append(f"- {sig}: {n}번 중 흡혈 성공으로 이어짐 {meal}번, 잘못됨(손 움직임이나 곧 잡힘) {wrong}번. "
+                         f"예: {ex['state']} → {ex['action']} → {ex['after_s']:.1f}초 뒤 {ex['after']}")
+            shown[tag].append({"sig": sig, "tried": n, "meal": meal, "wrong": wrong,
+                               "example": f"{ex['run']}/{ex['episode']}@{ex['t']}"})
+    lines.append("피부와 후보 번호는 방마다 다르다. 지금 목록에서 같은 종류의 대상(부위, 높이, 거리)을 고른다.")
+    return "\n".join(lines) + "\n\n", shown
+
+
+Memory._retrieve_risk = _retrieve_risk
 
 
 def main() -> int:
