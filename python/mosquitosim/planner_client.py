@@ -21,6 +21,7 @@ class PlanResult:
     service_time: float     # server-measured compute time (s)
     wall_time: float        # client-measured round trip (s)
     error: Optional[str] = None
+    memory: Optional[dict] = None   # what the server's experience memory showed (11/29)
 
 
 class PlannerClient:
@@ -28,9 +29,11 @@ class PlannerClient:
         self.url = url.rstrip("/")
         self.timeout = timeout
 
-    def plan(self, instruction: str, images: Sequence[str], use_images: bool) -> PlanResult:
-        body = json.dumps({"instruction": instruction, "images": list(images),
-                           "use_images": use_images}).encode("utf-8")
+    def plan(self, instruction: str, images: Sequence[str], use_images: bool,
+             context: Optional[dict] = None) -> PlanResult:
+        """context (11/29): events, room and current command of the request, for the server's experience memory."""
+        body = json.dumps({"instruction": instruction, "images": list(images), "use_images": use_images,
+                           **({"context": context} if context else {})}).encode("utf-8")
         req = urllib.request.Request(self.url + "/plan", data=body,
                                      headers={"Content-Type": "application/json"})
         t0 = time.perf_counter()
@@ -40,4 +43,7 @@ class PlannerClient:
         except Exception as e:  # network error, timeout, bad JSON: an invalid response
             return PlanResult("", 0.0, time.perf_counter() - t0, error=str(e))
         wall = time.perf_counter() - t0
-        return PlanResult(out.get("text", ""), float(out.get("service_time", wall)), wall)
+        return PlanResult(out.get("text", ""), float(out.get("service_time", wall)), wall,
+                          memory=out.get("memory"))
+
+    plan.accepts_context = True

@@ -206,11 +206,14 @@ class EvalLoop:
 
         use_images = cond == "vlm"
         images = msg.get("images") or []
+        args = (msg["instruction"], images, use_images)
+        if getattr(self.planner, "accepts_context", False):   # experience memory on the server (11/29)
+            args += ({"events": msg.get("events"), "room": room, "current_command": msg.get("current_command")},)
         if self._executor is not None:  # realtime: do not block the simulation
-            fut = self._executor.submit(self.planner, msg["instruction"], images, use_images)
+            fut = self._executor.submit(self.planner, *args)
             self._inflight.append((fut, log, self.now))
             return
-        result = self.planner(msg["instruction"], images, use_images)  # Unity waits meanwhile
+        result = self.planner(*args)  # Unity waits meanwhile
         self._finish(log, result, self.cfg.latency.delay(result.service_time))
 
     def _poll_realtime(self) -> None:
@@ -233,6 +236,8 @@ class EvalLoop:
         log.update(raw=result.text, error=result.error, valid=cmd is not None,
                    command=None if cmd is None else {"subgoal": cmd.subgoal.name, **({"target": cmd.target} if cmd.target else {})},
                    service_time=result.service_time, wall_time=result.wall_time, delay=delay)
+        if getattr(result, "memory", None):
+            log["memory"] = result.memory
         if cmd is not None:
             apply_at = log["requested_at"] + delay
             if self.cfg.latency.kind == "realtime":

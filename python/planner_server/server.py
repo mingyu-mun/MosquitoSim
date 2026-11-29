@@ -29,6 +29,7 @@ from backends import make_backend  # noqa: E402
 class PlannerHandler(BaseHTTPRequestHandler):
     backend = None
     rules_info = None
+    memory = None
     lock = threading.Lock()
 
     def log_message(self, fmt, *args):  # quiet
@@ -45,7 +46,8 @@ class PlannerHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             self._send(200, {"ok": True, "backend": self.backend.name, "model": self.backend.model,
-                             "rules": self.rules_info})
+                             "rules": self.rules_info,
+                             "memory": None if self.memory is None else len(self.memory.entries)})
         else:
             self._send(404, {"error": "not found"})
 
@@ -56,12 +58,17 @@ class PlannerHandler(BaseHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length", "0"))
             req = json.loads(self.rfile.read(n).decode("utf-8"))
+            instruction, shown = req["instruction"], None
+            if self.memory is not None and req.get("context"):   # 11/29: the planner's own past decisions
+                block, shown = self.memory.retrieve(instruction, req["context"])
+                instruction = block + instruction
             with self.lock:  # serialize: queue time is excluded from service_time
                 t0 = time.perf_counter()
-                text = self.backend.generate(req["instruction"], req.get("images", []),
+                text = self.backend.generate(instruction, req.get("images", []),
                                              bool(req.get("use_images", True)))
                 service = time.perf_counter() - t0
-            self._send(200, {"text": text, "service_time": service, "backend": self.backend.name})
+            self._send(200, {"text": text, "service_time": service, "backend": self.backend.name,
+                             **({"memory": shown} if shown else {})})
         except Exception as e:  # report as a failed call; the client logs it as invalid
             self._send(500, {"error": repr(e)})
 
@@ -85,7 +92,14 @@ def main() -> int:
     ap.add_argument("--port", type=int, default=8008)
     ap.add_argument("--rules", default=None,
                     help="rules.txt the planner wrote for itself (rules.py), appended to the system prompt (11/29)")
+    ap.add_argument("--memory", default=None,
+                    help="memory.json of the planner's own past decisions (memory.py), shown by situation (11/29)")
     args = ap.parse_args()
+
+    if args.memory:
+        from memory import Memory
+        PlannerHandler.memory = Memory.load(Path(args.memory))
+        print(f"memory {args.memory}: {len(PlannerHandler.memory.entries)} decisions")
 
     if args.rules:
         from mosquitosim.prompt import set_rules

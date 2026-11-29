@@ -16,7 +16,9 @@ param(
   [int]$Timeout = 9000,   # s per condition; a slow VLM run with rules took over 3600 s (11/29)
   [int]$ImageSize = 448,
   # rules.txt the planner wrote for itself (rules.py), appended to its system prompt (11/29); "" = none
-  [string]$Rules = ""
+  [string]$Rules = "",
+  # memory.json of the planner's own past decisions (memory.py), shown by situation (11/29); "" = none
+  [string]$Memory = ""
 )
 $ErrorActionPreference = "Continue"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -34,7 +36,7 @@ $PyEval = Join-Path $Root ".venv\Scripts\python.exe"
 $PolicyPath = Join-Path $Root $Policy
 $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
-Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]"
+Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]  memory [$Memory]"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
 # 11/29: an Editor that is closed (or a request it never picked up) makes evaluate.py time out after 60 s
 if (-not (Get-Process -Name "Unity" -ErrorAction SilentlyContinue)) { Say "FAILED: the Unity Editor is not running; open the project and run again"; exit 1 }
@@ -55,6 +57,11 @@ foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where
       if (-not (Test-Path $Rules)) { Say "MISSING rules: $Rules"; break }
       $sargs += @("--rules", "`"$((Resolve-Path $Rules).Path)`"")
       Copy-Item $Rules (Join-Path $Out "rules_used.txt")
+    }
+    if ($Memory) {
+      if (-not (Test-Path $Memory)) { Say "MISSING memory: $Memory"; break }
+      $sargs += @("--memory", "`"$((Resolve-Path $Memory).Path)`"")
+      Copy-Item $Memory (Join-Path $Out "memory_used.json")
     }
     $Server = Start-Process -FilePath $PyPlan -WindowStyle Minimized -PassThru -ArgumentList $sargs `
       -RedirectStandardOutput (Join-Path $Out "server_out.txt") -RedirectStandardError (Join-Path $Out "server_err.txt")

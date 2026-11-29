@@ -108,3 +108,18 @@ def test_prompt_shows_images_of_a_good_and_a_bad_decision(tmp_path):
     assert "[예시 이미지]" in text and text.index("[예시 이미지]") < text.index("[쓰는 법]")
     parts, meta = rules.build_prompt(rules.load_history(h), images=False)
     assert not [p for p in parts if isinstance(p, dict)] and "[예시 이미지]" not in rules.as_text(parts)
+
+
+def test_memory_shows_other_rooms_by_situation(tmp_path):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "planner_server"))
+    from memory import Memory, entries_of
+    a = tmp_path / "cmp" / "eval" / "vlm__x"
+    make_run(a, [("True", "False", "False"), ("False", "True", "False"), ("True", "False", "False")])
+    m = Memory(entries_of(a))
+    ctx = {"events": ["alert_start"], "room": 0, "current_command": {"subgoal": "HIDE", "target": "P2"}}
+    text, shown = m.retrieve(INSTR, ctx)
+    assert shown["situation"] == "경계 시작" and "r00e0000" not in json.dumps(shown)   # its own room is left out
+    assert shown["good"][0]["n"] == 1 and shown["good"][0]["tried"] == 2              # rooms 1 and 2 remain
+    assert "P3" not in text and "HIDE(높은 곳)" in text
+    text, shown = m.retrieve(INSTR, {"events": ["hand_active"], "room": 5})
+    assert shown.get("used") == "손 움직임" or text == ""
