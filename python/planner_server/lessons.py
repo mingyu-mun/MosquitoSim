@@ -116,12 +116,16 @@ def trace(ep_id: str, e, ds) -> str:
              f"결과: {outcome(e)} | 착지 {e.get('landings')}회, 흡혈 도중 이륙 {e.get('feed_breaks')}회, "
              f"경계 {f(e.get('alert_time')):.0f}초, 숨기 지시 중 {f(e.get('hide_time')):.0f}초"]
     end = f(e["sim_time"])
+
+    def at(d):  # episode-relative time (requested_at is the eval loop's global clock)
+        return f(d.get("sim_time"), f(d.get("requested_at")))
+
     for i, d in enumerate(ds):
-        t = f(d.get("requested_at"), f(d.get("sim_time")))
+        t = at(d)
         ev = ", ".join(EVENT_KO.get(x, x) for x in d.get("events") or []) or "-"
         nxt = ds[i + 1] if i + 1 < len(ds) else None
         if nxt is not None:
-            after = (f"{f(nxt.get('requested_at'), f(nxt.get('sim_time'))) - t:.1f}초 뒤 "
+            after = (f"{at(nxt) - t:.1f}초 뒤 "
                      + (", ".join(EVENT_KO.get(x, x) for x in nxt.get("events") or []) or "다음 결정"))
         else:
             after = f"{max(0.0, end - t):.1f}초 뒤 에피소드 끝: {outcome(e)}"
