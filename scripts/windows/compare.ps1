@@ -15,8 +15,8 @@ param(
   [string]$Unity = "$env:USERPROFILE\Documents\MosquitoSim\Source\repos\MosquitoSim\unity",
   [int]$Timeout = 3600,
   [int]$ImageSize = 448,
-  # playbook.json the planner server appends to its system prompt (11/29); "" = no memory
-  [string]$Playbook = ""
+  # rules.txt the planner wrote for itself (rules.py), appended to its system prompt (11/29); "" = none
+  [string]$Rules = ""
 )
 $ErrorActionPreference = "Continue"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -34,7 +34,7 @@ $PyEval = Join-Path $Root ".venv\Scripts\python.exe"
 $PolicyPath = Join-Path $Root $Policy
 $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
-Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  playbook [$Playbook]"
+Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
 
 $GpuCsv = Join-Path $Out "gpu.csv"
@@ -43,14 +43,14 @@ $GpuProc = Start-Process -FilePath "nvidia-smi" -WindowStyle Hidden -PassThru `
 $Server = $null
 
 foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
-  if ($cond -like "vlm*" -and (Health)) { Say "WARNING: a planner server was already running; its playbook may differ: $((Health) | ConvertTo-Json -Compress)" }
+  if ($cond -like "vlm*" -and (Health)) { Say "WARNING: a planner server was already running; its rules may differ: $((Health) | ConvertTo-Json -Compress)" }
   if ($cond -like "vlm*" -and -not (Health)) {
     $sargs = @("-u", "`"$Root\python\planner_server\server.py`"", "--backend", "transformers",
                "--model", "`"$Root\models\Qwen3-VL-4B-Instruct`"", "--warmup", "2")
-    if ($Playbook) {
-      if (-not (Test-Path $Playbook)) { Say "MISSING playbook: $Playbook"; break }
-      $sargs += @("--playbook", "`"$((Resolve-Path $Playbook).Path)`"")
-      Copy-Item $Playbook (Join-Path $Out "playbook_used.json")
+    if ($Rules) {
+      if (-not (Test-Path $Rules)) { Say "MISSING rules: $Rules"; break }
+      $sargs += @("--rules", "`"$((Resolve-Path $Rules).Path)`"")
+      Copy-Item $Rules (Join-Path $Out "rules_used.txt")
     }
     $Server = Start-Process -FilePath $PyPlan -WindowStyle Minimized -PassThru -ArgumentList $sargs `
       -RedirectStandardOutput (Join-Path $Out "server_out.txt") -RedirectStandardError (Join-Path $Out "server_err.txt")

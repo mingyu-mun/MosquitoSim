@@ -1,4 +1,4 @@
-"""Situation-level view of one evaluation run, for the playbook's situation Reflector (11/29).
+"""Situation-level view of one evaluation run, for the rule writer (rules.py, 11/29).
 
 Every planner decision is put in a situation (the event that triggered it, the instruction that was running, the
 human's alert state, whether the mosquito was landed) and its action is described by room-independent attributes
@@ -28,39 +28,20 @@ AFTER = [("hand_active", "손 움직임"), ("alert_start", "경계 시작"), ("a
          ("hide_stale", "숨은 곳에서 경계 지속"), ("subgoal_timeout", "지시 시간 초과"),
          ("subgoal_achieved", "지시 달성")]
 
-# Situation tags in one fixed order (keys are the tags joined with " + "), and how each is recognised in a
-# rule's wording.
-TAG_TEXT = [("에피소드 시작", r"에피소드\s*시작|^\s*시작\s*(시|직후|때)|처음"),
-            ("경계 시작", r"경계(가)?\s*시작|경계할\s*때"),
-            ("경계 끝", r"경계(가)?\s*(끝|풀|해제)"),
-            ("손 움직임", r"손(이)?\s*(움직임|움직일|움직이)(?!이\s*없|\s*없)"),
-            ("손 쉼", r"손(이)?\s*(쉬|움직임이\s*없|움직이지\s*않)"),
-            ("숨은 곳에서 경계 지속", r"숨은\s*곳에서|숨어\s*있"),
-            ("지시 시간 초과", r"시간\s*초과|착지\s*실패|못\s*(감|가)|도착\s*(못|실패)"),
-            ("지시 달성", r"지시\s*달성|도착\s*후|도착했"),
-            ("접근 지시", r"APPROACH|접근"),
-            ("숨기 지시", r"HIDE|숨기|숨는"),
-            ("이동 지시", r"MOVE_TO|이동"),
-            ("회피 지시", r"EVADE|회피"),
-            ("평온", r"평온|경계\s*(전|아닐|없)"),
-            ("경계 중", r"경계\s*중|경계\s*상태|경계가\s*지속"),
-            ("착지 중", r"착지\s*(후|중|상태)|흡혈\s*(중|이\s*시작|을\s*시작|시작)")]
-TAG_ORDER = [t for t, _ in TAG_TEXT]
+# Situation tags in one fixed order (keys are the tags joined with " + ")
+TAG_ORDER = ["에피소드 시작", "경계 시작", "경계 끝", "손 움직임", "숨은 곳에서 경계 지속", "지시 시간 초과", "지시 달성",
+             "접근 지시", "숨기 지시", "이동 지시", "회피 지시", "평온", "경계 중", "착지 중"]
 
 
 def canonical(tags) -> str:
     return " + ".join(t for t in TAG_ORDER if t in set(tags))
 
 
-# Wording the playbook may use (shown to the Reflectors and the Curator). Every word maps to something the
-# planner reads in its own instruction.
-SITUATION_WORDS = ("에피소드 시작, 평온, 경계 시작, 경계 중, 경계 끝, 손 움직임, 손 쉼, 지시 시간 초과, 지시 달성, "
-                   "착지 중, 숨은 곳에서 경계 지속, 접근/숨기/이동/회피 지시 중, 사람이 걷는 중, 손이 가까움")
-TARGET_WORDS = ("피부: 부위 이름(머리, 왼팔, 오른팔, 왼쪽 종아리, 오른쪽 종아리), 가장 가까운 피부, 착지 실패하지 않은 피부. "
-                "후보 지점: 높은 곳 / 낮은 곳, 머리에서 먼 편 / 가까운 편, 모기에서 가까운 편 / 먼 편, 지금 숨은 곳이 아닌 곳")
-RULE_FORMAT = ("'상황: (언제) → 행동: (APPROACH·HIDE·MOVE_TO·EVADE 중 하나) (대상)'. 상황은 다음 말로 쓴다: "
-               + SITUATION_WORDS + ". 대상은 번호(S1, P3) 대신 다음 속성으로 쓴다: " + TARGET_WORDS
-               + ". 거리·시각 숫자는 쓰지 않는다")
+# Words for situations and targets that map to what the planner reads in its own instruction
+SITUATION_WORDS = ("에피소드 시작, 평온, 경계 시작, 경계 중, 경계 끝, 손이 움직임, 지시 시간 초과, 지시 달성, 착지 중(흡혈 중), "
+                   "숨은 곳에서 경계 지속, 착지 실패로 표시된 피부, 사람이 걷는 중")
+TARGET_WORDS = ("피부: 부위 이름(머리, 왼팔, 오른팔, 왼쪽 종아리, 오른쪽 종아리), 가장 가까운 피부, 착지 실패로 표시되지 않은 피부. "
+                "후보 지점: 높은 곳 / 낮은 곳, 머리에서 먼 편 / 가까운 편, 모기에서 가까운 편 / 먼 편, 지금 숨은 곳 / 다른 곳")
 
 _RE_SKIN = re.compile(r"(S\d) ([^,\d]+?) ([\d.]+)m(\(착지 실패\))?")
 _RE_CAND = re.compile(r"(P\d+) ([\d.]+)m / ([\d.]+)m / ([\d.]+)m(\(지금 숨은 곳\))?")
@@ -188,7 +169,7 @@ class Decision:
 
 def collect(episodes: Dict[str, dict], decisions: Dict[str, List[dict]], skip=()) -> Dict[str, List[Decision]]:
     """situation key -> decisions in it. Episodes in `skip` (the gate's) are left out."""
-    from lessons import state_of
+    from runs import state_of
     out: Dict[str, List[Decision]] = collections.defaultdict(list)
     for ep, ds in decisions.items():
         short = ep.split("/")[-1]

@@ -1,0 +1,74 @@
+"""Reading one evaluation run (episodes.csv + decisions.jsonl) and calling the planner model for text (11/29)."""
+from __future__ import annotations
+
+import collections
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+
+def load(run: Path):
+    """{episode: row of episodes.csv}, {episode: [decisions in order]}."""
+    run = Path(run)
+    episodes = {r["episode"]: r for r in csv.DictReader(open(run / "episodes.csv", encoding="utf-8"))}
+    decisions = collections.defaultdict(list)
+    for line in open(run / "decisions.jsonl", encoding="utf-8"):
+        if line.strip():
+            d = json.loads(line)
+            if d["episode"] in episodes:
+                decisions[d["episode"]].append(d)
+    for v in decisions.values():
+        v.sort(key=lambda d: d["decision"])
+    return episodes, dict(decisions)
+
+
+def f(x, default=0.0):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return default
+
+
+def result(e) -> str:
+    return ("success" if e["success"] == "True" else "caught" if e["caught"] == "True"
+            else "trapped" if e.get("trapped") == "True" else "timeout")
+
+
+def state_of(instr: str) -> str:
+    """The parts of the instruction that describe the moment (human, hand, mosquito, failed skins)."""
+    parts = []
+    m = re.search(r"사람: ([^\n.]*)", instr)
+    if m:
+        parts.append("사람 " + m.group(1))
+    m = re.search(r"손: ([^\n]*?)\.?\n", instr)
+    if m:
+        parts.append("손 " + m.group(1))
+    m = re.search(r"모기: ([^\n]*?)\.?\n", instr)
+    if m:
+        parts.append("모기 " + m.group(1))
+    if "(착지 실패)" in instr:
+        parts.append("착지 실패 표시된 피부 있음")
+    return ", ".join(parts)
+
+
+class Writer:
+    """The planner's own model (text only, greedy) as a writer."""
+
+    def __init__(self, model: str) -> None:
+        from backends import TransformersBackend
+        self.be = TransformersBackend(model)
+
+    def __call__(self, system: str, user: str, max_new_tokens: int) -> str:
+        msgs = [{"role": "system", "content": [{"type": "text", "text": system}]},
+                {"role": "user", "content": [{"type": "text", "text": user}]}]
+        be = self.be
+        inputs = be.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True,
+                                                  return_tensors="pt").to(be.net.device)
+        with be.torch.inference_mode():
+            out = be.net.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+        return be.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()

@@ -18,18 +18,20 @@ SYSTEM_PROMPT = (
 
 NOIMG_NOTE = "이미지는 주어지지 않는다. 글로 된 상황만 보고 고른다."
 
-# 11/29: playbook (lessons from earlier runs) appended to the system prompt; empty = no memory.
-PLAYBOOK_HEADER = "[플레이북: 지난 실험에서 정리한 규칙. 지금 상황에 맞는 항목만 따른다]"
-_playbook = ""
+# 11/29: rules the planner model wrote for itself from earlier results (planner_server/rules.py), appended to the
+# system prompt; empty = none.
+RULES_HEADER = "[규칙: 지난 실험 결과를 보고 정리한 규칙. 지금 상황에 맞는 규칙만 따른다]"
+_rules = ""
 
 
-def set_playbook(text: str) -> None:
-    global _playbook
-    _playbook = (text or "").strip()
+def set_rules(text: str) -> None:
+    global _rules
+    _rules = (text or "").strip()
 
 
 def system_prompt() -> str:
-    return SYSTEM_PROMPT + ("\n\n" + PLAYBOOK_HEADER + "\n" + _playbook if _playbook else "")
+    return SYSTEM_PROMPT + ("\n\n" + RULES_HEADER + "\n" + _rules if _rules else "")
+
 
 MAX_NEW_TOKENS = 32
 
