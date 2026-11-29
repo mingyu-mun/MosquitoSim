@@ -25,8 +25,14 @@ PROMPT_RULES = (
     "- 사람이 '평온'하면 숨지 말고 APPROACH로 피부에 접근한다. HIDE는 사람이 '경계 중'일 때만 쓴다.\n"
     "- 이미지는 어느 피부나 지점으로 갈지 고를 때 참고하고, 위험 판단은 글로 된 상황을 따른다."
 )
-if os.environ.get("MOSQ_PROMPT_VARIANT", "") == "rules":
+_VARIANT = os.environ.get("MOSQ_PROMPT_VARIANT", "")
+if _VARIANT == "rules":
     SYSTEM_PROMPT = SYSTEM_PROMPT + PROMPT_RULES
+elif _VARIANT == "lessons":
+    # Lessons the model wrote itself from its own train-split results (planner_server/lessons.py, observable
+    # information only); the file is MOSQ_LESSONS_FILE.
+    with open(os.environ["MOSQ_LESSONS_FILE"], encoding="utf-8") as _f:
+        SYSTEM_PROMPT = SYSTEM_PROMPT + "\n[지난 실험에서 스스로 정리한 교훈]\n" + _f.read().strip()
 
 NOIMG_NOTE = "이미지는 주어지지 않는다. 글로 된 상황만 보고 고른다."
 
