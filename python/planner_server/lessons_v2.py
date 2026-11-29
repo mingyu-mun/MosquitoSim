@@ -187,18 +187,22 @@ ASK_C = ("위는 가설을 기록으로 확인해서 남긴 교훈들이다. 겹
          "형식(교훈마다 한 줄): - (상황)일 때 (무엇을 고르고 무엇을 피한다). (근거 숫자)")
 
 
-def parse_query(text: str) -> Optional[Tuple[Dict[str, str], List[str]]]:
+def parse_query(text: str, pair_choices: List[str]) -> Tuple[Optional[Tuple[Dict[str, str], List[str]]], str]:
+    """The model's question. With one choice only, the pair's other choice is added (the situation stays the model's)."""
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
-        return None
+        return None, "no json"
     try:
         q = json.loads(m.group(0))
     except json.JSONDecodeError:
-        return None
+        return None, "bad json"
     sit = {k: v for k, v in (q.get("상황") or {}).items() if k in KEYS and v in KEYS[k]}
-    ch = [c for c in (q.get("선택") or []) if c in SUBGOALS]
-    ch = list(dict.fromkeys(ch))
-    return (sit, ch) if len(ch) >= 2 else None
+    ch = list(dict.fromkeys(c for c in (q.get("선택") or []) if c in SUBGOALS))
+    note = "own"
+    if len(ch) < 2:
+        ch = list(dict.fromkeys(ch + pair_choices))
+        note = "own situation, pair choices added"
+    return ((sit, ch), note) if len(ch) >= 2 else (None, "no choices")
 
 
 def moment(tag: str, r: dict) -> str:
@@ -239,7 +243,7 @@ def main() -> int:
         prompt_a = moment("A", a) + "\n\n" + moment("B", b) + "\n\n" + ASK_A
         ans_a = write(SYSTEM, prompt_a, 160)
         hyp = (re.search(r"가설:\s*(.*)", ans_a) or [None, ans_a.splitlines()[0] if ans_a else ""])[1]
-        q = parse_query(ans_a)
+        q, q_note = parse_query(ans_a, sorted({a["choice"], b["choice"]}))
         fallback = q is None
         n_fallback += fallback
         if fallback:  # the model's question could not be read: ask about this pair's own situation and choices
@@ -251,7 +255,7 @@ def main() -> int:
         lesson = (re.search(r"교훈:\s*(.*)", ans_b) or [None, ""])[1].strip()
         rec_ = {"pair": i + 1, "a": a["episode"] + f"@{a['t']:.1f}", "b": b["episode"] + f"@{b['t']:.1f}",
                 "prompt_a": prompt_a, "answer_a": ans_a, "hypothesis": hyp, "query": {"상황": q[0], "선택": q[1]},
-                "query_fallback": fallback, "counts": raw, "prompt_b": prompt_b, "answer_b": ans_b,
+                "query_fallback": fallback, "query_note": q_note, "counts": raw, "prompt_b": prompt_b, "answer_b": ans_b,
                 "verdict": verdict, "lesson": lesson}
         log.write(json.dumps(rec_, ensure_ascii=False) + "\n")
         log.flush()
