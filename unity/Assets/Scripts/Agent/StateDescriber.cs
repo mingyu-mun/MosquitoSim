@@ -155,6 +155,16 @@ namespace MosquitoSim
                 if (v.Skins[i].Failed) sb.Append("(착지 실패)");
             }
             sb.Append('\n');
+            // 11/30 experiment: the nearest skin of the list above, written out (the 4B planner could not pick it itself).
+            if (v.Skins.Count > 0)
+            {
+                int n = 0;
+                for (int i = 1; i < v.Skins.Count; i++) if (v.Skins[i].Dist < v.Skins[n].Dist) n = i;
+                sb.Append("가장 가까운 피부: ").Append(v.Skins[n].Id).Append(' ').Append(v.Skins[n].Name).Append(' ')
+                  .Append(F(v.Skins[n].Dist)).Append('m');
+                if (v.Skins[n].Failed) sb.Append("(착지 실패)");
+                sb.Append('\n');
+            }
 
             if (v.Candidates.Count > 0)
             {
