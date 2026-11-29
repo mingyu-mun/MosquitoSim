@@ -15,7 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 def load(run: Path):
     """{episode: row of episodes.csv}, {episode: [decisions in order]}."""
     run = Path(run)
-    episodes = {r["episode"]: r for r in csv.DictReader(open(run / "episodes.csv", encoding="utf-8"))}
+    # episodes.csv is written at the end; episodes_partial.csv as episodes finish (a run cut short keeps it)
+    table = run / "episodes.csv" if (run / "episodes.csv").exists() else run / "episodes_partial.csv"
+    episodes = {r["episode"]: r for r in csv.DictReader(open(table, encoding="utf-8"))}
     decisions = collections.defaultdict(list)
     for line in open(run / "decisions.jsonl", encoding="utf-8"):
         if line.strip():

@@ -143,7 +143,8 @@ def attempt_text(a: dict) -> str:
     s = a["score"]
     note = NOTES.get(a.get("note", ""), "")
     head = (f"시도 {a['id']}" + (f" ({note})" if note else "") + f": 성공 {s['success']}/{s['n']}, 잡힘 {s['caught']}, "
-            f"90초 시간 초과 {s['timeout']}" + (f", 트랩 {s['trapped']}" if s.get("trapped") else ""))
+            f"90초 시간 초과 {s['timeout']}" + (f", 트랩 {s['trapped']}" if s.get("trapped") else "")
+            + (f" (시간 제한으로 {s['n']}개만 끝남)" if s["n"] < 48 else ""))
     body = "\n".join(f"  - {r}" for r in a["rules"]) or "  (규칙 없음)"
     return head + "\n" + body
 

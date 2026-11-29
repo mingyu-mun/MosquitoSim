@@ -43,7 +43,9 @@ EPISODE_FIELDS = ("episode", "room", "stage", "success", "caught", "trapped", "t
                   "fixed_skin", "fed_skin", "start_dist",
                   "hide_commands", "evade_commands", "landings", "feed_breaks", "feed_best", "alert_time", "hide_time",
                   # hiding spots given / reached (11/29)
-                  "hide_spots", "hide_arrived")
+                  "hide_spots", "hide_arrived",
+                  # mosquito start position, heading and human yaw, to check that runs share their starts (11/29)
+                  "start_key")
 PROBE_FIELDS = ("probe_subgoal", "probe_target", "probe_outcome", "probe_time", "probe_start_dist",
                 "probe_min_dist", "probe_path_blocked", "probe_target_height", "probe_target_hidden",
                 "probe_spotted", "probe_valid", "probe_wait", "probe_travel", "probe_arrived",

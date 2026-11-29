@@ -149,17 +149,29 @@ def main() -> int:
                       no_graphics=not needs_images, seed=args.eval_seed, port=args.port)
 
     decisions_f = open(out / "decisions.jsonl", "w", encoding="utf-8")
+    fields = ["condition", "latency", *EPISODE_FIELDS, *PROBE_FIELDS]
+    # 11/29: every finished episode is also written at once, so a run stopped by a time limit keeps its results
+    partial_f = open(out / "episodes_partial.csv", "w", newline="", encoding="utf-8")
+    partial = csv.DictWriter(partial_f, fieldnames=fields)
+    partial.writeheader()
+
+    def on_episode(e: dict) -> None:
+        partial.writerow({k: e.get(k) for k in fields})
+        partial_f.flush()
+        print(f"{e['episode']}: success={e['success']} caught={e['caught']}", flush=True)
+
     cfg = EvalConfig(args.condition, latency, args.episodes, args.rooms)
     loop = EvalLoop(env, policy, cfg, planner,
-                    on_decision=lambda d: decisions_f.write(json.dumps(d, ensure_ascii=False) + "\n"),
-                    on_episode=lambda e: print(f"{e['episode']}: success={e['success']} caught={e['caught']}"))
+                    on_decision=lambda d: (decisions_f.write(json.dumps(d, ensure_ascii=False) + "\n"),
+                                           decisions_f.flush()),
+                    on_episode=on_episode)
     try:
         result = loop.run()
     finally:
         decisions_f.close()
+        partial_f.close()
         env.close()
 
-    fields = ["condition", "latency", *EPISODE_FIELDS, *PROBE_FIELDS]
     with open(out / "episodes.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()

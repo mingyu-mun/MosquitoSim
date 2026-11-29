@@ -13,7 +13,7 @@ param(
   [string]$Policy = "policies\stage2_collision\Mosquito_s1.onnx",
   [string]$Params = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1",
   [string]$Unity = "$env:USERPROFILE\Documents\MosquitoSim\Source\repos\MosquitoSim\unity",
-  [int]$Timeout = 3600,
+  [int]$Timeout = 9000,   # s per condition; a slow VLM run with rules took over 3600 s (11/29)
   [int]$ImageSize = 448,
   # rules.txt the planner wrote for itself (rules.py), appended to its system prompt (11/29); "" = none
   [string]$Rules = ""

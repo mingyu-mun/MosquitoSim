@@ -51,7 +51,7 @@ echo === round %1: measuring the rules (48 episodes)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0compare.ps1" -Conditions vlm -ImageSize 336 -Rules "!OUT!\rules.txt" -Params "%PARAMS%"
 set RUN=
 for /f "delims=" %%d in ('dir /b /ad /o-d "%ROOT%\results\compare"') do if "!RUN!"=="" set RUN=%ROOT%\results\compare\%%d
-if not exist "!RUN!\eval\vlm__val__p1s1__fixed0\episodes.csv" (
+if not exist "!RUN!\eval\vlm__val__p1s1__fixed0\episodes.csv" if not exist "!RUN!\eval\vlm__val__p1s1__fixed0\episodes_partial.csv" (
   echo no episodes.csv in !RUN! - was the Unity Editor open? See !RUN!\eval_vlm_err.txt
   exit /b 1
 )
