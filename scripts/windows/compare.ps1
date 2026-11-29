@@ -36,6 +36,10 @@ $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
 Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
+# 11/29: an Editor that is closed (or a request it never picked up) makes evaluate.py time out after 60 s
+if (-not (Get-Process -Name "Unity" -ErrorAction SilentlyContinue)) { Say "FAILED: the Unity Editor is not running; open the project and run again"; exit 1 }
+$Req = Join-Path $Unity "AutoTest\request.txt"
+if (Test-Path $Req) { Say "FAILED: $Req is still there (the Editor did not pick up an earlier request); delete it, check the Editor, run again"; exit 1 }
 
 $GpuCsv = Join-Path $Out "gpu.csv"
 $GpuProc = Start-Process -FilePath "nvidia-smi" -WindowStyle Hidden -PassThru `
