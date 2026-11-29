@@ -13,7 +13,8 @@ param(
   [string]$Policy = "policies\stage2_collision\Mosquito_s1.onnx",
   [string]$Params = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1",
   [string]$Unity = "$env:USERPROFILE\Documents\MosquitoSim\Source\repos\MosquitoSim\unity",
-  [int]$Timeout = 3600
+  [int]$Timeout = 3600,
+  [int]$ImageSize = 448
 )
 $ErrorActionPreference = "Continue"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -31,7 +32,7 @@ $PyEval = Join-Path $Root ".venv\Scripts\python.exe"
 $PolicyPath = Join-Path $Root $Policy
 $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
-Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]"
+Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
 
 $GpuCsv = Join-Path $Out "gpu.csv"
@@ -51,7 +52,7 @@ foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where
   }
   $eargs = @("-u", "`"$Root\python\evaluation\evaluate.py`"", "--policy", "`"$PolicyPath`"", "--stage", $Stage,
              "--split", $Split, "--condition", $cond, "--episodes", $Episodes, "--rooms", $Rooms,
-             "--eval-seed", $EvalSeed, "--latency", "fixed:0", "--out", "`"$Out\eval`"")
+             "--eval-seed", $EvalSeed, "--latency", "fixed:0", "--image-size", $ImageSize, "--out", "`"$Out\eval`"")
   foreach ($kv in ($Params -split "\s+" | Where-Object { $_ })) { $eargs += @("--param", $kv) }
   $Eval = Start-Process -FilePath $PyEval -ArgumentList $eargs -WindowStyle Minimized -PassThru -WorkingDirectory $Root `
     -RedirectStandardOutput (Join-Path $Out "eval_$cond.txt") -RedirectStandardError (Join-Path $Out "eval_${cond}_err.txt")
