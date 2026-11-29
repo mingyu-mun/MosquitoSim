@@ -76,6 +76,13 @@ foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where
 }
 
 Stop-Process -Id $GpuProc.Id -ErrorAction SilentlyContinue
+# A few planner images per VLM condition, copied to a shallow folder so they are easy to open and check
+foreach ($d in (Get-ChildItem -Path (Join-Path $Out "eval") -Directory -Filter "vlm*" -ErrorAction SilentlyContinue)) {
+  $dst = Join-Path $Out ("sample_images\" + $d.Name.Split("__")[0])
+  New-Item -ItemType Directory -Force -Path $dst | Out-Null
+  Get-ChildItem -Path $d.FullName -Recurse -Filter "d00[01]_*.png" -ErrorAction SilentlyContinue | Select-Object -First 10 |
+    ForEach-Object { Copy-Item $_.FullName (Join-Path $dst ($_.Directory.Name + "_" + $_.Name)) }
+}
 if ($Server) { Stop-Process -Id $Server.Id -ErrorAction SilentlyContinue; Say "planner server stopped" }
 # Success per condition from the episode tables
 Get-ChildItem -Path (Join-Path $Out "eval") -Recurse -Filter "episodes.csv" -ErrorAction SilentlyContinue | ForEach-Object {
