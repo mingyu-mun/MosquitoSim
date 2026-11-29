@@ -282,6 +282,8 @@ def cmd_write(args) -> int:
         return 1
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    print(f"writing attempt a{len(hist['attempts'])} (history: "
+          + ", ".join(f"{x['id']} {x['score']['success']}/{x['score']['n']}" for x in hist["attempts"]) + ")", flush=True)
     prompt, meta = build_prompt(hist, args.max_rules, images=not args.no_images)
     (out / "prompt.txt").write_text(SYSTEM + "\n\n" + as_text(prompt) + "\n", encoding="utf-8")
     print(f"prompt: {len(as_text(prompt))} chars, {len(meta['images'])} example decisions with images", flush=True)

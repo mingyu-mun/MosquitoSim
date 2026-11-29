@@ -37,17 +37,17 @@ set STAMP=
 if defined OUT if exist "!OUT!\rules.txt" if not exist "!OUT!\measured.txt" (
   for %%n in ("!OUT!") do set STAMP=%%~nxn
   echo.
-  echo === round %1: !OUT!\rules.txt was never measured, measuring it first
+  echo === this run, round %1: !OUT!\rules.txt was never measured, measuring it first
 )
 if "!STAMP!"=="" (
   for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format MMdd_HHmmss"') do set STAMP=%%t
   set OUT=%ROOT%\results\rules\!STAMP!
   echo.
-  echo === round %1: the model writes rules into !OUT!
+  echo === this run, round %1: the model writes rules into !OUT!
   "%PY%" -u "%RULES_PY%" write --history "%HIST%" --model "%MODEL%" --out "!OUT!"
   if errorlevel 1 exit /b 1
 )
-echo === round %1: measuring the rules (48 episodes)
+echo === this run, round %1: measuring the rules (48 episodes)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0compare.ps1" -Conditions vlm -ImageSize 336 -Rules "!OUT!\rules.txt" -Params "%PARAMS%"
 set RUN=
 for /f "delims=" %%d in ('dir /b /ad /o-d "%ROOT%\results\compare"') do if "!RUN!"=="" set RUN=%ROOT%\results\compare\%%d
