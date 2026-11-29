@@ -97,10 +97,17 @@ def state_of(instr: str) -> str:
 
 
 def target_of(d) -> str:
+    """The command with its target's numbers and its room-independent attributes (situations.target_attrs)."""
+    from situations import target_attrs, view_of
     cmd = d.get("command") or {}
     sg, tg = cmd.get("subgoal"), cmd.get("target")
     if not sg:
         return "응답 없음/형식 오류"
+    attrs = target_attrs(cmd, view_of(d.get("instruction") or ""))
+    return _numbers_of(d, sg, tg) + (f" [{', '.join(attrs)}]" if attrs else "")
+
+
+def _numbers_of(d, sg, tg) -> str:
     label = f"{sg}"
     if tg and tg.startswith("S"):
         m = re.search(rf"{tg} ([^,\n]*?) ([\d.]+)m", d["instruction"])
