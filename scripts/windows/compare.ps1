@@ -38,6 +38,13 @@ $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
 Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]  memory [$Memory]"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
+# 11/29: only one comparison at a time (two at once fight over the Editor, the port and the GPU)
+$Lock = Join-Path $Root "results\compare\running.lock"
+if (Test-Path $Lock) {
+  $other = (Get-Content $Lock -ErrorAction SilentlyContinue | Select-Object -First 1)
+  if ($other -and (Get-Process -Id ([int]$other) -ErrorAction SilentlyContinue)) { Say "FAILED: another comparison is running (process $other); wait for it or close it"; exit 1 }
+}
+Set-Content -Path $Lock -Value $PID
 # 11/29: an Editor that is closed (or a request it never picked up) makes evaluate.py time out after 60 s
 if (-not (Get-Process -Name "Unity" -ErrorAction SilentlyContinue)) { Say "FAILED: the Unity Editor is not running; open the project and run again"; exit 1 }
 $Req = Join-Path $Unity "AutoTest\request.txt"
@@ -113,3 +120,4 @@ Get-ChildItem -Path (Join-Path $Out "eval") -Recurse -Filter "episodes.csv" -Err
   Say ("{0}: success {1}/{2}, caught {3}, timeout {4}" -f $_.Directory.Name, $ok, $n, $caught, $to)
 }
 Say "done: $Out"
+Remove-Item $Lock -ErrorAction SilentlyContinue
