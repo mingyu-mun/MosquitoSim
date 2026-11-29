@@ -37,7 +37,7 @@ Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
 
 $GpuCsv = Join-Path $Out "gpu.csv"
 $GpuProc = Start-Process -FilePath "nvidia-smi" -WindowStyle Hidden -PassThru `
-  -ArgumentList "--query-gpu=timestamp,memory.used,memory.total,utilization.gpu --format=csv,nounits -l 2 -f `"$GpuCsv`""
+  -ArgumentList "--query-gpu=timestamp,memory.used,memory.total,utilization.gpu,temperature.gpu,clocks.sm,clocks.max.sm,power.draw,power.limit,clocks_throttle_reasons.active --format=csv,nounits -l 2 -f `"$GpuCsv`""
 $Server = $null
 
 foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
