@@ -63,7 +63,10 @@ class Writer:
 
     def __init__(self, model: str) -> None:
         from backends import TransformersBackend
-        self.be = TransformersBackend(model)
+        # 11/29: a long text prompt (several thousand tokens) spilled over 15 GB into shared GPU memory on the
+        # work PC; ask for PyTorch's scaled-dot-product attention, whose memory-efficient kernel avoids building
+        # the full attention matrix
+        self.be = TransformersBackend(model, attn="sdpa")
 
     def __call__(self, system: str, user: str, max_new_tokens: int) -> str:
         msgs = [{"role": "system", "content": [{"type": "text", "text": system}]},
@@ -71,6 +74,11 @@ class Writer:
         be = self.be
         inputs = be.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True,
                                                   return_tensors="pt").to(be.net.device)
+        print(f"prompt tokens: {inputs['input_ids'].shape[1]}", flush=True)
         with be.torch.inference_mode():
             out = be.net.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
-        return be.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
+        text = be.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
+        if be.torch.cuda.is_available():
+            print(f"GPU: {be.memory()}", flush=True)
+            be.torch.cuda.empty_cache()
+        return text

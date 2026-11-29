@@ -45,18 +45,20 @@ class MockBackend:
 class TransformersBackend:
     name = "transformers"
 
-    def __init__(self, model: str, dtype: str = "bfloat16") -> None:
+    def __init__(self, model: str, dtype: str = "bfloat16", attn: str = None) -> None:
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
         self.torch = torch
         self.model = model
         torch_dtype = "auto" if dtype == "auto" else getattr(torch, dtype)
+        extra = {"attn_implementation": attn} if attn else {}
         # transformers >= 5 calls the argument dtype; 4.x calls it torch_dtype
         try:
-            self.net = AutoModelForImageTextToText.from_pretrained(model, dtype=torch_dtype, device_map="auto")
+            self.net = AutoModelForImageTextToText.from_pretrained(model, dtype=torch_dtype, device_map="auto", **extra)
         except TypeError:
-            self.net = AutoModelForImageTextToText.from_pretrained(model, torch_dtype=torch_dtype, device_map="auto")
+            self.net = AutoModelForImageTextToText.from_pretrained(model, torch_dtype=torch_dtype, device_map="auto",
+                                                                   **extra)
         self.processor = AutoProcessor.from_pretrained(model)
         self.net.eval()
 

@@ -202,7 +202,7 @@ def _counts(rows: List[Decision], key) -> str:
     return ", ".join(f"{k} {v}" for k, v in collections.Counter(key(r) for r in rows).most_common())
 
 
-def table(key: str, rows: List[Decision], samples: int = 2) -> str:
+def table(key: str, rows: List[Decision], samples: int = 2, min_attr: int = 3) -> str:
     """Counts by action and by target attribute, plus a few example decisions per action."""
     eps = len({r.episode for r in rows})
     lines = [f"[상황] {key} (결정 {len(rows)}개, 에피소드 {eps}개)",
@@ -215,7 +215,7 @@ def table(key: str, rows: List[Decision], samples: int = 2) -> str:
                      f"{_counts(rs, lambda r: r.result)}")
         attrs = collections.Counter(a for r in rs for a in r.attrs)
         for a, n in attrs.most_common():
-            if n >= 3 and n < len(rs):
+            if n >= min_attr and n < len(rs):
                 sub = [r for r in rs if a in r.attrs]
                 lines.append(f"  └ {a} | {n} | {_counts(sub, lambda r: r.after)} | {sum(r.caught_10s for r in sub)} |")
     lines.append("[예시]")

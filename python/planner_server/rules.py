@@ -167,7 +167,7 @@ def change_table(base: Dict[str, list], new: Dict[str, list], top: int = 8) -> s
     return "\n".join(lines)
 
 
-def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 6) -> Tuple[str, dict]:
+def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 3) -> Tuple[str, dict]:
     """Every attempt with its score; how the latest run changed against a reference run (the best attempt, or
     the one before when the latest is the best); the latest run's situation tables."""
     atts = hist["attempts"]
@@ -189,10 +189,10 @@ def build_prompt(hist: dict, max_rules: int = MAX_RULES, top_situations: int = 6
                       f"결과가 바뀐 에피소드: {mv or '없음'}"]
             meta["paired"] = pr
         er, dr = load(Path(ref["run"]))
-        parts += ["", f"[상황별 행동 변화: {ref['id']} → {latest['id']}]", change_table(S.collect(er, dr), gl)]
+        parts += ["", f"[상황별 행동 변화: {ref['id']} → {latest['id']}]", change_table(S.collect(er, dr), gl, top=6)]
     parts += ["", AFTER_NOTE, "", f"[가장 최근 시도 {latest['id']}의 상황별 집계]"]
     for k, rows in sorted(gl.items(), key=lambda kv: -len(kv[1]))[:top_situations]:
-        parts += [S.table(k, rows, samples=1), ""]
+        parts += [S.table(k, rows, samples=1, min_attr=8), ""]
     parts.append(ASK.format(max_rules=max_rules, situation_words=S.SITUATION_WORDS, target_words=S.TARGET_WORDS))
     return "\n".join(parts), meta
 
