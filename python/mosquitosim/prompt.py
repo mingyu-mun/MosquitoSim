@@ -1,6 +1,7 @@
 """Prompt for the VLM planner. The image-free condition uses the same text."""
 from __future__ import annotations
 
+import os
 from typing import List, Sequence
 
 SYSTEM_PROMPT = (
@@ -15,6 +16,17 @@ SYSTEM_PROMPT = (
     "이미지는 모기 시점 1장과 방 네 모서리에서 본 전경 4장이다.\n"
     "설명 없이 JSON 한 줄만 출력한다."
 )
+
+# Experiment (11/29): optional decision rules appended to the system prompt, chosen by the planner server's
+# environment (MOSQ_PROMPT_VARIANT=rules). Uses only what the instruction already says (hand moving, alert).
+PROMPT_RULES = (
+    "\n[판단 규칙]\n"
+    "- 손이 '움직이는 중'이면 이미지와 상관없이 EVADE를 고른다.\n"
+    "- 사람이 '평온'하면 숨지 말고 APPROACH로 피부에 접근한다. HIDE는 사람이 '경계 중'일 때만 쓴다.\n"
+    "- 이미지는 어느 피부나 지점으로 갈지 고를 때 참고하고, 위험 판단은 글로 된 상황을 따른다."
+)
+if os.environ.get("MOSQ_PROMPT_VARIANT", "") == "rules":
+    SYSTEM_PROMPT = SYSTEM_PROMPT + PROMPT_RULES
 
 NOIMG_NOTE = "이미지는 주어지지 않는다. 글로 된 상황만 보고 고른다."
 
