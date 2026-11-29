@@ -15,6 +15,8 @@ namespace MosquitoSim
     {
         public Camera mosquitoCam;
         public Camera[] overviewCams = new Camera[4];
+        /// <summary>11/30 (top_view): orthographic camera under the ceiling looking straight down, made on first use.</summary>
+        Camera m_TopCam;
 
         readonly List<TextMesh> m_Labels = new List<TextMesh>();
         Font m_Font;
@@ -77,6 +79,77 @@ namespace MosquitoSim
             return paths;
         }
 
+        /// <summary>
+        /// 11/30 (top_view): two images, the mosquito's view (skin and candidate labels, as before) and the room seen from
+        /// straight above (north up): candidates P (yellow), the mosquito M (red) and the human's head H (white). Skin
+        /// labels are left out of the top view (they would all sit on the human). Returns [mosquito, top].
+        /// </summary>
+        public string[] CaptureTop(RoomArea area, string dir, string prefix, int size, Vector3 mosquitoPos, Vector3 lookAt,
+            IList<Candidate> candidates, IList<SkinZone> skins, Vector3 headPos)
+        {
+            Directory.CreateDirectory(dir);
+            mosquitoCam.transform.position = mosquitoPos;
+            Vector3 fwd = lookAt - mosquitoPos;
+            if (fwd.sqrMagnitude > 1e-6f) mosquitoCam.transform.rotation = Quaternion.LookRotation(fwd, Vector3.up);
+            var paths = new[] { Path.Combine(dir, prefix + "_mosquito.png"), Path.Combine(dir, prefix + "_top.png") };
+
+            // 1) mosquito view: skins and candidates
+            int n = 0;
+            foreach (var c in candidates) SetLabel(n++, c.Id, c.Pos, new Color(1f, 0.85f, 0f));
+            foreach (var s in skins) SetLabel(n++, s.id, s.Center + Vector3.up * 0.12f, new Color(0f, 0.9f, 1f));
+            for (int i = n; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
+            Render(mosquitoCam, size, paths[0], n);
+
+            // 2) top view: candidates, M and H, labels lifted to just under the camera so furniture never hides them
+            var cam = TopCam(area);
+            float top = cam.transform.position.y - 0.3f;
+            n = 0;
+            foreach (var c in candidates) SetLabel(n++, c.Id, new Vector3(c.Pos.x, top, c.Pos.z), new Color(1f, 0.85f, 0f));
+            SetLabel(n++, "H", new Vector3(headPos.x, top, headPos.z), Color.white);
+            SetLabel(n++, "M", new Vector3(mosquitoPos.x, top, mosquitoPos.z), new Color(1f, 0.15f, 0.15f));
+            for (int i = n; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
+            // label height: about 6 % of the image
+            float scale = 0.06f * 2f * cam.orthographicSize / 0.64f;
+            Render(cam, size, paths[1], n, scale);
+
+            for (int i = 0; i < m_Labels.Count; i++) m_Labels[i].gameObject.SetActive(false);
+            return paths;
+        }
+
+        Camera TopCam(RoomArea area)
+        {
+            if (m_TopCam == null)
+            {
+                var go = new GameObject("TopCam");
+                go.transform.SetParent(transform, false);
+                m_TopCam = go.AddComponent<Camera>();
+                m_TopCam.enabled = false; // rendered on demand
+                m_TopCam.orthographic = true;
+                m_TopCam.nearClipPlane = 0.01f;
+                m_TopCam.farClipPlane = 5f;
+                m_TopCam.cullingMask = Layers.PlannerView;
+                if (mosquitoCam != null) { m_TopCam.clearFlags = mosquitoCam.clearFlags; m_TopCam.backgroundColor = mosquitoCam.backgroundColor; }
+            }
+            Vector3 o = area.transform.position;
+            Vector3 s = area.Size;
+            // just under the ceiling (the ceiling box starts at the room height)
+            m_TopCam.transform.position = new Vector3(o.x, o.y + s.y - 0.02f, o.z);
+            m_TopCam.transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
+            m_TopCam.orthographicSize = Mathf.Max(s.x, s.z) * 0.5f + 0.15f;
+            return m_TopCam;
+        }
+
+        void Render(Camera cam, int size, string path, int labelCount, float fixedScale)
+        {
+            for (int i = 0; i < labelCount; i++)
+            {
+                Transform t = m_Labels[i].transform;
+                t.rotation = cam.transform.rotation;
+                t.localScale = Vector3.one * fixedScale;
+            }
+            RenderNoScale(cam, size, path);
+        }
+
         void Render(Camera cam, int size, string path, int labelCount)
         {
             // Labels face the camera and keep a readable size at any distance.
@@ -90,6 +163,11 @@ namespace MosquitoSim
                 t.localScale = Vector3.one * Mathf.Clamp(0.15f * d, 0.01f, 1f);
             }
 
+            RenderNoScale(cam, size, path);
+        }
+
+        void RenderNoScale(Camera cam, int size, string path)
+        {
             var rt = RenderTexture.GetTemporary(size, size, 24);
             var prevActive = RenderTexture.active;
             cam.cullingMask = Layers.PlannerView;

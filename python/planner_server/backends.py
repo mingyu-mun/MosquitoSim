@@ -99,7 +99,8 @@ class OpenAIBackend:
         content.append({"type": "text", "text": user_text(instruction, use_images)})
         body = {
             "model": self.model,
-            "messages": [{"role": "system", "content": system_prompt()}, {"role": "user", "content": content}],
+            "messages": [{"role": "system", "content": system_prompt(len(images) if use_images else 0)},
+                         {"role": "user", "content": content}],
             "max_tokens": MAX_NEW_TOKENS,
             "temperature": 0,
         }

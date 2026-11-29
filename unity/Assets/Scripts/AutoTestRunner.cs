@@ -197,6 +197,19 @@ namespace MosquitoSim
                 string[] paths = room.cameras.Capture(m_Out, "04_planner", Mathf.RoundToInt(F("image_size", 448f)), agents[0].transform.position,
                     room.human.Chest, cands.Current, room.Skins, F("mark_mosquito", 0f) > 0.5f);
                 foreach (var p in paths) m_Shots.Add(Path.GetFileName(p));
+                // 11/30 top_view=1: the new planner images (mosquito view + top view) of rooms 0..top_rooms-1
+                if (F("top_view", 0f) > 0.5f)
+                    for (int r = 0; r < Mathf.Min(Mathf.RoundToInt(F("top_rooms", 6f)), agents.Length); r++)
+                    {
+                        RoomArea ra = agents[r].Area;
+                        var rc = ra.Candidates;
+                        if (rc.Grid.Count == 0) rc.BuildGrid(ra);
+                        rc.Select(new System.Random(1), agents[r].transform.position, ra.human, ra.net, ra.Cues);
+                        string[] tp = ra.cameras.CaptureTop(ra, m_Out, $"04_top_room{r}_{ra.Generator.Current}",
+                            Mathf.RoundToInt(F("image_size", 336f)), agents[r].transform.position, ra.human.Chest,
+                            rc.Current, ra.Skins, ra.human.HeadPos);
+                        foreach (var p in tp) m_Shots.Add(Path.GetFileName(p));
+                    }
                 Diagnose("길찾기", $"0번 방 격자 {NavGrid.Cell} m, 빈 칸 {room.Nav.FreeCells}");
                 Diagnose("후보", $"{cands.Current.Count}개, 가려짐 {Count(cands.Current, c => c.Hidden)}, 길 열림 {Count(cands.Current, c => c.ClearPath)}");
             }

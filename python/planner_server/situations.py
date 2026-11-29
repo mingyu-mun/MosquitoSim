@@ -19,17 +19,17 @@ from typing import Dict, List, Optional, Tuple
 SUBGOALS = ("APPROACH", "HIDE", "MOVE_TO", "EVADE")
 
 # event -> situation tag; the first event in this order names the decision's moment
-EVENT_TAG = [("hand_active", "손 움직임"), ("alert_start", "경계 시작"), ("hide_stale", "숨은 곳에서 경계 지속"),
+EVENT_TAG = [("hand_active", "손 움직임"), ("alert_start", "경계 시작"), ("collision", "충돌"), ("hide_stale", "숨은 곳에서 경계 지속"),
              ("alert_end", "경계 끝"), ("subgoal_timeout", "지시 시간 초과"), ("subgoal_achieved", "지시 달성"),
              ("episode_start", "에피소드 시작")]
 RUNNING_TAG = {"APPROACH": "접근 지시", "HIDE": "숨기 지시", "MOVE_TO": "이동 지시", "EVADE": "회피 지시"}
 # what happened after a decision: the next decision's event
-AFTER = [("hand_active", "손 움직임"), ("alert_start", "경계 시작"), ("alert_end", "경계 끝까지 무사"),
+AFTER = [("hand_active", "손 움직임"), ("alert_start", "경계 시작"), ("collision", "충돌"), ("alert_end", "경계 끝까지 무사"),
          ("hide_stale", "숨은 곳에서 경계 지속"), ("subgoal_timeout", "지시 시간 초과"),
          ("subgoal_achieved", "지시 달성")]
 
 # Situation tags in one fixed order (keys are the tags joined with " + ")
-TAG_ORDER = ["에피소드 시작", "경계 시작", "경계 끝", "손 움직임", "숨은 곳에서 경계 지속", "지시 시간 초과", "지시 달성",
+TAG_ORDER = ["에피소드 시작", "경계 시작", "경계 끝", "손 움직임", "충돌", "숨은 곳에서 경계 지속", "지시 시간 초과", "지시 달성",
              "접근 지시", "숨기 지시", "이동 지시", "회피 지시", "평온", "경계 중", "착지 중"]
 
 
@@ -38,7 +38,7 @@ def canonical(tags) -> str:
 
 
 GOOD_AFTER = {"경계 끝까지 무사", "지시 달성", "에피소드 끝: 흡혈 성공"}
-BAD_AFTER = {"손 움직임", "경계 시작", "지시 시간 초과", "숨은 곳에서 경계 지속", "에피소드 끝: 잡힘",
+BAD_AFTER = {"손 움직임", "경계 시작", "충돌", "지시 시간 초과", "숨은 곳에서 경계 지속", "에피소드 끝: 잡힘",
              "에피소드 끝: 90초 시간 초과"}
 
 # Words for situations and targets that map to what the planner reads in its own instruction

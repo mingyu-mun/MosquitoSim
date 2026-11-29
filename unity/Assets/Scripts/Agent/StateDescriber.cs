@@ -32,6 +32,8 @@ namespace MosquitoSim
         public readonly List<Skin> Skins = new List<Skin>();
         public readonly List<Point> Candidates = new List<Point>();
         public PlannerCommand Current;
+        /// <summary>11/30: the events that called the planner (not in the JSON view); rendered as the first line.</summary>
+        public readonly List<string> Events = new List<string>();
         /// <summary>"hide": HIDE scenario, the human heard the mosquito and will look around once a spot is chosen.</summary>
         public string Situation = "";
 
@@ -123,6 +125,8 @@ namespace MosquitoSim
         {
             var sb = new StringBuilder();
             sb.Append("[과제] 사람에게 들키지 않고 피부에 착지해 흡혈하라.\n");
+            string happened = Happened(v);
+            if (happened.Length > 0) sb.Append("[방금 일어난 일] ").Append(happened).Append('\n');
             sb.Append("[상황] ").Append(F(v.SimTime)).Append("초 / ").Append(v.EpisodeSeconds.ToString("0", k_Inv)).Append("초. ");
 
             sb.Append("사람: ").Append(v.HumanWalking ? "걷는 중" : "서 있음");
@@ -185,6 +189,31 @@ namespace MosquitoSim
             }
             if (v.Stage >= 2) sb.Append("{\"subgoal\": \"EVADE\"}\n");
             return sb.ToString();
+        }
+
+        /// <summary>11/30: the events that called the planner, in words (most urgent first).</summary>
+        static string Happened(PlannerView v)
+        {
+            if (v.Events.Count == 0) return "";
+            string cmd = v.Current.ToString();
+            var parts = new List<string>();
+            foreach (var e in new[] { "hand_active", "alert_start", "collision", "hide_stale", "alert_end", "subgoal_timeout",
+                                      "subgoal_achieved", "episode_start" })
+            {
+                if (!v.Events.Contains(e)) continue;
+                switch (e)
+                {
+                    case "hand_active": parts.Add("사람의 손이 움직이기 시작했다."); break;
+                    case "alert_start": parts.Add("사람이 경계를 시작했다."); break;
+                    case "collision": parts.Add("모기가 벽이나 물체에 부딪혀 막혀 있다."); break;
+                    case "hide_stale": parts.Add("숨은 곳에서 기다리는데도 경계가 끝나지 않았다."); break;
+                    case "alert_end": parts.Add("사람의 경계가 끝났다."); break;
+                    case "subgoal_timeout": parts.Add("직전 지시 " + cmd + "를 제한 시간 안에 이루지 못했다."); break;
+                    case "subgoal_achieved": parts.Add("직전 지시 " + cmd + "를 이루었다."); break;
+                    case "episode_start": parts.Add("에피소드가 시작됐다."); break;
+                }
+            }
+            return string.Join(" ", parts);
         }
 
         static string F(float v) => v.ToString("0.0", k_Inv);

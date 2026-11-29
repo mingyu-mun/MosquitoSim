@@ -130,6 +130,10 @@ namespace MosquitoSim
         float m_StartDist;
         int m_HideCmds, m_EvadeCmds, m_FeedBreaks, m_Landings;
         float m_HideSince = -1f; Vector3 m_HidePos; bool m_HideStaleSent; // 11/29 hide_swap
+        // 11/30 collision_event: pressing against a wall or object for ContactToEvent s calls the planner, at most once
+        // per CollisionEventGap s. A short brush (contact broken for ContactGap s) starts the count again.
+        const float k_ContactToEvent = 0.5f, k_ContactGap = 0.3f, k_CollisionEventGap = 3f;
+        float m_ContactTime, m_NoContactTime, m_LastCollisionEvent = -999f;
         bool m_SpotArrived;
         string m_StartKey = ""; // 11/29: mosquito start | human head | human yaw, to check identical starts
         int m_HideSpots, m_HideArrived; // 11/29 diag: hiding spots given, spots reached (inside the hide radius)
@@ -198,6 +202,7 @@ namespace MosquitoSim
                 MaxStep = Mathf.RoundToInt(episodeSeconds / Time.fixedDeltaTime);
             }
             m_HideSince = -1f; m_HideStaleSent = false;
+            m_ContactTime = m_NoContactTime = 0f; m_LastCollisionEvent = -999f;
             m_EpisodeIndex++;
             m_Seed = m_P.IsTraining
                 ? unchecked(System.Environment.TickCount * 31 + m_Area.roomIndex * 7919 + m_EpisodeIndex)
@@ -351,6 +356,21 @@ namespace MosquitoSim
             {
                 AddReward(-m_P.CollisionPenalty);
                 m_Collisions++;
+            }
+            if (m_P.CollisionEvent && m_Stage >= 1 && !m_HideScenario && !m_Probe)
+            {
+                if (r.Collided && !m_Motor.IsLanded) { m_ContactTime += dt; m_NoContactTime = 0f; }
+                else
+                {
+                    m_NoContactTime += dt;
+                    if (m_NoContactTime > k_ContactGap) m_ContactTime = 0f;
+                }
+                if (m_ContactTime >= k_ContactToEvent && m_SimTime - m_LastCollisionEvent >= k_CollisionEventGap)
+                {
+                    m_Events.Add("collision");
+                    m_LastCollisionEvent = m_SimTime;
+                    m_ContactTime = 0f;
+                }
             }
             AddReward(-m_P.TimePenalty * dt);
             // Experiment (11/24): hovering in front of the skin costs nothing otherwise; make not-yet-landed cost time.
@@ -584,9 +604,15 @@ namespace MosquitoSim
             // The masked rule planner (Python) reads only "view"; the instruction is rendered from it.
             PlannerView view = StateDescriber.View(ctx, episodeSeconds);
             j.Key("view"); view.WriteJson(j);
+            // 11/30: with collision_event or top_view (the new input), the instruction opens with what just happened
+            if (m_P.CollisionEvent || m_P.TopView) view.Events.AddRange(m_Events);
             string instruction = StateDescriber.Describe(view);
-            bool mark = m_P.MarkMosquito && ch.CaptureImages && m_Area.cameras != null;
-            if (mark) // only the image condition gets this line (the images are not sent without images)
+            bool images = ch.CaptureImages && m_Area.cameras != null;
+            bool mark = (m_P.MarkMosquito || m_P.TopView) && images;
+            if (images && m_P.TopView) // only the image condition gets this line (the images are not sent without images)
+                instruction = instruction.Replace("[출력]", "이미지: 1) 모기 시점, 2) 위에서 내려다본 방(빨간 M = 모기, 흰 H = 사람 머리, " +
+                    "노란 P = 후보 지점, 두꺼운 선 = 벽·칸막이, 덩어리 = 가구).\n[출력]");
+            else if (mark)
                 instruction = instruction.Replace("[출력]", "이미지: 방 전경 4장에 모기의 현재 위치가 빨간 M으로 표시되어 있다.\n[출력]");
             j.Key("instruction").Value(instruction);
 
@@ -594,8 +620,11 @@ namespace MosquitoSim
             {
                 Vector3 look = m_TargetSkin != null ? m_TargetSkin.Center : m_Area.human.Chest;
                 string dir = System.IO.Path.Combine(ch.ImageDir, m_EpisodeId.Replace('/', '_'));
-                string[] paths = m_Area.cameras.Capture(dir, "d" + m_DecisionIndex.ToString("000"), ch.ImageSize,
-                    transform.position, look, ctx.Candidates, m_Area.Skins, mark);
+                string[] paths = m_P.TopView
+                    ? m_Area.cameras.CaptureTop(m_Area, dir, "d" + m_DecisionIndex.ToString("000"), ch.ImageSize,
+                        transform.position, look, ctx.Candidates, m_Area.Skins, m_Area.human.HeadPos)
+                    : m_Area.cameras.Capture(dir, "d" + m_DecisionIndex.ToString("000"), ch.ImageSize,
+                        transform.position, look, ctx.Candidates, m_Area.Skins, mark);
                 j.Key("images").BeginArray();
                 foreach (var p in paths) j.Value(p);
                 j.EndArray();

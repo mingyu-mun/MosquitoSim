@@ -29,8 +29,17 @@ def set_rules(text: str) -> None:
     _rules = (text or "").strip()
 
 
-def system_prompt() -> str:
-    return SYSTEM_PROMPT + ("\n\n" + RULES_HEADER + "\n" + _rules if _rules else "")
+FIVE_VIEWS = ("이미지에는 피부 ID(S1~S5, 하늘색)와 후보 지점 ID(P1~P8, 노란색)가 표시되어 있다. "
+              "이미지는 모기 시점 1장과 방 네 모서리에서 본 전경 4장이다.")
+# 11/30 (top_view): two images
+TWO_VIEWS = ("이미지는 2장이다. 1) 모기 시점: 피부 ID(S1~S5, 하늘색)와 후보 지점 ID(P1~P8, 노란색)가 표시되어 있다. "
+             "2) 위에서 내려다본 방: 모기(M, 빨강), 사람 머리(H, 흰색), 후보 지점(P, 노란색)이 표시되어 있다.")
+assert FIVE_VIEWS in SYSTEM_PROMPT
+
+
+def system_prompt(n_images: int = 0) -> str:
+    base = SYSTEM_PROMPT.replace(FIVE_VIEWS, TWO_VIEWS) if n_images == 2 else SYSTEM_PROMPT
+    return base + ("\n\n" + RULES_HEADER + "\n" + _rules if _rules else "")
 
 
 MAX_NEW_TOKENS = 32
@@ -47,6 +56,6 @@ def chat_messages(instruction: str, image_paths: Sequence[str], use_images: bool
         content.extend({"type": "image", "image": p} for p in image_paths)
     content.append({"type": "text", "text": user_text(instruction, use_images)})
     return [
-        {"role": "system", "content": [{"type": "text", "text": system_prompt()}]},
+        {"role": "system", "content": [{"type": "text", "text": system_prompt(len(image_paths) if use_images else 0)}]},
         {"role": "user", "content": content},
     ]

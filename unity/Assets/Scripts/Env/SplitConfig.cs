@@ -66,6 +66,8 @@ namespace MosquitoSim
         public bool MarkMosquito;       // 11/29: overview images show the mosquito as a red M (VLM condition)
         public bool FixedLayout;        // 11/29 evaluation option: every episode of a room reuses episode 0's room and human; only the start changes
         public float CollisionPenalty;  // per collision step (11/26; default 0.01)
+        public bool CollisionEvent;     // 11/30 evaluation option: pressing against a wall or object calls the planner ("collision")
+        public bool TopView;            // 11/30 evaluation option: planner images = mosquito view + top-down room view (else 5 views)
 
         public static EnvParams Read()
         {
@@ -111,6 +113,8 @@ namespace MosquitoSim
                 CandClearance = p.GetWithDefault("cand_clearance", 0.1f),
                 FixedLayout = p.GetWithDefault("fixed_layout", 0f) > 0.5f,
                 MarkMosquito = p.GetWithDefault("mark_mosquito", 0f) > 0.5f,
+                CollisionEvent = p.GetWithDefault("collision_event", 0f) > 0.5f,
+                TopView = p.GetWithDefault("top_view", 0f) > 0.5f,
             };
             // Auto test (Editor Play without Python): the only place test arguments override parameters.
             if (SimSettings.ManualPlay)
@@ -155,6 +159,8 @@ namespace MosquitoSim
                 e.CandClearance = AutoTestRunner.F("cand_clearance", e.CandClearance);
                 e.FixedLayout = AutoTestRunner.F("fixed_layout", e.FixedLayout ? 1f : 0f) > 0.5f;
                 e.MarkMosquito = AutoTestRunner.F("mark_mosquito", e.MarkMosquito ? 1f : 0f) > 0.5f;
+                e.CollisionEvent = AutoTestRunner.F("collision_event", e.CollisionEvent ? 1f : 0f) > 0.5f;
+                e.TopView = AutoTestRunner.F("top_view", e.TopView ? 1f : 0f) > 0.5f;
                 e.Stage0PointMix = AutoTestRunner.F("stage0_point_mix", e.Stage0PointMix);
             }
             if (e.Split != EnvSplit.Train)
