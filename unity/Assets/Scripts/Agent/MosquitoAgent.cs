@@ -131,7 +131,9 @@ namespace MosquitoSim
         int m_HideCmds, m_EvadeCmds, m_FeedBreaks, m_Landings;
         float m_HideSince = -1f; Vector3 m_HidePos; bool m_HideStaleSent; // 11/29 hide_swap
         // 11/30 collision_event: pressing against a wall or object for ContactToEvent s calls the planner, at most once
-        // per CollisionEventGap s. A short brush (contact broken for ContactGap s) starts the count again.
+        // per CollisionEventGap s. A short brush (contact broken for ContactGap s) starts the count again. Only while
+        // the command flies straight (APPROACH, MOVE_TO): HIDE is steered around obstacles and EVADE flees the hand, so
+        // touching furniture there is not being blocked (val run 1130_095339: 118 of 164 collision calls came during HIDE).
         const float k_ContactToEvent = 0.5f, k_ContactGap = 0.3f, k_CollisionEventGap = 3f;
         float m_ContactTime, m_NoContactTime, m_LastCollisionEvent = -999f;
         bool m_SpotArrived;
@@ -359,7 +361,10 @@ namespace MosquitoSim
             }
             if (m_P.CollisionEvent && m_Stage >= 1 && !m_HideScenario && !m_Probe)
             {
-                if (r.Collided && !m_Motor.IsLanded) { m_ContactTime += dt; m_NoContactTime = 0f; }
+                var sg = m_Tracker.Command.Subgoal;
+                bool straight = sg == Subgoal.Approach || sg == Subgoal.MoveTo;
+                if (!straight) { m_ContactTime = 0f; m_NoContactTime = 0f; }
+                else if (r.Collided && !m_Motor.IsLanded) { m_ContactTime += dt; m_NoContactTime = 0f; }
                 else
                 {
                     m_NoContactTime += dt;
