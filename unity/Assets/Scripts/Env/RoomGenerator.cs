@@ -107,7 +107,7 @@ namespace MosquitoSim
         {
             while (m_Boxes.Count <= index)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var go = PrimitiveMaterial.Create(PrimitiveType.Cube);
                 go.transform.SetParent(transform, false);
                 go.GetComponent<Renderer>().material.color = new Color(0.85f, 0.84f, 0.8f);
                 m_Boxes.Add(go.transform);

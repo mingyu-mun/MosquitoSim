@@ -28,6 +28,7 @@ from backends import make_backend  # noqa: E402
 
 class PlannerHandler(BaseHTTPRequestHandler):
     backend = None
+    arena = False
     lock = threading.Lock()
 
     def log_message(self, fmt, *args):  # quiet
@@ -56,10 +57,17 @@ class PlannerHandler(BaseHTTPRequestHandler):
             req = json.loads(self.rfile.read(n).decode("utf-8"))
             with self.lock:  # serialize: queue time is excluded from service_time
                 t0 = time.perf_counter()
-                text = self.backend.generate(req["instruction"], req.get("images", []),
-                                             bool(req.get("use_images", True)))
+                if self.arena:
+                    text, detail = self.backend.generate(req["instruction"], req.get("images", []),
+                                                         bool(req.get("use_images", True)), req.get("meta"))
+                else:
+                    text, detail = self.backend.generate(req["instruction"], req.get("images", []),
+                                                         bool(req.get("use_images", True))), None
                 service = time.perf_counter() - t0
-            self._send(200, {"text": text, "service_time": service, "backend": self.backend.name})
+            out = {"text": text, "service_time": service, "backend": self.backend.name}
+            if detail:
+                out["detail"] = detail
+            self._send(200, out)
         except Exception as e:  # report as a failed call; the client logs it as invalid
             self._send(500, {"error": repr(e)})
 
@@ -81,11 +89,19 @@ def main() -> int:
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8008)
+    ap.add_argument("--arena", default="", help="arena candidate config (JSON, planner_server/arena.py), 11/30")
     args = ap.parse_args()
 
     PlannerHandler.backend = make_backend(args)
     for _ in range(args.warmup if args.backend != "mock" else 0):
         PlannerHandler.backend.generate(WARMUP_INSTRUCTION, [], False)
+    if args.arena:
+        from arena import ArenaPlanner, load_cfg, make_workdir
+        cfg = load_cfg(args.arena)
+        PlannerHandler.backend = ArenaPlanner(PlannerHandler.backend if args.backend == "transformers" else None,
+                                              cfg, make_workdir(args.arena))
+        PlannerHandler.arena = True
+        print(f"arena config {args.arena}: {json.dumps(cfg, ensure_ascii=False)}")
     if hasattr(PlannerHandler.backend, "memory"):
         print(f"model {args.model}: {PlannerHandler.backend.memory()}")
     server = ThreadingHTTPServer((args.host, args.port), PlannerHandler)

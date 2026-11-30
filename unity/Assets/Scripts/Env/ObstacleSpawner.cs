@@ -97,7 +97,7 @@ namespace MosquitoSim
             root.transform.SetParent(transform, false);
             foreach (var p in parts)
             {
-                var go = GameObject.CreatePrimitive(p.Type);
+                var go = PrimitiveMaterial.Create(p.Type);
                 go.transform.SetParent(root.transform, false);
                 go.transform.localPosition = p.Pos;
                 go.transform.localScale = p.Scale;

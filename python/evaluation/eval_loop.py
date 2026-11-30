@@ -204,12 +204,22 @@ class EvalLoop:
 
         use_images = cond == "vlm"
         images = msg.get("images") or []
+        log["view"] = view
+        # 11/30 (arena): what the planner may know besides the instruction: the trigger events and the masked
+        # view (the same information as the instruction). Nothing from skins / candidates of the raw request.
+        meta = {"episode": episode, "decision": decision, "events": list(msg.get("events") or []), "view": view}
         if self._executor is not None:  # realtime: do not block the simulation
-            fut = self._executor.submit(self.planner, msg["instruction"], images, use_images)
+            fut = self._executor.submit(self._call_planner, msg["instruction"], images, use_images, meta)
             self._inflight.append((fut, log, self.now))
             return
-        result = self.planner(msg["instruction"], images, use_images)  # Unity waits meanwhile
+        result = self._call_planner(msg["instruction"], images, use_images, meta)  # Unity waits meanwhile
         self._finish(log, result, self.cfg.latency.delay(result.service_time))
+
+    def _call_planner(self, instruction: str, images: Sequence[str], use_images: bool, meta: dict) -> PlanResult:
+        try:
+            return self.planner(instruction, images, use_images, meta)
+        except TypeError:  # planners without the meta argument (tests, older clients)
+            return self.planner(instruction, images, use_images)
 
     def _poll_realtime(self) -> None:
         still = []
@@ -228,6 +238,8 @@ class EvalLoop:
         if offered_skins:
             kwargs["offered_skins"] = offered_skins
         cmd = parse_planner_output(result.text, **kwargs) if not result.error else None
+        if getattr(result, "detail", None):
+            log["detail"] = result.detail
         log.update(raw=result.text, error=result.error, valid=cmd is not None,
                    command=None if cmd is None else {"subgoal": cmd.subgoal.name, **({"target": cmd.target} if cmd.target else {})},
                    service_time=result.service_time, wall_time=result.wall_time, delay=delay)

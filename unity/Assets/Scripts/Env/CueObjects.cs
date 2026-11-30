@@ -45,7 +45,7 @@ namespace MosquitoSim
                 z.covered = true;
                 m_CoveredZones.Add(z);
 
-                var cover = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var cover = PrimitiveMaterial.Create(PrimitiveType.Cube);
                 cover.name = "Cover_" + z.id;
                 cover.layer = Layers.Human;
                 cover.transform.SetParent(z.transform, false);
@@ -111,7 +111,7 @@ namespace MosquitoSim
         {
             while (m_Traps.Count <= i)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var go = PrimitiveMaterial.Create(PrimitiveType.Cube);
                 go.name = "StickyTrap_" + m_Traps.Count;
                 go.transform.SetParent(transform, false);
                 go.transform.localScale = new Vector3(0.25f, 0.35f, 0.01f);

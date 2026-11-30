@@ -21,16 +21,22 @@ class PlanResult:
     service_time: float     # server-measured compute time (s)
     wall_time: float        # client-measured round trip (s)
     error: Optional[str] = None
+    detail: Optional[dict] = None  # arena planners (11/30): reasoning text, image choice, votes
 
 
 class PlannerClient:
-    def __init__(self, url: str = "http://127.0.0.1:8008", timeout: float = 60.0) -> None:
+    def __init__(self, url: str = "http://127.0.0.1:8008", timeout: float = 300.0) -> None:
         self.url = url.rstrip("/")
         self.timeout = timeout
 
-    def plan(self, instruction: str, images: Sequence[str], use_images: bool) -> PlanResult:
-        body = json.dumps({"instruction": instruction, "images": list(images),
-                           "use_images": use_images}).encode("utf-8")
+    def plan(self, instruction: str, images: Sequence[str], use_images: bool,
+             meta: Optional[dict] = None) -> PlanResult:
+        # meta (11/30, arena): episode id, decision index, trigger events and the masked planner view.
+        # Only what a non-oracle planner may know; never the request's hidden / clear_path / covered fields.
+        payload = {"instruction": instruction, "images": list(images), "use_images": use_images}
+        if meta is not None:
+            payload["meta"] = meta
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req = urllib.request.Request(self.url + "/plan", data=body,
                                      headers={"Content-Type": "application/json"})
         t0 = time.perf_counter()
@@ -40,4 +46,5 @@ class PlannerClient:
         except Exception as e:  # network error, timeout, bad JSON: an invalid response
             return PlanResult("", 0.0, time.perf_counter() - t0, error=str(e))
         wall = time.perf_counter() - t0
-        return PlanResult(out.get("text", ""), float(out.get("service_time", wall)), wall)
+        return PlanResult(out.get("text", ""), float(out.get("service_time", wall)), wall,
+                          detail=out.get("detail"))
