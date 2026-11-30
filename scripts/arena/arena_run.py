@@ -178,7 +178,7 @@ def main() -> int:
     a = ap.parse_args()
     global PORT_BASE
     PORT_BASE = a.port_base
-    out = Path(a.out).expanduser()
+    out = Path(a.out).expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)
     jobs = json.loads(Path(a.jobs).read_text(encoding="utf-8"))
     shutil.copy(a.jobs, out / "jobs.json") if Path(a.jobs).resolve() != (out / "jobs.json").resolve() else None
