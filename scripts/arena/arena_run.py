@@ -31,6 +31,7 @@ REPO = Path(__file__).resolve().parents[2]
 PARAMS = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1"
 ME = pwd.getpwuid(os.getuid()).pw_name
 LOCK = threading.Lock()
+PORT_BASE = 9100
 
 
 def say(out: Path, msg: str) -> None:
@@ -100,7 +101,7 @@ def run_job(job: dict, slot: int, gpu: int, out: Path) -> None:
             break
         say(out, f"slot {slot}: GPU {gpu} has other users' processes {bad}; waiting")
         time.sleep(60)
-    pport, uport = 9100 + 20 * slot, 9110 + 20 * slot
+    pport, uport = PORT_BASE + 20 * slot, PORT_BASE + 10 + 20 * slot
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     vgl = HOME.parent / "vgl" / "root"
     env["PATH"] = f"{vgl}/opt/VirtualGL/bin:" + env.get("PATH", "")
@@ -173,7 +174,10 @@ def main() -> int:
     ap.add_argument("--jobs", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--slots", default="0,0,1,1,2,2", help="GPU index per parallel slot")
+    ap.add_argument("--port-base", type=int, default=9100, help="use another base when two runners overlap")
     a = ap.parse_args()
+    global PORT_BASE
+    PORT_BASE = a.port_base
     out = Path(a.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     jobs = json.loads(Path(a.jobs).read_text(encoding="utf-8"))
