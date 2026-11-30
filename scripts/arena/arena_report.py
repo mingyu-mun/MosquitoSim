@@ -30,6 +30,7 @@ def mcnemar(b: int, c: int) -> float:
 
 def load(dirs, split):
     res = defaultdict(dict)   # name -> {(seed, episode): row}
+    cond = {}
     dec = defaultdict(lambda: [0, 0, 0.0])  # name -> [decisions, invalid, service sum]
     for d in dirs:
         for f in Path(d).expanduser().glob("*/*/episodes.csv"):
@@ -39,6 +40,7 @@ def load(dirs, split):
                 continue
             for r in csv.DictReader(open(f, encoding="utf-8")):
                 res[name][(int(s), r["episode"])] = r
+                cond[name] = r.get("condition", "")
             dj = f.parent / "decisions.jsonl"
             if dj.exists():
                 for line in open(dj, encoding="utf-8"):
@@ -46,7 +48,7 @@ def load(dirs, split):
                     dec[name][0] += 1
                     dec[name][1] += 0 if x.get("valid") else 1
                     dec[name][2] += x.get("service_time") or 0.0
-    return res, dec
+    return res, dec, cond
 
 
 def bradley_terry(res, names, iters=300):
@@ -81,8 +83,9 @@ def main() -> int:
     ap.add_argument("--base", default="T00_a0")
     ap.add_argument("--split", default="val")
     ap.add_argument("--csv", default="")
+    ap.add_argument("--render-defect", action="store_true", help="mark image runs (vlm) as made with the defective build")
     a = ap.parse_args()
-    res, dec = load(a.dirs, a.split)
+    res, dec, cond = load(a.dirs, a.split)
     names = sorted(res)
     if not names:
         print("no results")
@@ -100,7 +103,9 @@ def main() -> int:
         rows.append({"name": n, "seeds": len({s for s, _ in eps}), "n": len(eps), "success": cnt("success"),
                      "rate": round(cnt("success") / max(1, len(eps)), 3), "caught": cnt("caught"), "timeout": cnt("timeout"),
                      f"vs_{a.base}": f"+{w}/-{l}", "p": round(mcnemar(w, l), 3), "bt": round(bt[n]),
-                     "invalid": f"{d[1]}/{d[0]}", "sec_per_call": round(d[2] / max(1, d[0]), 2)})
+                     "invalid": f"{d[1]}/{d[0]}", "sec_per_call": round(d[2] / max(1, d[0]), 2),
+                     # 11/30: the Linux build before 4090111 renders no floor / walls / ceiling in planner images
+                     "note": "render-defect" if cond.get(n) == "vlm" and a.render_defect else ""})
     rows.sort(key=lambda r: (-r["rate"], -r["bt"]))
     keys = list(rows[0])
     widths = {k: max(len(k), *(len(str(r[k])) for r in rows)) for k in keys}

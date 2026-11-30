@@ -84,6 +84,8 @@ def summarize(run_dir: Path) -> dict:
 
 def run_job(job: dict, slot: int, gpu: int, out: Path) -> None:
     name, split, seed = job["name"], job.get("split", "val"), int(job.get("seed", 1))
+    # 11/30: a job may run another checkout's code (e.g. eval/deterministic) with its own server flags
+    repo = Path(job["repo"]).expanduser() if job.get("repo") else REPO
     rd = out / name / f"{split}_s{seed}"
     cond = job.get("condition", "vlm")
     final = rd / "result.json"
@@ -112,10 +114,11 @@ def run_job(job: dict, slot: int, gpu: int, out: Path) -> None:
             (rd / "cfg.json").write_text(json.dumps(job.get("cfg", {}), ensure_ascii=False, indent=1), encoding="utf-8")
             model = job.get("model") or str(HOME / "models" / "Qwen3-VL-4B-Instruct")
             senv = dict(env, CUDA_VISIBLE_DEVICES=str(gpu))
+            sargs = (["--arena", str(rd / "cfg.json")] if "server_args" not in job
+                     else [a.replace("{RUN}", str(rd)) for a in job["server_args"]])
             server = subprocess.Popen(
-                [str(HOME / ".venv-planner/bin/python"), "-u", str(REPO / "python/planner_server/server.py"),
-                 "--backend", "transformers", "--model", model, "--warmup", "1", "--port", str(pport),
-                 "--arena", str(rd / "cfg.json")],
+                [str(HOME / ".venv-planner/bin/python"), "-u", str(repo / "python/planner_server/server.py"),
+                 "--backend", "transformers", "--model", model, "--warmup", "1", "--port", str(pport)] + sargs,
                 stdout=open(rd / "server_out.txt", "w"), stderr=open(rd / "server_err.txt", "w"), env=senv,
                 start_new_session=True)
             t = 0
@@ -125,7 +128,7 @@ def run_job(job: dict, slot: int, gpu: int, out: Path) -> None:
             if not health(pport):
                 say(out, f"FAILED {name} {split} s{seed}: planner server did not come up")
                 return
-        args = [str(HOME / ".venv/bin/python"), "-u", str(REPO / "python/evaluation/evaluate.py"),
+        args = [str(HOME / ".venv/bin/python"), "-u", str(repo / "python/evaluation/evaluate.py"),
                 "--env", str(HOME / "builds/linux/MosquitoSim.x86_64"), "--port", str(uport),
                 "--planner-url", f"http://127.0.0.1:{pport}",
                 "--policy", str(HOME / "policies/stage2_collision/Mosquito_s1.onnx"), "--stage", "2",
@@ -138,7 +141,7 @@ def run_job(job: dict, slot: int, gpu: int, out: Path) -> None:
         if cond == "vlm":
             cmd += ["vglrun", "-d", "egl"]
         say(out, f"slot {slot} gpu {gpu}: {name} {split} s{seed} started")
-        rc = subprocess.run(cmd + args, cwd=str(REPO), env=env, stdout=open(rd / "eval.txt", "w"),
+        rc = subprocess.run(cmd + args, cwd=str(repo), env=env, stdout=open(rd / "eval.txt", "w"),
                             stderr=open(rd / "eval_err.txt", "w"), timeout=int(job.get("max_seconds", 5400))).returncode
         runs = list((rd / "eval").glob("*/episodes.csv"))
         if rc != 0 or not runs:
