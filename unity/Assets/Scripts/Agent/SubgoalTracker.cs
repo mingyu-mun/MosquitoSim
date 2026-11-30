@@ -46,6 +46,9 @@ namespace MosquitoSim
 
         public void UpdateTarget(Vector3 target) => Target = target;
 
+        /// <summary>11/30: the same command given again keeps its clock (see MosquitoAgent.SetCommand).</summary>
+        public void KeepStartTime(float startTime) => StartTime = startTime;
+
         /// <summary>HIDE: inside the hiding radius and counting the hold.</summary>
         public bool Holding => !Ended && Command.Subgoal == Subgoal.Hide && m_Hold > 0f;
 

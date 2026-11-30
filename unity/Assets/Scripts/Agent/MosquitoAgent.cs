@@ -763,7 +763,14 @@ namespace MosquitoSim
                 if (skin != null) m_TargetSkin = skin;
             }
             bool wasHide = m_Tracker.Command.Subgoal == Subgoal.Hide;
+            // 11/30 (collision_event): a collision call answered with the same APPROACH keeps the 8 s clock, so a skin
+            // the mosquito cannot reach still times out and is marked (착지 실패). Before this, val run 1130_112713
+            // re-sent APPROACH S3 every 3 s against the same obstacle for 90 s (15 timeouts, the skin never marked).
+            bool sameApproach = m_P.CollisionEvent && !m_Tracker.Ended && cmd.Subgoal == Subgoal.Approach &&
+                                m_Tracker.Command.Subgoal == Subgoal.Approach && m_Tracker.Command.Target == cmd.Target;
+            float keptStart = m_Tracker.StartTime;
             m_Tracker.Set(cmd, ResolveTarget(cmd, snapshot), m_SimTime, transform.position);
+            if (sameApproach) m_Tracker.KeepStartTime(keptStart);
             if (cmd.Subgoal != Subgoal.Hide) m_HideSince = -1f;
             else if (!wasHide || m_HideSince < 0f || Vector3.Distance(m_Tracker.Target, m_HidePos) >= Planners.HideSwapMinDist)
             {   // a new hiding spot (the same spot given again keeps its clock)
