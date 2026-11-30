@@ -61,7 +61,7 @@ namespace MosquitoSim
 
         static GameObject Part(GameObject root, PrimitiveType type, Vector3 pos, Vector3 scale, Color color, bool collider = true)
         {
-            var go = GameObject.CreatePrimitive(type);
+            var go = PrimitiveMaterial.Create(type);
             go.transform.SetParent(root.transform, false);
             go.transform.localPosition = pos;
             go.transform.localScale = scale;

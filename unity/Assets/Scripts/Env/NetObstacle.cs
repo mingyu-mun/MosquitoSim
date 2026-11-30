@@ -30,7 +30,7 @@ namespace MosquitoSim
             var color = new Color(0.92f, 0.92f, 0.95f);
             for (int i = 0; i < 4; i++)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var go = PrimitiveMaterial.Create(PrimitiveType.Cube);
                 go.name = "NetSide_" + i;
                 go.transform.SetParent(transform, false);
                 bool alongX = i % 2 == 0;
@@ -39,7 +39,7 @@ namespace MosquitoSim
                 go.GetComponent<Renderer>().material.color = color;
                 m_Sides[i] = go.transform;
             }
-            var roof = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var roof = PrimitiveMaterial.Create(PrimitiveType.Cube);
             roof.name = "NetRoof";
             roof.transform.SetParent(transform, false);
             roof.transform.localPosition = Vector3.up * NetHeight;
