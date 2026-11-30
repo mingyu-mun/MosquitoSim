@@ -30,6 +30,9 @@ mkdir -p "$OUT"
 LOG="$OUT/compare.txt"
 say() { echo "$(date +%H:%M:%S) $*" | tee -a "$LOG"; }
 export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 MOSQ_PROMPT_VARIANT="$VARIANT" MOSQ_LESSONS_FILE="$LESSONS"
+# Player window kept small (software rendering under Xvfb) and a long start timeout; override from the shell if needed.
+export MOSQ_UNITY_ARGS="${MOSQ_UNITY_ARGS:--screen-width 640 -screen-height 480 -screen-fullscreen 0 -logFile $OUT/player.log}"
+export MOSQ_UNITY_TIMEOUT="${MOSQ_UNITY_TIMEOUT:-600}"
 PPORT=$PB; UPORT=$((PB + 5))
 for p in "$ROOT/.venv/bin/python" "$ROOT/.venv-planner/bin/python" "$POLICY" "$BUILD"; do
   [ -e "$p" ] || { say "MISSING: $p"; exit 1; }; done
@@ -56,7 +59,7 @@ for cond in "${CONDS[@]}"; do
   for kv in $PARAMS; do args+=(--param "$kv"); done
   say "$cond started"
   t0=$(date +%s)
-  (cd "$ROOT" && xvfb-run -a -s "-screen 0 1280x1024x24" "$ROOT/.venv/bin/python" "${args[@]}") \
+  (cd "$ROOT" && xvfb-run -a -s "-screen 0 800x600x24" "$ROOT/.venv/bin/python" "${args[@]}") \
     > "$OUT/eval_$cond.txt" 2> "$OUT/eval_${cond}_err.txt"
   rc=$?
   say "$cond done in $(( $(date +%s) - t0 )) s, exit $rc: $(tail -1 "$OUT/eval_$cond.txt")"

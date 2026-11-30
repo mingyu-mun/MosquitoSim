@@ -48,9 +48,15 @@ class MLAgentsEnv:
         self.channel = make_side_channel(self.queue)
         engine = EngineConfigurationChannel()
         env_params = EnvironmentParametersChannel()
+        import os
+        import shlex
+        # 11/30 (Linux server): extra player arguments and a longer start timeout from the environment,
+        # e.g. MOSQ_UNITY_ARGS="-screen-width 640 -screen-height 480" MOSQ_UNITY_TIMEOUT=600 (software rendering is slow).
         self.env = UnityEnvironment(file_name=file_name, seed=seed, no_graphics=no_graphics,
                                     side_channels=[engine, env_params, self.channel, StatsSideChannel()],
-                                    base_port=port)
+                                    base_port=port,
+                                    additional_args=shlex.split(os.environ.get("MOSQ_UNITY_ARGS", "")) or None,
+                                    timeout_wait=int(os.environ.get("MOSQ_UNITY_TIMEOUT", "60")))
         engine.set_configuration_parameters(time_scale=time_scale)
         for k, v in params.items():
             env_params.set_float_parameter(k, float(v))
