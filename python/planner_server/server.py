@@ -69,6 +69,9 @@ class PlannerHandler(BaseHTTPRequestHandler):
                 out["detail"] = detail
             self._send(200, out)
         except Exception as e:  # report as a failed call; the client logs it as invalid
+            import traceback
+            traceback.print_exc()  # 11/30: the cause goes to the server log, not only to the client
+            sys.stderr.flush()
             self._send(500, {"error": repr(e)})
 
 
