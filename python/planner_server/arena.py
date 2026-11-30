@@ -431,6 +431,7 @@ class ArenaPlanner:
         self.model = getattr(backend, "model", "none")
         self.log = EpisodeLog()
         self.images = ImageTool(workdir)
+        self._history_turns: List[dict] = []
 
     def memory(self) -> str:
         return self.b.memory() if hasattr(self.b, "memory") else ""
@@ -438,7 +439,7 @@ class ArenaPlanner:
     # ---- model calls
     def _gen(self, system: str, content: List[dict], max_new: int, sample: bool = False, temp: float = 0.7, n: int = 1) -> List[str]:
         torch = self.b.torch
-        messages = [{"role": "system", "content": [{"type": "text", "text": system}]}, {"role": "user", "content": content}]
+        messages = [{"role": "system", "content": [{"type": "text", "text": system}]}] + self._history_turns +             [{"role": "user", "content": content}]
         inputs = self.b.processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
                                                       return_dict=True, return_tensors="pt").to(self.b.net.device)
         kw = dict(max_new_tokens=max_new)
@@ -521,6 +522,28 @@ class ArenaPlanner:
             content.append({"type": "text", "text": "[Now] The current images (decide from these):" if lang == "en"
                             else "[지금] 아래가 지금 상황의 그림이다 (이것을 보고 고른다):"})
             detail["prev_images"] = [k for k, _ in sel]
+        # 11/30 (episode chat, {I, a}_0..t): every earlier decision of the episode as a user turn (its images and
+        # its instruction) and an assistant turn (the command actually chosen), then the current turn.
+        self._history_turns = []
+        ec = cfg.get("episode_chat")
+        if ec and past:
+            from PIL import Image
+            for e in past[-int(ec.get("max_steps", 8)):]:
+                uc: List[dict] = []
+                pim = e.get("images")
+                if pim and use_images and ec.get("past_images", "compact") != "none":
+                    if ec.get("past_images", "compact") == "full":
+                        uc += [{"type": "image", "image": q} for q in pim[:5]]
+                    else:
+                        sz = int(ec.get("past_size", 168))
+                        for q in (pim[0], pim[1 + int(e.get("over_m", 0))]):
+                            im = Image.open(q).convert("RGB").resize((sz, sz), Image.LANCZOS)
+                            uc.append({"type": "image", "image": self.images._save(im)})
+                uc.append({"type": "text", "text": e.get("text") or ""})
+                self._history_turns.append({"role": "user", "content": uc})
+                ans = json.dumps(e["command"], ensure_ascii=False) if e.get("command") else "{}"
+                self._history_turns.append({"role": "assistant", "content": [{"type": "text", "text": ans}]})
+            detail["history_turns"] = len(self._history_turns) // 2
         oi = 0
         for k, p in items:
             if caps:
@@ -594,7 +617,9 @@ class ArenaPlanner:
             reds = detail.get("red_px") or []
             self.log.add(ep, {"view": view, "events": events, "command": cmd,
                               "images": list(images) if use_images and len(images) >= 5 else None,
-                              "over_m": max(range(len(reds)), key=lambda i: reds[i]) if reds else 0})
+                              "over_m": max(range(len(reds)), key=lambda i: reds[i]) if reds else 0,
+                              "text": text})
+        self._history_turns = []
         if raw_all and mode != "greedy":
             detail["raw"] = raw_all[:6]
         if self.b is not None:

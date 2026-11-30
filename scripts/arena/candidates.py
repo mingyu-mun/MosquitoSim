@@ -96,6 +96,10 @@ add("A2_prev_over_m", {"instr": E + ["history"], "prev_images": "over_m"}, V,
     "+ previous overview where M was most visible, and the same camera now, labelled before / now")
 add("A3_prev_over_m_mosq", {"instr": E + ["history"], "prev_images": "over_m_mosq"}, V, "A2 + previous mosquito view")
 add("A4_prev_all", {"instr": E + ["history"], "prev_images": "all"}, V, "previous 5 images + current 5 images")
+add("A5_chat_compact", {"instr": E, "episode_chat": {"past_images": "compact", "past_size": 168}}, V,
+    "{I, a}_0..t as a multi-turn chat; past steps: mosquito view + best overview at 168 px; now: 5 images")
+add("A6_chat_full", {"instr": E, "episode_chat": {"past_images": "full"}}, V, "{I, a}_0..t, every step with all 5 images")
+add("A7_chat_text", {"instr": E, "episode_chat": {"past_images": "none"}}, T, "{s, a}_0..t as a multi-turn chat, no images")
 # --- other models (reference: same prompts, bigger or thinking model); one per GPU
 add("M01_8b_ev_img", {"instr": E}, V, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
 add("M02_8b_ev_noimg", {"instr": E}, T, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
