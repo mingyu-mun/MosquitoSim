@@ -17,11 +17,13 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SITS = ("calm", "after_alert", "stuck", "alert", "hand")
+SITS = ("calm", "after_alert", "stuck", "alert", "hand", "landed", "landed_alert")
 SIT = {"ko": {"calm": "사람이 평온할 때", "after_alert": "경계가 막 끝났을 때", "stuck": "직전 지시가 시간 초과됐을 때",
-              "alert": "사람이 경계 중일 때", "hand": "손이 움직일 때"},
+              "alert": "사람이 경계 중일 때 (비행 중)", "hand": "손이 움직일 때",
+              "landed": "피부에 착지해 흡혈 중, 사람 평온", "landed_alert": "피부에 착지해 흡혈 중, 사람 경계 중"},
        "en": {"calm": "Human calm", "after_alert": "Alert just ended", "stuck": "Last command timed out",
-              "alert": "Human alert", "hand": "Hand moving"}}
+              "alert": "Human alert (mosquito flying)", "hand": "Hand moving",
+              "landed": "Landed and feeding, human calm", "landed_alert": "Landed and feeding, human alert"}}
 OUT = {"ko": {"fed": "흡혈 성공", "alert": "사람이 경계 시작", "hand": "손이 움직임", "timeout": "시간 초과(못 닿음)",
               "arrived": "도착", "calm": "경계 끝남", "caught": "잡힘", "other": "기타"},
        "en": {"fed": "fed", "alert": "human became alert", "hand": "hand moved", "timeout": "timed out (not reached)",
@@ -33,6 +35,8 @@ def situation(x: dict) -> str:
     v, ev = x["view"], x.get("events") or []
     if v.get("hand_active"):
         return "hand"
+    if v.get("landed"):
+        return "landed_alert" if v.get("alert") else "landed"
     if v.get("alert"):
         return "alert"
     if "subgoal_timeout" in ev:
@@ -84,6 +88,7 @@ def main() -> int:
     a = ap.parse_args()
     import csv
     stats = defaultdict(Counter)
+    final = defaultdict(lambda: [0, 0])  # times chosen, episodes that ended with a meal
     for d in a.dirs:
         for f in Path(d).expanduser().glob("**/decisions.jsonl"):
             if f.parent.name.startswith(("vlm", "fixed", "nearest", "rule")):
@@ -105,21 +110,28 @@ def main() -> int:
                 for i, x in enumerate(lst):
                     act = action(x, a.lang)
                     if act:
-                        stats[(situation(x), act)][outcome(lst, i, ends[e])] += 1
+                        k = (situation(x), act)
+                        stats[k][outcome(lst, i, ends[e])] += 1
+                        final[k][0] += 1
+                        final[k][1] += ends[e] == "success"
     L = a.lang
     lines = []
     for sit in SITS:
         rows = [(act, c) for (s, act), c in stats.items() if s == sit and sum(c.values()) >= a.min_n]
         if not rows:
             continue
-        # most useful first: fed, then arrived / alert ended, minus what goes wrong
-        score = lambda c: (c["fed"] + 0.3 * (c["arrived"] + c["calm"]) - 0.5 * (c["hand"] + c["caught"])) / sum(c.values())
-        rows.sort(key=lambda r: -score(r[1]))
+        # most useful first: how often the episode ended with a meal after this choice
+        rate = lambda act: final[(sit, act)][1] / max(1, final[(sit, act)][0])
+        rows.sort(key=lambda r: -rate(r[0]))
         lines.append(f"[{SIT[L][sit]}]")
         for act, c in rows[:a.top]:
             n = sum(c.values())
             parts = [f"{OUT[L][k]} {100 * v // n}%" for k, v in c.most_common(3) if 100 * v // n >= 5]
-            lines.append(f"- {act}: " + ", ".join(parts) + (f" ({n}번)" if L == "ko" else f" ({n} times)"))
+            w = round(100 * rate(act))
+            if L == "ko":
+                lines.append(f"- {act}: 결국 흡혈 성공 {w}% | 바로 뒤: " + ", ".join(parts) + f" ({n}번)")
+            else:
+                lines.append(f"- {act}: episode ended fed {w}% | right after: " + ", ".join(parts) + f" ({n} times)")
     head = ("다른 방들에서 내가 직접 고른 지시와 바로 뒤에 일어난 일이다. 좋은 결과가 많았던 선택을 고르고, 나쁜 결과가 많았던 선택은 피한다."
             if L == "ko" else
             "Commands I chose myself in other rooms and what happened right after. Prefer choices that often went well; avoid those that often went wrong.")
