@@ -217,6 +217,11 @@ def render_instruction(view: dict, events: Sequence[str], past: Sequence[dict], 
             L.append(f"[주의] 지금 숨은 곳에서 {_f(v['hide_elapsed'])}초가 지났는데도 사람이 경계 중이다. 이곳은 사람 눈에 띄는 것 같으니 다른 후보로 옮겨라.")
         L.append(f"모기: 착지 중, 흡혈 {_f(v['feed_progress'])}/{float(v['feed_time']):.0f}초." if v["landed"] else "모기: 비행 중.")
 
+    if "threat_events" in add and not en:
+        # eval/deterministic's threat_events=1 (experiment 24): the line only for the hand and the alert start, same wording
+        tv = [t for e, t in (("hand_active", "사람의 손이 움직이기 시작했다."), ("alert_start", "사람이 경계를 시작했다.")) if e in events]
+        if tv:
+            L.insert(1, "[방금 일어난 일] " + " ".join(tv))
     if "events" in add and events:
         ev = [EVENT_TEXT[lang][e] for e in events if e in EVENT_TEXT[lang]]
         if ev:

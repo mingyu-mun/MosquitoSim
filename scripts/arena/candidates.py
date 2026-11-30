@@ -67,7 +67,9 @@ add("T29_ev_prog_cot", {"instr": E + ["progress_hint"], "decode": {"mode": "cot"
 add("T30_en_cot", {"lang": "en", "decode": {"mode": "cot"}}, T)
 add("T31_hist_cot", {"instr": ["history"], "decode": {"mode": "cot"}}, T)
 add("T32_en_hist", {"lang": "en", "instr": ["history"]}, T)
-# --- eval/deterministic experiments 24 / 25 (home PC launchers), run from ~/arena/ed with that branch's code
+add("T33_threat_ev", {"instr": ["threat_events"]}, T, "experiment 24 in the arena: event line only for hand / alert start")
+add("T34_threat_ev_cot", {"instr": ["threat_events"], "decode": {"mode": "cot"}}, T)
+# --- eval/deterministic experiments 24 / 25 (need a build with threat_events; the 11/30 16:29 build has none) (home PC launchers), run from ~/arena/ed with that branch's code
 ED = str(HOME / "arena/ed")
 EDP = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1"
 add("E24_threat_text_nocoll", {}, T, "eval/deterministic 24: threat line, text only, no collision calls", repo=ED, server_args=[], params=EDP)
