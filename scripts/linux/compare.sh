@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Linux server version of scripts/windows/compare.ps1 (11/30): the same planner comparison, but with the Linux
-# player build (no Unity Editor) under a virtual display (xvfb-run), so several runs can go in parallel, one per GPU.
+# player build (no Unity Editor) under a virtual display (xvfb-run + VirtualGL for the GPU), so several runs can go in parallel, one per GPU.
 #
 #   scripts/linux/compare.sh [options]
 #     -c CONDITIONS   comma list (default "vlm"); fixed,nearest,rule_masked,rule_oracle,vlm_noimg,vlm
@@ -30,13 +30,21 @@ mkdir -p "$OUT"
 LOG="$OUT/compare.txt"
 say() { echo "$(date +%H:%M:%S) $*" | tee -a "$LOG"; }
 export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 MOSQ_PROMPT_VARIANT="$VARIANT" MOSQ_LESSONS_FILE="$LESSONS"
-# Player window kept small (software rendering under Xvfb) and a long start timeout; override from the shell if needed.
-export MOSQ_UNITY_ARGS="${MOSQ_UNITY_ARGS:--screen-width 640 -screen-height 480 -screen-fullscreen 0 -logFile $OUT/player.log}"
+# GPU rendering without an X server or root: Xvfb for the window, VirtualGL (EGL back end) sends OpenGL to the GPU.
+# VirtualGL is the .deb unpacked into $VGL_ROOT (dpkg -x virtualgl_3.1.1_amd64.deb ~/vgl/root). Without it: software rendering.
+VGL_ROOT="${VGL_ROOT:-$HOME/vgl/root}"
+VGLRUN=()
+if [ -x "$VGL_ROOT/opt/VirtualGL/bin/vglrun" ]; then
+  export PATH="$VGL_ROOT/opt/VirtualGL/bin:$PATH" LD_LIBRARY_PATH="$VGL_ROOT/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  VGLRUN=(vglrun -d "${VGL_DISPLAY:-egl}")
+fi
+export MOSQ_UNITY_ARGS="${MOSQ_UNITY_ARGS:--force-glcore -screen-width 640 -screen-height 480 -screen-fullscreen 0 -logFile $OUT/player.log}"
 export MOSQ_UNITY_TIMEOUT="${MOSQ_UNITY_TIMEOUT:-600}"
 PPORT=$PB; UPORT=$((PB + 5))
 for p in "$ROOT/.venv/bin/python" "$ROOT/.venv-planner/bin/python" "$POLICY" "$BUILD"; do
   [ -e "$p" ] || { say "MISSING: $p"; exit 1; }; done
 chmod +x "$BUILD"
+say "rendering: ${VGLRUN[*]:-software (no VirtualGL)}"
 say "compare $STAMP  [$CONDITIONS]  $EPISODES episodes / $ROOMS rooms  split $SPLIT  image $IMAGE  gpu $GPU  ports $PPORT/$UPORT  prompt [$VARIANT] ${LESSONS:+lessons $LESSONS}"
 echo "$VARIANT $SPLIT ${LESSONS}" > "$OUT/prompt_variant.txt"
 nvidia-smi -i "$GPU" --query-gpu=timestamp,memory.used,utilization.gpu --format=csv,nounits -l 2 -f "$OUT/gpu.csv" &
@@ -59,7 +67,7 @@ for cond in "${CONDS[@]}"; do
   for kv in $PARAMS; do args+=(--param "$kv"); done
   say "$cond started"
   t0=$(date +%s)
-  (cd "$ROOT" && xvfb-run -a -s "-screen 0 800x600x24" "$ROOT/.venv/bin/python" "${args[@]}") \
+  (cd "$ROOT" && xvfb-run -a -s "-screen 0 800x600x24" "${VGLRUN[@]}" "$ROOT/.venv/bin/python" "${args[@]}") \
     > "$OUT/eval_$cond.txt" 2> "$OUT/eval_${cond}_err.txt"
   rc=$?
   say "$cond done in $(( $(date +%s) - t0 )) s, exit $rc: $(tail -1 "$OUT/eval_$cond.txt")"
