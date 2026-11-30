@@ -130,7 +130,7 @@ def run_job(job: dict, slot: int, gpu: int, out: Path) -> None:
                 say(out, f"FAILED {name} {split} s{seed}: planner server did not come up")
                 return
         args = [str(HOME / ".venv/bin/python"), "-u", str(repo / "python/evaluation/evaluate.py"),
-                "--env", str(HOME / "builds/linux/MosquitoSim.x86_64"), "--port", str(uport),
+                "--env", job.get("build") or str(HOME / "builds/linux/MosquitoSim.x86_64"), "--port", str(uport),
                 "--planner-url", f"http://127.0.0.1:{pport}",
                 "--policy", str(HOME / "policies/stage2_collision/Mosquito_s1.onnx"), "--stage", "2",
                 "--split", split, "--condition", cond, "--episodes", str(job.get("episodes", 48)),

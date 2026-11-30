@@ -135,6 +135,7 @@ def main() -> int:
     ap.add_argument("--split", default="val")
     ap.add_argument("--episodes", type=int, default=48)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--build", default="", help="another player build (e.g. the one with the room render fix)")
     a = ap.parse_args()
     if a.list:
         for n, c in C.items():
@@ -150,6 +151,8 @@ def main() -> int:
         for n in names:
             j = {k: v for k, v in C[n].items() if k not in ("desc", "big", "ref")}
             j.update(split=a.split, seed=int(s), episodes=a.episodes)
+            if a.build:
+                j["build"] = a.build
             jobs.append(j)
     # slow decoders first so they do not end up alone at the end
     slow = lambda j: j["cfg"].get("decode", {}).get("mode", "greedy") != "greedy"
