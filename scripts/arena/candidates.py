@@ -121,6 +121,14 @@ add("A6_chat_full", {"instr": E, "episode_chat": {"past_images": "full"}}, V, "{
 add("A8_chat_actions_img", {"instr": E, "episode_chat": {"past_images": "none"}}, V,
     "current 5 images + past steps as chat turns with actions (and their text situation), no past images")
 add("A7_chat_text", {"instr": E, "episode_chat": {"past_images": "none"}}, T, "{s, a}_0..t as a multi-turn chat, no images")
+# --- for the fixed build (render fix): images with reasoning, and eval/deterministic's own image inputs
+add("I25_cot_img_noev", {"decode": {"mode": "cot"}}, V, "T21 (reasoning) with the five images")
+add("I26_en_img", {"lang": "en", "instr": E}, V, "English + events + five images")
+EDP_TOP = EDP + " top_view=1"
+add("E26_top_view", {}, V, "eval/deterministic: mosquito view + top view, threat line", repo=ED, server_args=[], params=EDP_TOP)
+add("E27_top_view_memory", {}, V, "E26 + memory in calm situations", repo=ED, params=EDP_TOP,
+    server_args=["--memory", str(HOME / "arena/memory_ed.json"), "--memory-mode", "count", "--memory-calm-only"])
+add("E28_threat_img", {}, V, "eval/deterministic: five images + threat line", repo=ED, server_args=[], params=EDP)
 # --- other models (reference: same prompts, bigger or thinking model); one per GPU
 add("M01_8b_ev_img", {"instr": E}, V, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
 add("M02_8b_ev_noimg", {"instr": E}, T, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
