@@ -20,7 +20,8 @@ param(
   # memory.json of the planner's own past decisions (memory.py), shown by situation (11/29); "" = none
   [string]$Memory = "",
   [string]$MemoryMode = "count",     # count | risk (memory.py)
-  [switch]$MemoryAllRooms            # rooms the memory never saw (new_room): do not leave out the same room id
+  [switch]$MemoryAllRooms,           # rooms the memory never saw (new_room): do not leave out the same room id
+  [switch]$MemoryCalmOnly            # 11/30: no memory when the hand moves or the alert starts
 )
 $ErrorActionPreference = "Continue"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -38,7 +39,7 @@ $PyEval = Join-Path $Root ".venv\Scripts\python.exe"
 $PolicyPath = Join-Path $Root $Policy
 $Status = Join-Path $Unity "AutoTest\status.txt"
 foreach ($p in @($PyPlan, $PyEval, $PolicyPath, (Join-Path $Unity "AutoTest"))) { if (-not (Test-Path $p)) { Say "MISSING: $p"; exit 1 } }
-Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]  memory [$Memory $MemoryMode$(if ($MemoryAllRooms) {' all-rooms'})]"
+Say "compare $Stamp  conditions [$Conditions]  episodes $Episodes / rooms $Rooms  stage $Stage $Split seed $EvalSeed  params [$Params]  image $ImageSize px  rules [$Rules]  memory [$Memory $MemoryMode$(if ($MemoryAllRooms) {' all-rooms'})$(if ($MemoryCalmOnly) {' calm-only'})]"
 Say "Unity watcher: $((Get-Content $Status -Raw -Encoding UTF8).Trim())"
 # 11/29: only one comparison at a time (two at once fight over the Editor, the port and the GPU)
 $Lock = Join-Path $Root "results\compare\running.lock"
@@ -73,6 +74,7 @@ foreach ($cond in ($Conditions -split "," | ForEach-Object { $_.Trim() } | Where
       if (-not (Test-Path $Memory)) { Say "MISSING memory: $Memory"; break }
       $sargs += @("--memory", "`"$((Resolve-Path $Memory).Path)`"", "--memory-mode", $MemoryMode)
       if ($MemoryAllRooms) { $sargs += "--memory-all-rooms" }
+      if ($MemoryCalmOnly) { $sargs += "--memory-calm-only" }
       Copy-Item $Memory (Join-Path $Out "memory_used.json")
     }
     $Server = Start-Process -FilePath $PyPlan -WindowStyle Minimized -PassThru -ArgumentList $sargs `

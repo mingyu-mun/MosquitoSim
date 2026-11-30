@@ -66,10 +66,11 @@ def entries_of(run: Path) -> List[dict]:
 
 
 def find_runs(root: Path) -> List[Path]:
-    """Every VLM run on the val rooms (with or without rules or memory, any image size) that has a result table.
+    """Every planner-model run on the val rooms (VLM or text only since 11/30; with or without rules or memory, any
+    image size) that has a result table.
     Runs on other splits (new rooms) are never put in the memory, so they stay unseen."""
     found = []
-    for p in sorted(glob.glob(str(root / "results" / "compare" / "*" / "eval" / "vlm__val__*"))):
+    for p in sorted(glob.glob(str(root / "results" / "compare" / "*" / "eval" / "vlm*__val__*"))):
         p = Path(p)
         if (p / "decisions.jsonl").exists() and ((p / "episodes.csv").exists() or (p / "episodes_partial.csv").exists()):
             found.append(p)
