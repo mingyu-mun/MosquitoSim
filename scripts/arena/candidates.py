@@ -63,6 +63,16 @@ add("T26_ev_rules_hide_prog", {"instr": E + ["progress_hint"], "system": ["rules
 add("T27_ev_goal_prog_few", {"instr": E + ["progress_hint"], "system": ["goal", "fewshot", "fewshot_timeout"]}, T)
 add("T28_en_ev_rules_prog", {"lang": "en", "instr": E + ["progress_hint"], "system": ["rules"]}, T)
 add("T29_ev_prog_cot", {"instr": E + ["progress_hint"], "decode": {"mode": "cot"}}, T)
+# --- round 2 combinations of what worked in round 1 (reasoning, English, cleaner prompt, own history)
+add("T30_en_cot", {"lang": "en", "decode": {"mode": "cot"}}, T)
+add("T31_hist_cot", {"instr": ["history"], "decode": {"mode": "cot"}}, T)
+add("T32_en_hist", {"lang": "en", "instr": ["history"]}, T)
+# --- eval/deterministic experiments 24 / 25 (home PC launchers), run from ~/arena/ed with that branch's code
+ED = str(HOME / "arena/ed")
+EDP = "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1"
+add("E24_threat_text_nocoll", {}, T, "eval/deterministic 24: threat line, text only, no collision calls", repo=ED, server_args=[], params=EDP)
+add("E25_text_memory", {}, T, "eval/deterministic 25: 24 + own-experience memory in calm situations", repo=ED, params=EDP,
+    server_args=["--memory", str(HOME / "arena/memory_ed.json"), "--memory-mode", "count", "--memory-calm-only"])
 # --- images (all with the events line; compare with I01 and T03)
 V = "vlm"
 add("I01_ev_img", {"instr": E}, V, "events + the five images")
