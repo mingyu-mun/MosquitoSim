@@ -494,6 +494,33 @@ class ArenaPlanner:
 
         content: List[dict] = []
         caps = iopt.get("captions", False)
+        # 11/30 (autoregressive): the previous decision's images and the command chosen then, before the current ones.
+        prev_opt = cfg.get("prev_images", "none")
+        prev = next((p for p in reversed(past) if p.get("images")), None) if prev_opt != "none" and items else None
+        if prev is not None:
+            caps = True
+            pimgs, pcmd = prev["images"], _cmd_str(prev.get("command"))
+            pt = _f(prev["view"]["sim_time"])
+            sel: List[Tuple[str, str]] = []
+            if prev_opt == "all":
+                sel = [("mosq", pimgs[0])] + [("over%d" % i, q) for i, q in enumerate(pimgs[1:5])]
+            else:
+                idx = int(prev.get("over_m", 0))
+                if prev_opt == "over_m_mosq":
+                    sel.append(("mosq", pimgs[0]))
+                sel.append(("over%d" % idx, pimgs[1 + idx]))
+                # the same camera now, so the two can be compared directly
+                if not any(k == "over%d" % idx for k, _ in items):
+                    items = items + [("over%d" % idx, images[1 + idx])]
+            content.append({"type": "text", "text": (f"[Before] {pt} s, the command chosen then: {pcmd}. Images from that moment:"
+                                                     if lang == "en" else f"[이전 시점] {pt}초, 그때 고른 지시: {pcmd}. 그때의 그림:")})
+            for k, q in sel:
+                cap = CAPTION[lang]["over"].format(i=k[-1]) if k.startswith("over") else CAPTION[lang][k]
+                content.append({"type": "text", "text": cap})
+                content.append({"type": "image", "image": q})
+            content.append({"type": "text", "text": "[Now] The current images (decide from these):" if lang == "en"
+                            else "[지금] 아래가 지금 상황의 그림이다 (이것을 보고 고른다):"})
+            detail["prev_images"] = [k for k, _ in sel]
         oi = 0
         for k, p in items:
             if caps:
@@ -564,7 +591,10 @@ class ArenaPlanner:
             detail["fallback"] = True
             final = json.dumps(cmd)
         if ep and view is not None:
-            self.log.add(ep, {"view": view, "events": events, "command": cmd})
+            reds = detail.get("red_px") or []
+            self.log.add(ep, {"view": view, "events": events, "command": cmd,
+                              "images": list(images) if use_images and len(images) >= 5 else None,
+                              "over_m": max(range(len(reds)), key=lambda i: reds[i]) if reds else 0})
         if raw_all and mode != "greedy":
             detail["raw"] = raw_all[:6]
         if self.b is not None:

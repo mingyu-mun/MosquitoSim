@@ -90,6 +90,12 @@ add("I22_upscale2", {"instr": E, "images": {"scale": 2.0}}, V, "336 px renders u
 add("I23_combo", {"instr": E, "system": ["spatial_guide"], "images": {"select": "mosq+over_m", "ring_m": True, "bg": "grey",
                                                                       "captions": True}}, V)
 add("I24_alert_mosq_over_m", {"instr": E, "images": {"select": "mosq+over_m", "when": "notcalm", "ring_m": True}}, V)
+# --- autoregressive (11/30, user's idea): condition on the previous decision's images and command too
+add("A1_ev_hist_img", {"instr": E + ["history"]}, V, "current images + my earlier commands and what happened (text)")
+add("A2_prev_over_m", {"instr": E + ["history"], "prev_images": "over_m"}, V,
+    "+ previous overview where M was most visible, and the same camera now, labelled before / now")
+add("A3_prev_over_m_mosq", {"instr": E + ["history"], "prev_images": "over_m_mosq"}, V, "A2 + previous mosquito view")
+add("A4_prev_all", {"instr": E + ["history"], "prev_images": "all"}, V, "previous 5 images + current 5 images")
 # --- other models (reference: same prompts, bigger or thinking model); one per GPU
 add("M01_8b_ev_img", {"instr": E}, V, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
 add("M02_8b_ev_noimg", {"instr": E}, T, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
