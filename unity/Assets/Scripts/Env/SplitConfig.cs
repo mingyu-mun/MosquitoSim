@@ -68,6 +68,7 @@ namespace MosquitoSim
         public float CollisionPenalty;  // per collision step (11/26; default 0.01)
         public bool CollisionEvent;     // 11/30 evaluation option: pressing against a wall or object calls the planner ("collision")
         public bool TopView;            // 11/30 evaluation option: planner images = mosquito view + top-down room view (else 5 views)
+        public bool ThreatEvents;       // 11/30 evaluation option: the [방금 일어난 일] line only for the hand and the alert start
 
         public static EnvParams Read()
         {
@@ -115,6 +116,7 @@ namespace MosquitoSim
                 MarkMosquito = p.GetWithDefault("mark_mosquito", 0f) > 0.5f,
                 CollisionEvent = p.GetWithDefault("collision_event", 0f) > 0.5f,
                 TopView = p.GetWithDefault("top_view", 0f) > 0.5f,
+                ThreatEvents = p.GetWithDefault("threat_events", 0f) > 0.5f,
             };
             // Auto test (Editor Play without Python): the only place test arguments override parameters.
             if (SimSettings.ManualPlay)
@@ -161,6 +163,7 @@ namespace MosquitoSim
                 e.MarkMosquito = AutoTestRunner.F("mark_mosquito", e.MarkMosquito ? 1f : 0f) > 0.5f;
                 e.CollisionEvent = AutoTestRunner.F("collision_event", e.CollisionEvent ? 1f : 0f) > 0.5f;
                 e.TopView = AutoTestRunner.F("top_view", e.TopView ? 1f : 0f) > 0.5f;
+                e.ThreatEvents = AutoTestRunner.F("threat_events", e.ThreatEvents ? 1f : 0f) > 0.5f;
                 e.Stage0PointMix = AutoTestRunner.F("stage0_point_mix", e.Stage0PointMix);
             }
             if (e.Split != EnvSplit.Train)

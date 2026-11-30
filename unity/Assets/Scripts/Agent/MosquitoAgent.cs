@@ -610,7 +610,12 @@ namespace MosquitoSim
             PlannerView view = StateDescriber.View(ctx, episodeSeconds);
             j.Key("view"); view.WriteJson(j);
             // 11/30: with collision_event or top_view (the new input), the instruction opens with what just happened
-            if (m_P.CollisionEvent || m_P.TopView) view.Events.AddRange(m_Events);
+            if (m_P.ThreatEvents)
+            {
+                // 11/30 input probe (round 2): the line helps only for threats; for calm events it made the model hide
+                foreach (var e in m_Events) if (e == "hand_active" || e == "alert_start") view.Events.Add(e);
+            }
+            else if (m_P.CollisionEvent || m_P.TopView) view.Events.AddRange(m_Events);
             string instruction = StateDescriber.Describe(view);
             bool images = ch.CaptureImages && m_Area.cameras != null;
             bool mark = (m_P.MarkMosquito || m_P.TopView) && images;
