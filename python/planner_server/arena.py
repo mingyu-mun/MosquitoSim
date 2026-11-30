@@ -488,8 +488,8 @@ class ArenaPlanner:
         mode = dec.get("mode", "greedy")
         out_line = OUT_ONLY[lang]
         if mode == "cot":
-            out_line = ("First write 'Thinking:' and two or three short sentences about the situation, then the JSON line on the last line."
-                        if lang == "en" else "먼저 '생각:' 뒤에 상황 판단을 두세 문장으로 짧게 쓰고, 마지막 줄에 JSON 한 줄을 출력한다.")
+            out_line = ("First write 'Thinking:' and two or three short sentences (under 60 words) about the situation, then the JSON line on the last line."
+                        if lang == "en" else "먼저 '생각:' 뒤에 상황 판단을 두세 문장(100자 이내)으로 짧게 쓰고, 마지막 줄에 JSON 한 줄을 출력한다.")
         system = system_prompt(cfg, sys_img, out_line)
 
         content: List[dict] = []
@@ -513,8 +513,8 @@ class ArenaPlanner:
             final = raw
             raw_all = [raw]
         elif mode == "cot":
-            raw = self._gen(system, content + [{"type": "text", "text": text}], int(dec.get("max_new", 160)))[0]
-            final = self._last_json(raw)
+            raw = self._gen(system, content + [{"type": "text", "text": text}], int(dec.get("max_new", 256)))[0]
+            final = self._last_json(raw.split("</think>")[-1]) or self._last_json(raw)
             raw_all = [raw]
         elif mode == "vote":
             n = int(dec.get("n", 5))

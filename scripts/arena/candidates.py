@@ -27,6 +27,9 @@ def add(name, cfg, cond="vlm", desc="", **job):
     C[name] = {"name": name, "cfg": cfg, "condition": cond, "desc": desc, **job}
 
 
+# --- references without a model (cheap): random skin, nearest skin, masked rule, oracle rule (upper reference)
+for r in ("fixed", "nearest", "rule_masked", "rule_oracle"):
+    add(f"R_{r}", {}, r, "reference planner", ref=True)
 # --- references: the unchanged planner
 add("T00_a0", {}, "vlm", "a0: Unity instruction + 5 images, greedy")
 add("T01_a0_noimg", {}, "vlm_noimg", "a0 without images")
@@ -114,7 +117,7 @@ def main() -> int:
     jobs = []
     for s in a.seeds.split(","):
         for n in names:
-            j = {k: v for k, v in C[n].items() if k not in ("desc", "big")}
+            j = {k: v for k, v in C[n].items() if k not in ("desc", "big", "ref")}
             j.update(split=a.split, seed=int(s), episodes=a.episodes)
             jobs.append(j)
     # slow decoders first so they do not end up alone at the end
