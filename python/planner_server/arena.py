@@ -569,6 +569,7 @@ class ArenaPlanner:
             detail["raw"] = raw_all[:6]
         if self.b is not None:
             detail.pop("system", None)
+        detail["prompt"] = text  # what the model read (the logged instruction is Unity's)
         return final, detail
 
     @staticmethod

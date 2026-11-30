@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Arena candidates (11/30). Writes a jobs file for arena_run.py.
+
+    python3 scripts/arena/candidates.py --round 1 --seed 1 > jobs_r1.json
+    python3 scripts/arena/candidates.py --names T03,I05 --seeds 2,3 > jobs_r2.json
+
+Every candidate starts from the plain VLM (a0: no rules, no memory) and changes only how the planner is asked
+(text, images, decoding). None reads oracle-only information: arena.py sees the masked view and the events only.
+Text-only candidates run as vlm_noimg (no images, faster); image candidates as vlm.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+M8B = str(HOME / "arena/models/Qwen3-VL-8B-Instruct")
+M4T = str(HOME / "arena/models/Qwen3-VL-4B-Thinking")
+
+E = ["events"]
+C = {}
+
+
+def add(name, cfg, cond="vlm", desc="", **job):
+    C[name] = {"name": name, "cfg": cfg, "condition": cond, "desc": desc, **job}
+
+
+# --- references: the unchanged planner
+add("T00_a0", {}, "vlm", "a0: Unity instruction + 5 images, greedy")
+add("T01_a0_noimg", {}, "vlm_noimg", "a0 without images")
+# --- text (no images)
+T = "vlm_noimg"
+add("T02_render", {"lang": "ko"}, T, "instruction re-rendered in Python (sanity: same facts as T01)")
+add("T03_events", {"instr": E}, T, "[방금 일어난 일] line from the trigger events")
+add("T04_rules", {"system": ["rules"]}, T, "decision rules in the system prompt")
+add("T05_goal", {"system": ["goal"]}, T, "goal / failure explanation")
+add("T06_ev_rules", {"instr": E, "system": ["rules"]}, T)
+add("T07_ev_goal", {"instr": E, "system": ["goal"]}, T)
+add("T08_progress", {"instr": ["progress"]}, T, "distance to the current target then vs now")
+add("T09_prog_hint", {"instr": ["progress_hint"]}, T, "progress + 'probably blocked' hint when it barely got closer")
+add("T10_history", {"instr": ["history"]}, T, "last 4 own commands of the episode")
+add("T11_ev_prog", {"instr": E + ["progress_hint"]}, T)
+add("T12_ev_hist_prog", {"instr": E + ["history", "progress_hint"]}, T)
+add("T13_options", {"instr": ["options"]}, T, "only situation-relevant commands offered")
+add("T14_ev_options", {"instr": E + ["options"]}, T)
+add("T15_ev_lean", {"instr": E + ["lean"]}, T, "point list hidden while calm")
+add("T16_fewshot", {"system": ["fewshot"]}, T)
+add("T17_ev_fewshot2", {"instr": E, "system": ["fewshot", "fewshot_timeout"]}, T)
+add("T18_ev_hideguide", {"instr": E, "system": ["hide_guide"]}, T)
+add("T19_en", {"lang": "en"}, T, "English prompt and instruction")
+add("T20_en_ev", {"lang": "en", "instr": E}, T)
+add("T21_cot", {"decode": {"mode": "cot"}}, T, "short reasoning before the JSON")
+add("T22_ev_cot", {"instr": E, "decode": {"mode": "cot"}}, T)
+add("T23_vote", {"decode": {"mode": "vote", "n": 5}}, T, "greedy + 5 samples, majority vote")
+add("T24_ev_vote", {"instr": E, "decode": {"mode": "vote", "n": 5}}, T)
+add("T25_ev_fallback", {"instr": E, "fallback": "nearest"}, T, "invalid answer -> nearest skin")
+add("T26_ev_rules_hide_prog", {"instr": E + ["progress_hint"], "system": ["rules", "hide_guide"]}, T)
+add("T27_ev_goal_prog_few", {"instr": E + ["progress_hint"], "system": ["goal", "fewshot", "fewshot_timeout"]}, T)
+add("T28_en_ev_rules_prog", {"lang": "en", "instr": E + ["progress_hint"], "system": ["rules"]}, T)
+add("T29_ev_prog_cot", {"instr": E + ["progress_hint"], "decode": {"mode": "cot"}}, T)
+# --- images (all with the events line; compare with I01 and T03)
+V = "vlm"
+add("I01_ev_img", {"instr": E}, V, "events + the five images")
+add("I02_mosq", {"instr": E, "images": {"select": "mosq"}}, V, "mosquito view only")
+add("I03_over", {"instr": E, "images": {"select": "over"}}, V, "four overviews only")
+add("I04_over_m", {"instr": E, "images": {"select": "over_m"}}, V, "the one overview where M is most visible")
+add("I05_mosq_over_m", {"instr": E, "images": {"select": "mosq+over_m"}}, V)
+add("I06_mosq_over2_m", {"instr": E, "images": {"select": "mosq+over2_m"}}, V)
+add("I07_grid672", {"instr": E, "images": {"grid": True}}, V, "mosquito view + overviews tiled 2x2 (672 px)")
+add("I08_grid336", {"instr": E, "images": {"grid": True, "grid_size": 336}}, V, "2x2 grid shrunk to 336 px")
+add("I09_captions", {"instr": E, "images": {"captions": True}}, V, "a caption before each image")
+add("I10_ring_m", {"instr": E, "images": {"ring_m": True}}, V, "red ring around M")
+add("I11_grey_bg", {"instr": E, "images": {"bg": "grey"}}, V, "magenta background -> grey")
+add("I12_grey_ring_cap", {"instr": E, "images": {"bg": "grey", "ring_m": True, "captions": True}}, V)
+add("I13_size448", {"instr": E}, V, "Unity renders at 448 px", image_size=448)
+add("I14_size224", {"instr": E}, V, "Unity renders at 224 px", image_size=224)
+add("I15_when_alert", {"instr": E, "images": {"when": "alert"}}, V, "images only while the human is alert")
+add("I16_when_notcalm", {"instr": E, "images": {"when": "notcalm"}}, V, "images only on alert, hand or timeout")
+add("I17_spatial_guide", {"instr": E, "system": ["spatial_guide"]}, V, "how to read the overviews")
+add("I18_image_guide", {"instr": E, "system": ["image_guide"]}, V, "use images for paths / hiding only")
+add("I19_describe", {"instr": E, "decode": {"mode": "describe"}}, V, "describe the scene first, then decide with images")
+add("I20_describe_text", {"instr": E, "decode": {"mode": "describe_text"}}, V, "describe, then decide from text + description")
+add("I21_cot_img", {"instr": E, "decode": {"mode": "cot"}}, V)
+add("I22_upscale2", {"instr": E, "images": {"scale": 2.0}}, V, "336 px renders upscaled to 672 px")
+add("I23_combo", {"instr": E, "system": ["spatial_guide"], "images": {"select": "mosq+over_m", "ring_m": True, "bg": "grey",
+                                                                      "captions": True}}, V)
+add("I24_alert_mosq_over_m", {"instr": E, "images": {"select": "mosq+over_m", "when": "notcalm", "ring_m": True}}, V)
+# --- other models (reference: same prompts, bigger or thinking model); one per GPU
+add("M01_8b_ev_img", {"instr": E}, V, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
+add("M02_8b_ev_noimg", {"instr": E}, T, "Qwen3-VL-8B-Instruct", model=M8B, big=True)
+add("M03_4bthink_ev", {"instr": E, "decode": {"mode": "cot", "max_new": 768}}, T, "Qwen3-VL-4B-Thinking", model=M4T, big=True)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--names", default="", help="comma list of names or prefixes (default: all but big models)")
+    ap.add_argument("--big", action="store_true", help="only the big-model candidates")
+    ap.add_argument("--seeds", default="1")
+    ap.add_argument("--split", default="val")
+    ap.add_argument("--episodes", type=int, default=48)
+    ap.add_argument("--list", action="store_true")
+    a = ap.parse_args()
+    if a.list:
+        for n, c in C.items():
+            print(f"{n:28s} {c['condition']:9s} {c['desc']}  {json.dumps(c['cfg'], ensure_ascii=False)}")
+        return 0
+    if a.names:
+        want = a.names.split(",")
+        names = [n for n in C if any(n == w or n.startswith(w + "_") or n == w for w in want)]
+    else:
+        names = [n for n in C if bool(C[n].get("big")) == a.big]
+    jobs = []
+    for s in a.seeds.split(","):
+        for n in names:
+            j = {k: v for k, v in C[n].items() if k not in ("desc", "big")}
+            j.update(split=a.split, seed=int(s), episodes=a.episodes)
+            jobs.append(j)
+    # slow decoders first so they do not end up alone at the end
+    slow = lambda j: j["cfg"].get("decode", {}).get("mode", "greedy") != "greedy"
+    jobs.sort(key=lambda j: (not slow(j), j["condition"] != "vlm"))
+    json.dump(jobs, sys.stdout, ensure_ascii=False, indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
