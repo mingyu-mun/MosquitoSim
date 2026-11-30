@@ -80,6 +80,17 @@ namespace MosquitoSim.EditorTools
                 Status($"failed ({id}): 컴파일 에러 — compile_status.txt"); return;
             }
 
+            // 12/01: build_player=linux builds the Linux server player instead of playing (AutoTest/build_report.txt)
+            if (req.TryGetValue("build_player", out v) && v.ToLower() == "linux")
+            {
+                File.Delete(Req);
+                SessionState.SetString(StageKey, "");
+                Status($"building linux player ({id})");
+                bool built = MosquitoSim.EditorTools.LinuxBuild.Build();
+                Status(built ? $"done: linux player built ({id}) - build_report.txt" : $"failed ({id}): linux build - build_report.txt");
+                return;
+            }
+
             // Build the scene on first use (or when asked) so a fresh clone runs without clicks.
             bool rebuild = req.TryGetValue("build_scene", out v) && v.ToLower() == "true";
             if (rebuild || !File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", ScenePath))))
