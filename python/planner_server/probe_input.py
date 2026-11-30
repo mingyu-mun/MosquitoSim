@@ -37,7 +37,10 @@ ONE_TOP = "이미지는 1장이다. 위에서 내려다본 방: 모기(M, 빨강
 CALM = "사람은 아직 모기가 있는 줄 모른다."
 EXPECTED = {"start": {"APPROACH", "MOVE_TO"}, "alert_start": {"HIDE"}, "hand": {"EVADE"},
             "alert_end": {"APPROACH", "MOVE_TO"}, "collision": {"MOVE_TO", "APPROACH"}}
-VARIANTS = ["as_run", "no_event", "mosq_only", "top_only", "no_img", "calm_fact"]
+VARIANTS = ["as_run", "no_event", "mosq_only", "top_only", "no_img", "calm_fact",
+            # round 2 (11/30): which combination brings back APPROACH at a calm start
+            "plain_txt", "ne_nolegend", "ne_mosq", "threat_event", "threat_event_txt"]
+THREATS = ("사람의 손이 움직이기 시작했다.", "사람이 경계를 시작했다.")
 
 
 def situation(d):
@@ -55,9 +58,33 @@ def situation(d):
     return None
 
 
+def _drop(instr: str, prefix: str) -> str:
+    return "\n".join(l for l in instr.splitlines() if not l.startswith(prefix))
+
+
 def build(d: dict, variant: str):
     instr = d["instruction"]
     imgs = list(d["images"])
+    # round 2
+    if variant in ("plain_txt", "ne_nolegend", "ne_mosq"):
+        instr = _drop(instr, "[방금 일어난 일]")
+    if variant in ("threat_event", "threat_event_txt"):
+        lines = instr.splitlines()
+        for i, l in enumerate(lines):
+            if l.startswith("[방금 일어난 일]"):
+                kept = [t for t in THREATS if t in l]
+                lines[i] = "[방금 일어난 일] " + " ".join(kept) if kept else None
+        instr = "\n".join(l for l in lines if l is not None)
+    if variant == "ne_nolegend":
+        instr = _drop(instr, "이미지:")
+        return SYSTEM_PROMPT.replace(FIVE_VIEWS, TWO_VIEWS), [{"type": "image", "image": p} for p in imgs] + \
+            [{"type": "text", "text": instr}]
+    if variant == "ne_mosq":
+        instr = _drop(instr, "이미지:")
+        return SYSTEM_PROMPT.replace(FIVE_VIEWS, ONE_MOSQ), [{"type": "image", "image": imgs[0]}, {"type": "text", "text": instr}]
+    if variant in ("plain_txt", "threat_event_txt"):
+        instr = _drop(instr, "이미지:")
+        return SYSTEM_PROMPT, [{"type": "text", "text": NOIMG_NOTE + "\n" + instr}]
     if variant == "no_event":
         instr = "\n".join(l for l in instr.splitlines() if not l.startswith("[방금 일어난 일]"))
     if variant == "calm_fact" and "평온" in instr:
@@ -107,7 +134,7 @@ def main() -> int:
     ap.add_argument("--model", default="Qwen/Qwen3-VL-4B-Instruct")
     ap.add_argument("--out", required=True)
     ap.add_argument("--per", default="start=24,collision=20,alert_start=12,alert_end=12,hand=8")
-    ap.add_argument("--variants", default=",".join(VARIANTS))
+    ap.add_argument("--variants", default=",".join(VARIANTS[:6]))
     args = ap.parse_args()
     per = {k: int(v) for k, v in (x.split("=") for x in args.per.split(","))}
     pool = collections.defaultdict(list)
