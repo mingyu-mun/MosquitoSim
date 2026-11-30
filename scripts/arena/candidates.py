@@ -67,6 +67,13 @@ add("T29_ev_prog_cot", {"instr": E + ["progress_hint"], "decode": {"mode": "cot"
 add("T30_en_cot", {"lang": "en", "decode": {"mode": "cot"}}, T)
 add("T31_hist_cot", {"instr": ["history"], "decode": {"mode": "cot"}}, T)
 add("T32_en_hist", {"lang": "en", "instr": ["history"]}, T)
+# --- own-experience memory built from familiar-split runs (scripts/arena/build_memory.py), never from val
+MK, ME = "memory:" + str(HOME / "arena/mem_ko.txt"), "memory:" + str(HOME / "arena/mem_en.txt")
+add("M1_mem", {"system": [MK]}, T, "own-experience table by situation and command kind")
+add("M2_ev_mem", {"instr": E, "system": [MK]}, T)
+add("M3_mem_cot", {"system": [MK], "decode": {"mode": "cot"}}, T)
+add("M4_en_mem", {"lang": "en", "system": [ME]}, T)
+add("M5_en_mem_cot", {"lang": "en", "system": [ME], "decode": {"mode": "cot"}}, T)
 add("T33_threat_ev", {"instr": ["threat_events"]}, T, "experiment 24 in the arena: event line only for hand / alert start")
 add("T34_threat_ev_cot", {"instr": ["threat_events"], "decode": {"mode": "cot"}}, T)
 # --- eval/deterministic experiments 24 / 25 (need a build with threat_events; the 11/30 16:29 build has none) (home PC launchers), run from ~/arena/ed with that branch's code
