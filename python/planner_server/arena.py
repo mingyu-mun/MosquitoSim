@@ -447,8 +447,15 @@ class ArenaPlanner:
             kw.update(do_sample=True, temperature=temp, top_p=0.95, num_return_sequences=n)
         else:
             kw.update(do_sample=False)
-        with torch.inference_mode():
-            out = self.b.net.generate(**inputs, **kw)
+        try:
+            with torch.inference_mode():
+                out = self.b.net.generate(**inputs, **kw)
+        except torch.cuda.OutOfMemoryError:
+            # two planners share a GPU; free the cache and try once more before failing the request
+            torch.cuda.empty_cache()
+            print("arena: CUDA out of memory, retrying once", file=sys.stderr, flush=True)
+            with torch.inference_mode():
+                out = self.b.net.generate(**inputs, **kw)
         new = out[:, inputs["input_ids"].shape[1]:]
         return self.b.processor.batch_decode(new, skip_special_tokens=True)
 
