@@ -54,7 +54,9 @@ one_seed() {
     local mode=(--force --initialize-from "$INIT$s")
     [ -d "results/$run" ] && mode=(--resume)
     say "training started: $run (${mode[*]})"
-    "$LEARN" "$CONFIG" --run-id "$run" --seed "$s" --env "$BUILD" --no-graphics --time-scale 20 \
+    # mlagents 1.1.0 + --torch-device cpu still puts some tensors on a visible GPU; hide the GPUs for cpu.
+    local cvd=""; [ "$DEVICE" = cpu ] || cvd="${CUDA_VISIBLE_DEVICES-}"
+    CUDA_VISIBLE_DEVICES="$cvd" "$LEARN" "$CONFIG" --run-id "$run" --seed "$s" --env "$BUILD" --no-graphics --time-scale 20 \
       --num-envs "$ENVS" --base-port "$port" --torch-device "$DEVICE" "${mode[@]}" > "$LOGDIR/train_$run.txt" 2>&1
     say "training ended: $run (exit $?, onnx $([ -f "$onnx" ] && echo yes || echo no))"
   else say "$run already trained, skipping"; fi
