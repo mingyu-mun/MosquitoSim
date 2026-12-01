@@ -1,0 +1,49 @@
+16:11:18 36 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+16:11:28 slot 0 gpu 0: OWNS_qwen3vl-4b val s1 started
+16:11:33 slot 1 gpu 1: OWNS_qwen3vl-4b val s2 started
+16:11:38 slot 2 gpu 2: OWNS_qwen3vl-4b val s3 started
+16:20:33 done OWNS_qwen3vl-4b val s3: 25/48 success, caught 23, timeout 0, invalid 0/155, 545 s
+16:20:45 slot 2 gpu 2: OWNW_qwen3vl-4b val s1 started
+16:23:08 done OWNS_qwen3vl-4b val s2: 26/48 success, caught 21, timeout 1, invalid 0/189, 705 s
+16:23:20 slot 1 gpu 1: OWNW_qwen3vl-4b val s2 started
+16:26:38 done OWNS_qwen3vl-4b val s1: 22/48 success, caught 21, timeout 5, invalid 1/239, 920 s
+16:26:50 slot 0 gpu 0: OWNW_qwen3vl-4b val s3 started
+16:33:02 done OWNW_qwen3vl-4b val s2: 27/48 success, caught 21, timeout 0, invalid 0/191, 592 s
+16:33:15 slot 1 gpu 1: OWNS_gskill-qwen3-4b val s1 started
+16:37:22 done OWNW_qwen3vl-4b val s3: 31/48 success, caught 16, timeout 1, invalid 0/197, 642 s
+16:37:34 slot 0 gpu 0: OWNS_gskill-qwen3-4b val s2 started
+16:40:15 done OWNW_qwen3vl-4b val s1: 25/48 success, caught 13, timeout 10, invalid 0/339, 1179 s
+16:40:27 slot 2 gpu 2: OWNS_gskill-qwen3-4b val s3 started
+16:58:57 done OWNS_gskill-qwen3-4b val s1: 23/48 success, caught 20, timeout 5, invalid 0/287, 1552 s
+16:59:09 slot 1 gpu 1: OWNW_gskill-qwen3-4b val s1 started
+16:59:16 done OWNS_gskill-qwen3-4b val s2: 27/48 success, caught 18, timeout 3, invalid 0/250, 1311 s
+16:59:28 slot 0 gpu 0: OWNW_gskill-qwen3-4b val s2 started
+17:00:35 done OWNS_gskill-qwen3-4b val s3: 26/48 success, caught 18, timeout 4, invalid 1/235, 1218 s
+17:00:47 slot 2 gpu 2: OWNW_gskill-qwen3-4b val s3 started
+17:11:43 done OWNW_gskill-qwen3-4b val s2: 23/48 success, caught 25, timeout 0, invalid 0/167, 745 s
+17:11:56 slot 0 gpu 0: OWNS_qwen3-4b-2507 val s1 started
+17:13:52 done OWNW_gskill-qwen3-4b val s1: 21/48 success, caught 25, timeout 2, invalid 0/199, 893 s
+17:14:02 slot 1 gpu 1: OWNS_qwen3-4b-2507 val s2 started
+17:14:48 done OWNW_gskill-qwen3-4b val s3: 28/48 success, caught 20, timeout 0, invalid 0/197, 851 s
+17:15:00 slot 2 gpu 2: OWNS_qwen3-4b-2507 val s3 started
+17:20:41 done OWNS_qwen3-4b-2507 val s1: 28/48 success, caught 19, timeout 1, invalid 0/187, 535 s
+17:20:53 slot 0 gpu 0: OWNW_qwen3-4b-2507 val s1 started
+17:22:30 done OWNS_qwen3-4b-2507 val s2: 25/48 success, caught 22, timeout 1, invalid 0/167, 516 s
+17:22:42 done OWNS_qwen3-4b-2507 val s3: 26/48 success, caught 22, timeout 0, invalid 0/160, 472 s
+17:22:42 slot 1 gpu 1: OWNW_qwen3-4b-2507 val s2 started
+17:22:54 slot 2 gpu 2: OWNW_qwen3-4b-2507 val s3 started
+17:28:38 done OWNW_qwen3-4b-2507 val s2: 23/48 success, caught 25, timeout 0, invalid 0/141, 366 s
+17:28:50 slot 1 gpu 1: OWNS_agentlm-7b val s1 started
+17:29:06 done OWNW_qwen3-4b-2507 val s1: 27/48 success, caught 17, timeout 4, invalid 0/197, 503 s
+17:29:18 slot 0 gpu 0: OWNS_agentlm-7b val s2 started
+17:29:37 done OWNW_qwen3-4b-2507 val s3: 25/48 success, caught 22, timeout 1, invalid 0/153, 412 s
+17:29:49 slot 2 gpu 2: OWNS_agentlm-7b val s3 started
+17:34:40 done OWNS_agentlm-7b val s1: 24/48 success, caught 22, timeout 2, invalid 0/167, 360 s
+17:34:52 slot 1 gpu 1: OWNW_agentlm-7b val s1 started
+17:35:58 done OWNS_agentlm-7b val s2: 21/48 success, caught 21, timeout 6, invalid 0/186, 410 s
+17:36:11 slot 0 gpu 0: OWNW_agentlm-7b val s2 started
+17:36:30 done OWNS_agentlm-7b val s3: 25/48 success, caught 20, timeout 3, invalid 0/168, 411 s
+17:36:42 slot 2 gpu 2: OWNW_agentlm-7b val s3 started
+17:42:10 done OWNW_agentlm-7b val s1: 25/48 success, caught 20, timeout 3, invalid 16/171, 448 s
+17:42:24 slot 1 gpu 1: OWNS_cosmos-reason1-7b val s1 started
+17:43:16 done OWNW_agentlm-7b val s2: 23/48 success, caught 19, timeout 6, invalid 8/178, 436 s

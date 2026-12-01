@@ -1,0 +1,1 @@
+{"name": "T20_en_ev", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 27, "caught": 12, "timeout": 9, "decisions": 425, "invalid": 0, "mean_service": 1.01, "wall": 521}

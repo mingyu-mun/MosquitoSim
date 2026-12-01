@@ -1,0 +1,3 @@
+exit 0
+val/s1/r01e0000: success=False caught=True
+vlm__val__p1s1__fixed0: 0/2 success, 3s wall -> /home/stadymoon/arena/render_test/new_patched/eval/vlm__val__p1s1__fixed0

@@ -1,0 +1,1 @@
+{"name": "I21_cot_img", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 18, "caught": 14, "timeout": 16, "decisions": 466, "invalid": 0, "mean_service": 1.59, "wall": 958}

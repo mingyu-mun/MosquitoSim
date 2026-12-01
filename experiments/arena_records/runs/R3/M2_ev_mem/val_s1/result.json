@@ -1,0 +1,1 @@
+{"name": "M2_ev_mem", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 21, "caught": 20, "timeout": 7, "decisions": 340, "invalid": 0, "mean_service": 1.5, "wall": 651}

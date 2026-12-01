@@ -1,0 +1,1 @@
+{"name": "I08_grid336", "split": "val", "seed": 1, "condition": "vlm", "n": 4, "success": 2, "caught": 0, "timeout": 2, "decisions": 32, "invalid": 0, "mean_service": 0.86, "wall": 92}

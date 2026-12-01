@@ -1,0 +1,251 @@
+[
+ {
+  "name": "T30_en_cot",
+  "cfg": {
+   "lang": "en",
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T31_hist_cot",
+  "cfg": {
+   "instr": [
+    "history"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T34_threat_ev_cot",
+  "cfg": {
+   "instr": [
+    "threat_events"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T30_en_cot",
+  "cfg": {
+   "lang": "en",
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T31_hist_cot",
+  "cfg": {
+   "instr": [
+    "history"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T34_threat_ev_cot",
+  "cfg": {
+   "instr": [
+    "threat_events"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T30_en_cot",
+  "cfg": {
+   "lang": "en",
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T31_hist_cot",
+  "cfg": {
+   "instr": [
+    "history"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T34_threat_ev_cot",
+  "cfg": {
+   "instr": [
+    "threat_events"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T32_en_hist",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "history"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T33_threat_ev",
+  "cfg": {
+   "instr": [
+    "threat_events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "A7_chat_text",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "episode_chat": {
+    "past_images": "none"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T32_en_hist",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "history"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T33_threat_ev",
+  "cfg": {
+   "instr": [
+    "threat_events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "A7_chat_text",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "episode_chat": {
+    "past_images": "none"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T32_en_hist",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "history"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T33_threat_ev",
+  "cfg": {
+   "instr": [
+    "threat_events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "A7_chat_text",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "episode_chat": {
+    "past_images": "none"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ }
+]

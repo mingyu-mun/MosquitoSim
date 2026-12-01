@@ -1,0 +1,1 @@
+{"name": "X_cosmos-reason1-7b", "split": "familiar", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 29, "caught": 15, "timeout": 4, "decisions": 175, "invalid": 0, "mean_service": 0.71, "wall": 181}

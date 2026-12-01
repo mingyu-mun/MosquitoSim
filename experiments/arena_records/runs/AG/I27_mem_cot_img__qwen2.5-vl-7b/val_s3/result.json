@@ -1,0 +1,1 @@
+{"name": "I27_mem_cot_img__qwen2.5-vl-7b", "split": "val", "seed": 3, "condition": "vlm", "n": 48, "success": 30, "caught": 12, "timeout": 6, "decisions": 129, "invalid": 111, "mean_service": 1.19, "wall": 280}

@@ -1,0 +1,1 @@
+{"name": "X_agentlm-7b", "split": "familiar", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 29, "caught": 14, "timeout": 5, "decisions": 164, "invalid": 3, "mean_service": 0.86, "wall": 213}

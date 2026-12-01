@@ -1,0 +1,1 @@
+{"name": "M3_mem_cot__cosmos-reason1-7b", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 22, "caught": 21, "timeout": 5, "decisions": 144, "invalid": 38, "mean_service": 1.75, "wall": 304}

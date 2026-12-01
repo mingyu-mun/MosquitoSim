@@ -1,0 +1,8 @@
+{
+ "instr": [
+  "history"
+ ],
+ "decode": {
+  "mode": "cot"
+ }
+}

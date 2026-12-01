@@ -1,0 +1,1 @@
+{"name": "T34_threat_ev_cot", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 27, "caught": 13, "timeout": 8, "decisions": 340, "invalid": 0, "mean_service": 4.08, "wall": 1471}

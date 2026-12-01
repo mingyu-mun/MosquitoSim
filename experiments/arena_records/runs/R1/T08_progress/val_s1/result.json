@@ -1,0 +1,1 @@
+{"name": "T08_progress", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 19, "caught": 26, "timeout": 3, "decisions": 216, "invalid": 0, "mean_service": 1.03, "wall": 287}

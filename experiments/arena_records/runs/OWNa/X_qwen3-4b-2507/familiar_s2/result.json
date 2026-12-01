@@ -1,0 +1,1 @@
+{"name": "X_qwen3-4b-2507", "split": "familiar", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 25, "caught": 21, "timeout": 2, "decisions": 191, "invalid": 0, "mean_service": 0.7, "wall": 191}

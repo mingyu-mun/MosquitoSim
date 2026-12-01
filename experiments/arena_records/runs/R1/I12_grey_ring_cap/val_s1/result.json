@@ -1,0 +1,1 @@
+{"name": "I12_grey_ring_cap", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 15, "caught": 19, "timeout": 14, "decisions": 453, "invalid": 0, "mean_service": 1.2, "wall": 747}

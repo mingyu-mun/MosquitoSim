@@ -1,0 +1,1 @@
+{"name": "T00_a0__qwen2.5-vl-7b", "split": "val", "seed": 3, "condition": "vlm", "n": 48, "success": 23, "caught": 24, "timeout": 1, "decisions": 174, "invalid": 0, "mean_service": 1.06, "wall": 318}

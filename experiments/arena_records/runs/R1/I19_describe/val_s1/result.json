@@ -1,0 +1,1 @@
+{"name": "I19_describe", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 17, "caught": 14, "timeout": 17, "decisions": 489, "invalid": 0, "mean_service": 5.72, "wall": 2998}

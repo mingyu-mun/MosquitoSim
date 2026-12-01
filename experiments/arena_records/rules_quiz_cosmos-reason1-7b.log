@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 2/729 [00:00<01:57,  6.19it/s]Loading weights:   1%|          | 6/729 [00:00<00:45, 15.98it/s]Loading weights:   2%|▏         | 18/729 [00:00<00:16, 42.75it/s]Loading weights:   4%|▍         | 30/729 [00:00<00:11, 59.05it/s]Loading weights:   6%|▌         | 41/729 [00:00<00:10, 66.45it/s]Loading weights:   7%|▋         | 54/729 [00:00<00:08, 75.41it/s]Loading weights:   9%|▉         | 66/729 [00:01<00:08, 79.18it/s]Loading weights:  11%|█         | 78/729 [00:01<00:08, 80.96it/s]Loading weights:  12%|█▏        | 90/729 [00:01<00:07, 82.25it/s]Loading weights:  14%|█▍        | 101/729 [00:01<00:07, 88.66it/s]Loading weights:  16%|█▌        | 113/729 [00:01<00:06, 88.21it/s]Loading weights:  17%|█▋        | 124/729 [00:01<00:06, 93.43it/s]Loading weights:  18%|█▊        | 134/729 [00:01<00:06, 94.87it/s]Loading weights:  20%|█▉        | 144/729 [00:01<00:06, 87.51it/s]Loading weights:  21%|██        | 153/729 [00:02<00:06, 82.55it/s]Loading weights:  22%|██▏       | 162/729 [00:02<00:07, 76.48it/s]Loading weights:  24%|██▎       | 173/729 [00:02<00:06, 84.44it/s]Loading weights:  25%|██▌       | 185/729 [00:02<00:06, 84.82it/s]Loading weights:  27%|██▋       | 197/729 [00:02<00:06, 78.01it/s]Loading weights:  29%|██▊       | 209/729 [00:02<00:05, 87.13it/s]Loading weights:  30%|███       | 220/729 [00:02<00:06, 82.74it/s]Loading weights:  32%|███▏      | 231/729 [00:03<00:06, 74.71it/s]Loading weights:  34%|███▎      | 245/729 [00:03<00:05, 81.68it/s]Loading weights:  35%|███▌      | 257/729 [00:03<00:05, 90.14it/s]Loading weights:  37%|███▋      | 269/729 [00:03<00:05, 89.65it/s]Loading weights:  38%|███▊      | 280/729 [00:03<00:05, 86.68it/s]Loading weights:  40%|████      | 292/729 [00:03<00:05, 86.02it/s]Loading weights:  42%|████▏     | 304/729 [00:03<00:04, 93.91it/s]Loading weights:  43%|████▎     | 314/729 [00:03<00:04, 94.86it/s]Loading weights:  44%|████▍     | 324/729 [00:04<00:04, 87.58it/s]Loading weights:  46%|████▌     | 333/729 [00:04<00:04, 83.74it/s]Loading weights:  56%|█████▌    | 405/729 [00:04<00:01, 247.33it/s]Loading weights:  66%|██████▌   | 478/729 [00:04<00:00, 373.68it/s]Loading weights:  75%|███████▌  | 549/729 [00:04<00:00, 466.05it/s]Loading weights:  85%|████████▍ | 619/729 [00:04<00:00, 526.36it/s]Loading weights:  93%|█████████▎| 679/729 [00:04<00:00, 547.13it/s]Loading weights: 100%|██████████| 729/729 [00:04<00:00, 150.87it/s]
+model /home/stadymoon/arena/models/cosmos-reason1-7b
+== base: correct 11/12 (stated in base prompt 3/3, not stated 8/9), mean p(true) 0.72
+   O success            p=0.98  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=0.48  picked: 90초
+   O caught             p=0.67  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   X alert_cause        p=0.21  picked: 평온한 사람의 얼굴 앞에서 눈에 띔
+   O hidden             p=0.72  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=0.61  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   O hide_route         p=0.62  picked: 장애물을 돌아가는 길로 그 지점까지 가서 머문다
+   O timeout            p=0.83  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=0.51  picked: 바닥에서의 높이
+== world: correct 12/12 (stated in base prompt 3/3, not stated 9/9), mean p(true) 0.95
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=1.00  picked: 90초
+   O caught             p=1.00  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=0.96  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=0.97  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=1.00  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   O hide_route         p=1.00  picked: 장애물을 돌아가는 길로 그 지점까지 가서 머문다
+   O timeout            p=1.00  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=0.51  picked: 바닥에서의 높이

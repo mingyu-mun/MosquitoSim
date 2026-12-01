@@ -1,0 +1,1 @@
+{"name": "T10_history", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 24, "caught": 20, "timeout": 4, "decisions": 267, "invalid": 0, "mean_service": 1.01, "wall": 357}

@@ -1,0 +1,1 @@
+{"name": "T23_vote", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 25, "caught": 17, "timeout": 6, "decisions": 325, "invalid": 0, "mean_service": 2.71, "wall": 962}

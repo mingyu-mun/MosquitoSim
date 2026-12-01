@@ -1,0 +1,1 @@
+{"name": "T27_ev_goal_prog_few", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 26, "caught": 11, "timeout": 11, "decisions": 493, "invalid": 0, "mean_service": 0.95, "wall": 570}

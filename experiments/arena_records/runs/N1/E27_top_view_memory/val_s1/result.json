@@ -1,0 +1,1 @@
+{"name": "E27_top_view_memory", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 26, "caught": 16, "timeout": 6, "decisions": 142, "invalid": 114, "mean_service": 0.24, "wall": 158}

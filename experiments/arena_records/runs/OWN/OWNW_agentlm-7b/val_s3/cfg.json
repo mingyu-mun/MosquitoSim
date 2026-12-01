@@ -1,0 +1,9 @@
+{
+ "system": [
+  "memory:/home/stadymoon/arena/own_mem/written_agentlm-7b.txt"
+ ],
+ "decode": {
+  "mode": "cot"
+ },
+ "lenient": true
+}

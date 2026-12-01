@@ -1,0 +1,135 @@
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Processor: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz, 64 core(s) @ 3599 MHz 
+Available Memory: 257526 MB 
+Linux Kernel and distribution: Linux 6.8 Ubuntu 24.04 64bit
+System Language: ko_KR
+Keyboard Layout: kr
+Selected window backend: x11 
+Mono path[0] = '/home/stadymoon/arena/build_new/Linux/MosquitoSim_Data/Managed'
+Mono config path = '/home/stadymoon/arena/build_new/Linux/MosquitoSim_Data/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+[Subsystems] Discovering subsystems at path /home/stadymoon/arena/build_new/Linux/MosquitoSim_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+FMOD failed to initialize the output device.: "Error initializing output device. " (60)
+Forced to initialize FMOD to to the device driver's system output rate 48000, this may impact performance and/or give inconsistent experiences compared to selected sample rate 48000
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+FMOD failed to initialize the output device.: "Error initializing output device. " (60)
+FMOD initialized on nosound output
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.116 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 1.798416 ms
+Registered Communicator in Agent.
+val/s1/r09e0000: success=False caught=True
+val/s1/r03e0000: success=True caught=False
+val/s1/r05e0000: success=True caught=False
+val/s1/r02e0000: success=True caught=False
+val/s1/r13e0000: success=True caught=False
+val/s1/r12e0000: success=True caught=False
+val/s1/r03e0001: success=True caught=False
+val/s1/r15e0000: success=False caught=True
+val/s1/r11e0000: success=True caught=False
+val/s1/r07e0000: success=True caught=False
+val/s1/r14e0000: success=True caught=False
+val/s1/r03e0002: success=True caught=False
+val/s1/r12e0001: success=True caught=False
+val/s1/r02e0001: success=True caught=False
+val/s1/r05e0001: success=True caught=False
+val/s1/r07e0001: success=True caught=False
+val/s1/r11e0001: success=False caught=True
+val/s1/r08e0000: success=True caught=False
+val/s1/r02e0002: success=True caught=False
+val/s1/r09e0001: success=True caught=False
+val/s1/r14e0001: success=True caught=False
+val/s1/r12e0002: success=True caught=False
+val/s1/r08e0001: success=True caught=False
+val/s1/r11e0002: success=False caught=True
+val/s1/r09e0002: success=True caught=False
+val/s1/r14e0002: success=True caught=False
+val/s1/r08e0002: success=False caught=True
+val/s1/r00e0000: success=False caught=True
+val/s1/r01e0000: success=False caught=False
+val/s1/r06e0000: success=False caught=False
+val/s1/r10e0000: success=False caught=False
+val/s1/r04e0000: success=False caught=False
+val/s1/r10e0001: success=True caught=False
+val/s1/r04e0001: success=True caught=False
+val/s1/r10e0002: success=True caught=False
+val/s1/r13e0001: success=False caught=False
+val/s1/r01e0001: success=True caught=False
+val/s1/r06e0001: success=True caught=False
+val/s1/r15e0001: success=False caught=False
+val/s1/r00e0001: success=True caught=False
+val/s1/r06e0002: success=False caught=True
+val/s1/r00e0002: success=True caught=False
+val/s1/r05e0002: success=False caught=False
+val/s1/r07e0002: success=False caught=False
+val/s1/r04e0002: success=True caught=False
+val/s1/r13e0002: success=False caught=False
+val/s1/r01e0002: success=False caught=False
+val/s1/r15e0002: success=False caught=False
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+vlm_noimg__val__p1s1__fixed0: 30/48 success, 364s wall -> /home/stadymoon/arena/runs/N1/E25_text_memory/val_s1/eval/vlm_noimg__val__p1s1__fixed0

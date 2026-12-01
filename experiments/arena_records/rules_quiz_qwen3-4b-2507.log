@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:06,  5.93it/s]Loading weights:   4%|▍         | 16/398 [00:00<00:05, 68.32it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:03, 113.07it/s]Loading weights:  12%|█▏        | 49/398 [00:00<00:02, 118.01it/s]Loading weights:  17%|█▋        | 69/398 [00:00<00:02, 144.21it/s]Loading weights:  22%|██▏       | 88/398 [00:00<00:01, 156.92it/s]Loading weights:  26%|██▋       | 105/398 [00:00<00:01, 150.09it/s]Loading weights:  31%|███▏      | 125/398 [00:00<00:01, 158.58it/s]Loading weights:  37%|███▋      | 146/398 [00:01<00:01, 165.53it/s]Loading weights:  41%|████      | 163/398 [00:01<00:01, 164.77it/s]Loading weights:  45%|████▌     | 180/398 [00:01<00:01, 163.54it/s]Loading weights:  49%|████▉     | 197/398 [00:01<00:01, 165.34it/s]Loading weights:  54%|█████▍    | 214/398 [00:01<00:01, 164.03it/s]Loading weights:  59%|█████▉    | 235/398 [00:01<00:00, 173.20it/s]Loading weights:  64%|██████▎   | 253/398 [00:01<00:00, 173.85it/s]Loading weights:  68%|██████▊   | 271/398 [00:01<00:00, 160.19it/s]Loading weights:  73%|███████▎  | 289/398 [00:01<00:00, 159.20it/s]Loading weights:  77%|███████▋  | 308/398 [00:02<00:00, 166.13it/s]Loading weights:  82%|████████▏ | 325/398 [00:02<00:00, 157.12it/s]Loading weights:  87%|████████▋ | 345/398 [00:02<00:00, 159.68it/s]Loading weights:  91%|█████████ | 362/398 [00:02<00:00, 161.80it/s]Loading weights:  95%|█████████▌| 379/398 [00:02<00:00, 152.20it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 153.94it/s]
+model /home/stadymoon/arena/models/qwen3-4b-2507
+== base: correct 11/12 (stated in base prompt 3/3, not stated 8/9), mean p(true) 0.90
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=0.94  picked: 90초
+   O caught             p=1.00  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=0.92  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=1.00  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=1.00  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   X hide_route         p=0.00  picked: 그 자리에서 멈춘다
+   O timeout            p=1.00  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=1.00  picked: 바닥에서의 높이
+== world: correct 12/12 (stated in base prompt 3/3, not stated 9/9), mean p(true) 1.00
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=1.00  picked: 90초
+   O caught             p=1.00  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=1.00  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=1.00  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=1.00  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   O hide_route         p=1.00  picked: 장애물을 돌아가는 길로 그 지점까지 가서 머문다
+   O timeout            p=1.00  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=1.00  picked: 바닥에서의 높이

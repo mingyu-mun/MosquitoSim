@@ -1,0 +1,1 @@
+{"name": "ALF_gskill-qwen3-4b", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 23, "caught": 23, "timeout": 2, "decisions": 264, "invalid": 0, "mean_service": 15.59, "wall": 4168}

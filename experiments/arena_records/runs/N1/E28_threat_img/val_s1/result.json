@@ -1,0 +1,1 @@
+{"name": "E28_threat_img", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 15, "caught": 14, "timeout": 19, "decisions": 524, "invalid": 0, "mean_service": 1.1, "wall": 801}

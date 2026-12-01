@@ -1,0 +1,1 @@
+{"name": "ALF_qwen3vl-4b", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 21, "caught": 14, "timeout": 13, "decisions": 218, "invalid": 62, "mean_service": 13.25, "wall": 2972}

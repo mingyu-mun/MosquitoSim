@@ -1,0 +1,50 @@
+[0;93m2026-11-30 22:27:38.679268814 [W:onnxruntime:Default, onnxruntime_pybind_module.cc:44 CreateOrtEnv] Init provider bridge failed.[m
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Traceback (most recent call last):
+  File "/home/stadymoon/arena/repo/python/evaluation/evaluate.py", line 184, in <module>
+    raise SystemExit(main())
+  File "/home/stadymoon/arena/repo/python/evaluation/evaluate.py", line 153, in main
+    env = MLAgentsEnv(args.env, params, latency.time_scale, str((out / "images").resolve()),
+  File "/home/stadymoon/arena/repo/python/evaluation/evaluate.py", line 55, in __init__
+    self.env = UnityEnvironment(file_name=file_name, seed=seed, no_graphics=no_graphics,
+  File "/home/stadymoon/MosquitoSim/.venv/lib/python3.10/site-packages/mlagents_envs/environment.py", line 236, in __init__
+    aca_output = self._send_academy_parameters(rl_init_parameters_in)
+  File "/home/stadymoon/MosquitoSim/.venv/lib/python3.10/site-packages/mlagents_envs/environment.py", line 492, in _send_academy_parameters
+    return self._communicator.initialize(inputs, self._poll_process)
+  File "/home/stadymoon/MosquitoSim/.venv/lib/python3.10/site-packages/mlagents_envs/rpc_communicator.py", line 126, in initialize
+    self.poll_for_timeout(poll_callback)
+  File "/home/stadymoon/MosquitoSim/.venv/lib/python3.10/site-packages/mlagents_envs/rpc_communicator.py", line 111, in poll_for_timeout
+    poll_callback()
+  File "/home/stadymoon/MosquitoSim/.venv/lib/python3.10/site-packages/mlagents_envs/environment.py", line 418, in _poll_process
+    raise UnityEnvironmentException(exc_msg)
+mlagents_envs.exception.UnityEnvironmentException: Environment shut down with return code -11 (SIGSEGV).

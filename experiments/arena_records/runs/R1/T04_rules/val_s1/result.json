@@ -1,0 +1,1 @@
+{"name": "T04_rules", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 22, "caught": 7, "timeout": 19, "decisions": 445, "invalid": 0, "mean_service": 1.1, "wall": 612}

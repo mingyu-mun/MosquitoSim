@@ -1,0 +1,16 @@
+states 176, model /home/stadymoon/arena/models/HoliSpatial-8B
+== unlabeled
+  room_shape    acc 0.65 bal 0.50 p(true) 0.66 chance 0.50  answers {'직사각형': 176, 'L자': 0}
+  dist_head     acc 0.30 bal 0.33 p(true) 0.33 chance 0.25  answers {'1m 미만': 0, '1~2m': 137, '2~3m': 39, '3m 이상': 0}
+  nearest_part  acc 0.49 bal 0.40 p(true) 0.43 chance 0.33  answers {'머리': 125, '팔': 47, '종아리': 4}
+  hand_moving   acc 0.18 bal 0.45 p(true) 0.29 chance 0.50  answers {'예': 166, '아니오': 10}
+== labeled
+  room_shape    acc 0.65 bal 0.50 p(true) 0.66 chance 0.50  answers {'직사각형': 176, 'L자': 0}
+  dist_head     acc 0.23 bal 0.27 p(true) 0.34 chance 0.25  answers {'1m 미만': 0, '1~2m': 152, '2~3m': 24, '3m 이상': 0}
+  nearest_part  acc 0.45 bal 0.36 p(true) 0.41 chance 0.33  answers {'머리': 111, '팔': 52, '종아리': 13}
+  hand_moving   acc 0.21 bal 0.43 p(true) 0.32 chance 0.50  answers {'예': 155, '아니오': 21}
+== none
+  room_shape    acc 0.65 bal 0.50 p(true) 0.65 chance 0.50  answers {'직사각형': 176, 'L자': 0}
+  dist_head     acc 0.20 bal 0.25 p(true) 0.27 chance 0.25  answers {'1m 미만': 0, '1~2m': 176, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.32 bal 0.33 p(true) 0.34 chance 0.33  answers {'머리': 176, '팔': 0, '종아리': 0}
+  hand_moving   acc 0.17 bal 0.50 p(true) 0.19 chance 0.50  answers {'예': 176, '아니오': 0}

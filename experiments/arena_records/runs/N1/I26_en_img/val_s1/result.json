@@ -1,0 +1,1 @@
+{"name": "I26_en_img", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 19, "caught": 20, "timeout": 9, "decisions": 409, "invalid": 0, "mean_service": 1.21, "wall": 721}

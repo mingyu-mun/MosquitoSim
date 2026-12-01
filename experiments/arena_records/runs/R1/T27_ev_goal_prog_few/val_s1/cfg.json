@@ -1,0 +1,11 @@
+{
+ "instr": [
+  "events",
+  "progress_hint"
+ ],
+ "system": [
+  "goal",
+  "fewshot",
+  "fewshot_timeout"
+ ]
+}

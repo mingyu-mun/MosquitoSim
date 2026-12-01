@@ -1,0 +1,16 @@
+states 176, model /home/stadymoon/arena/models/Qwen3-VL-8B-Instruct
+== unlabeled
+  room_shape    acc 0.73 bal 0.66 p(true) 0.72 chance 0.50  answers {'직사각형': 141, 'L자': 35}
+  dist_head     acc 0.20 bal 0.25 p(true) 0.25 chance 0.25  answers {'1m 미만': 0, '1~2m': 176, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.48 bal 0.54 p(true) 0.47 chance 0.33  answers {'머리': 133, '팔': 24, '종아리': 19}
+  hand_moving   acc 0.72 bal 0.45 p(true) 0.69 chance 0.50  answers {'예': 21, '아니오': 155}
+== labeled
+  room_shape    acc 0.78 bal 0.72 p(true) 0.76 chance 0.50  answers {'직사각형': 135, 'L자': 41}
+  dist_head     acc 0.20 bal 0.25 p(true) 0.25 chance 0.25  answers {'1m 미만': 0, '1~2m': 176, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.42 bal 0.38 p(true) 0.41 chance 0.33  answers {'머리': 110, '팔': 32, '종아리': 34}
+  hand_moving   acc 0.74 bal 0.45 p(true) 0.70 chance 0.50  answers {'예': 15, '아니오': 161}
+== none
+  room_shape    acc 0.65 bal 0.50 p(true) 0.65 chance 0.50  answers {'직사각형': 176, 'L자': 0}
+  dist_head     acc 0.38 bal 0.25 p(true) 0.35 chance 0.25  answers {'1m 미만': 176, '1~2m': 0, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.32 bal 0.33 p(true) 0.32 chance 0.33  answers {'머리': 176, '팔': 0, '종아리': 0}
+  hand_moving   acc 0.17 bal 0.50 p(true) 0.36 chance 0.50  answers {'예': 176, '아니오': 0}

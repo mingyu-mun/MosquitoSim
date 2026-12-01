@@ -1,0 +1,1 @@
+{"name": "I23_combo", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 20, "caught": 21, "timeout": 7, "decisions": 468, "invalid": 0, "mean_service": 1.23, "wall": 782}

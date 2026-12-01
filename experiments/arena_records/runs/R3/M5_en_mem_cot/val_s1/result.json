@@ -1,0 +1,1 @@
+{"name": "M5_en_mem_cot", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 23, "caught": 23, "timeout": 2, "decisions": 183, "invalid": 0, "mean_service": 4.37, "wall": 884}

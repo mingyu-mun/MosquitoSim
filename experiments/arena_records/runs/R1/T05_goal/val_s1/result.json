@@ -1,0 +1,1 @@
+{"name": "T05_goal", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 19, "caught": 28, "timeout": 1, "decisions": 188, "invalid": 0, "mean_service": 1.15, "wall": 274}

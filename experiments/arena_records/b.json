@@ -1,0 +1,340 @@
+[
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T23_vote",
+  "cfg": {
+   "decode": {
+    "mode": "vote",
+    "n": 5
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T23_vote",
+  "cfg": {
+   "decode": {
+    "mode": "vote",
+    "n": 5
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T02_render",
+  "cfg": {
+   "lang": "ko"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T03_events",
+  "cfg": {
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T10_history",
+  "cfg": {
+   "instr": [
+    "history"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T11_ev_prog",
+  "cfg": {
+   "instr": [
+    "events",
+    "progress_hint"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T15_ev_lean",
+  "cfg": {
+   "instr": [
+    "events",
+    "lean"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T19_en",
+  "cfg": {
+   "lang": "en"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T25_ev_fallback",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "fallback": "nearest"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T02_render",
+  "cfg": {
+   "lang": "ko"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T03_events",
+  "cfg": {
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T10_history",
+  "cfg": {
+   "instr": [
+    "history"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T11_ev_prog",
+  "cfg": {
+   "instr": [
+    "events",
+    "progress_hint"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T15_ev_lean",
+  "cfg": {
+   "instr": [
+    "events",
+    "lean"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T19_en",
+  "cfg": {
+   "lang": "en"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T25_ev_fallback",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "fallback": "nearest"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ }
+]

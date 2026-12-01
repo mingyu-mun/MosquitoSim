@@ -1,0 +1,1 @@
+[{"name":"N0_render_check","cfg":{},"condition":"vlm","split":"val","seed":1,"episodes":16,"rooms":16,"build":"/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64","keep_images":true,"params":"human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1"}]

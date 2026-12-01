@@ -1,0 +1,56 @@
+00:52:01 27 jobs, slots [0, 1, 2, 0, 1, 2], code /home/stadymoon/arena/repo
+00:52:11 slot 0 gpu 0: I21_cot_img val s1 started
+00:52:16 slot 1 gpu 1: I25_cot_img_noev val s1 started
+00:52:21 slot 2 gpu 2: T21_cot val s1 started
+00:52:26 slot 3 gpu 0: T00_a0 val s1 started
+00:52:33 slot 4 gpu 1: I01_ev_img val s1 started
+00:52:38 slot 5 gpu 2: I02_mosq val s1 started
+01:04:00 done T00_a0 val s1: 20/48 success, caught 17, timeout 11, invalid 0/349, 704 s
+01:04:14 slot 3 gpu 0: I03_over val s1 started
+01:04:44 done I02_mosq val s1: 15/48 success, caught 21, timeout 12, invalid 0/405, 738 s
+01:04:58 slot 5 gpu 2: I04_over_m val s1 started
+01:05:04 done I01_ev_img val s1: 19/48 success, caught 23, timeout 6, invalid 0/378, 763 s
+01:05:18 slot 4 gpu 1: I05_mosq_over_m val s1 started
+01:07:59 done I21_cot_img val s1: 18/48 success, caught 14, timeout 16, invalid 0/466, 958 s
+01:08:16 slot 0 gpu 0: I07_grid672 val s1 started
+01:17:01 done I03_over val s1: 21/48 success, caught 17, timeout 10, invalid 0/428, 779 s
+01:17:16 slot 3 gpu 0: I08_grid336 val s1 started
+01:17:38 done I04_over_m val s1: 23/48 success, caught 16, timeout 9, invalid 0/442, 771 s
+01:17:42 done T21_cot val s1: 31/48 success, caught 11, timeout 6, invalid 0/397, 1531 s
+01:17:43 done I05_mosq_over_m val s1: 19/48 success, caught 16, timeout 13, invalid 0/426, 756 s
+01:17:50 slot 5 gpu 2: I09_captions val s1 started
+01:17:54 slot 2 gpu 2: I13_size448 val s1 started
+01:17:55 slot 4 gpu 1: I17_spatial_guide val s1 started
+01:19:10 done I25_cot_img_noev val s1: 19/48 success, caught 23, timeout 6, invalid 0/376, 1624 s
+01:19:25 slot 1 gpu 1: A5_chat_compact val s1 started
+01:20:20 done I07_grid672 val s1: 22/48 success, caught 21, timeout 5, invalid 0/373, 738 s
+01:20:36 slot 0 gpu 0: A8_chat_actions_img val s1 started
+01:24:39 done A8_chat_actions_img val s1: 21/48 success, caught 25, timeout 2, invalid 94/142, 257 s
+01:24:56 slot 0 gpu 0: I26_en_img val s1 started
+01:30:17 done I17_spatial_guide val s1: 21/48 success, caught 23, timeout 4, invalid 0/389, 752 s
+01:30:19 done I08_grid336 val s1: 16/48 success, caught 18, timeout 14, invalid 0/444, 796 s
+01:30:32 slot 4 gpu 1: E26_top_view val s1 started
+01:30:33 slot 3 gpu 0: E27_top_view_memory val s1 started
+01:31:20 done I09_captions val s1: 17/48 success, caught 22, timeout 9, invalid 0/422, 820 s
+01:31:37 slot 5 gpu 2: E28_threat_img val s1 started
+01:33:00 done E27_top_view_memory val s1: 26/48 success, caught 16, timeout 6, invalid 114/142, 158 s
+01:33:02 slot 3 gpu 0: R_fixed val s1 started
+01:33:21 done I13_size448 val s1: 18/48 success, caught 19, timeout 11, invalid 0/429, 937 s
+01:33:23 slot 2 gpu 2: R_nearest val s1 started
+01:33:42 done R_fixed val s1: 27/48 success, caught 17, timeout 4, invalid 0/169, 40 s
+01:33:44 slot 3 gpu 0: R_rule_masked val s1 started
+01:33:49 done A5_chat_compact val s1: 25/48 success, caught 18, timeout 5, invalid 0/342, 876 s
+01:33:51 slot 1 gpu 1: R_rule_oracle val s1 started
+01:34:02 done R_nearest val s1: 26/48 success, caught 19, timeout 3, invalid 0/169, 38 s
+01:34:16 slot 2 gpu 2: T01_a0_noimg val s1 started
+01:34:55 done R_rule_oracle val s1: 34/48 success, caught 8, timeout 6, invalid 0/484, 64 s
+01:35:07 done R_rule_masked val s1: 21/48 success, caught 2, timeout 25, invalid 0/446, 83 s
+01:35:07 slot 1 gpu 1: E24_threat_text_nocoll val s1 started
+01:35:21 slot 3 gpu 0: E25_text_memory val s1 started
+01:36:42 done I26_en_img val s1: 19/48 success, caught 20, timeout 9, invalid 0/409, 721 s
+01:40:21 done E26_top_view val s1: 21/48 success, caught 16, timeout 11, invalid 0/415, 601 s
+01:41:31 done E25_text_memory val s1: 30/48 success, caught 7, timeout 11, invalid 0/333, 382 s
+01:42:31 done T01_a0_noimg val s1: 21/48 success, caught 11, timeout 16, invalid 0/477, 507 s
+01:44:08 done E24_threat_text_nocoll val s1: 18/48 success, caught 11, timeout 19, invalid 0/598, 550 s
+01:44:44 done E28_threat_img val s1: 15/48 success, caught 14, timeout 19, invalid 0/524, 801 s
+01:44:46 all done: 27 results -> /home/stadymoon/arena/runs/N1/summary.csv

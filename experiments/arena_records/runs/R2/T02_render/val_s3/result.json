@@ -1,0 +1,1 @@
+{"name": "T02_render", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 26, "caught": 20, "timeout": 2, "decisions": 196, "invalid": 0, "mean_service": 0.88, "wall": 246}

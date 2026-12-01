@@ -1,0 +1,30 @@
+Commands I chose myself in other rooms and what happened right after. Prefer choices that often went well; avoid those that often went wrong.
+[Human calm]
+- APPROACH(right arm): episode ended fed 56% | right after: human became alert 32%, fed 26%, timed out (not reached) 26% (167 times)
+- APPROACH(left arm): episode ended fed 44% | right after: human became alert 54%, timed out (not reached) 32%, fed 10% (185 times)
+- APPROACH(right calf): episode ended fed 44% | right after: timed out (not reached) 56%, human became alert 43% (16 times)
+- APPROACH(left calf): episode ended fed 38% | right after: timed out (not reached) 58%, human became alert 31%, fed 10% (29 times)
+[Alert just ended]
+- APPROACH(right arm): episode ended fed 80% | right after: fed 40%, human became alert 40%, timed out (not reached) 20% (10 times)
+- APPROACH(left calf): episode ended fed 75% | right after: fed 41%, human became alert 33%, timed out (not reached) 25% (12 times)
+- APPROACH(right calf): episode ended fed 61% | right after: fed 33%, timed out (not reached) 33%, human became alert 33% (18 times)
+- APPROACH(left arm): episode ended fed 44% | right after: timed out (not reached) 66%, hand moved 11%, human became alert 11% (9 times)
+[Last command timed out]
+- APPROACH(head): episode ended fed 54% | right after: human became alert 76%, timed out (not reached) 23% (26 times)
+- APPROACH(left calf): episode ended fed 42% | right after: timed out (not reached) 58%, human became alert 22%, fed 19% (31 times)
+- APPROACH(right arm): episode ended fed 22% | right after: timed out (not reached) 77%, human became alert 15%, fed 6% (63 times)
+- HIDE(low point, 1 m or less): episode ended fed 21% | right after: arrived 45%, timed out (not reached) 29%, human became alert 21% (114 times)
+[Human alert (mosquito flying)]
+- APPROACH(left calf): episode ended fed 97% | right after: fed 75%, alert ended 19%, hand moved 5% (36 times)
+- APPROACH(right calf): episode ended fed 94% | right after: fed 82%, alert ended 5%, hand moved 5% (17 times)
+- HIDE(low point, 1 m or less): episode ended fed 49% | right after: alert ended 44%, timed out (not reached) 23%, arrived 21% (133 times)
+- HIDE(high point, 1.5 m or more): episode ended fed 19% | right after: alert ended 53%, hand moved 21%, arrived 15% (154 times)
+[Hand moving]
+- HIDE(high point, 1.5 m or more): episode ended fed 22% | right after: caught 77%, alert ended 22% (9 times)
+- APPROACH(head): episode ended fed 19% | right after: caught 66%, hand moved 14%, alert ended 14% (21 times)
+- EVADE: episode ended fed 9% | right after: caught 53%, arrived 46% (212 times)
+[Landed and feeding, human alert]
+- APPROACH(left arm): episode ended fed 100% | right after: fed 80%, alert ended 20% (10 times)
+- APPROACH(right arm): episode ended fed 100% | right after: fed 100% (9 times)
+- APPROACH(left calf): episode ended fed 100% | right after: fed 88%, alert ended 11% (9 times)
+- HIDE(low point, 1 m or less): episode ended fed 100% | right after: fed 66%, alert ended 33% (9 times)

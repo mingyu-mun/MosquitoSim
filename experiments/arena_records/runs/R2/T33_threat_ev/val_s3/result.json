@@ -1,0 +1,1 @@
+{"name": "T33_threat_ev", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 24, "caught": 20, "timeout": 4, "decisions": 242, "invalid": 0, "mean_service": 0.86, "wall": 318}

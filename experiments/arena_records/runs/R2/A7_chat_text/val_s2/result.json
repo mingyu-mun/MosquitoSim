@@ -1,0 +1,1 @@
+{"name": "A7_chat_text", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 28, "caught": 17, "timeout": 3, "decisions": 221, "invalid": 0, "mean_service": 1.29, "wall": 360}

@@ -1,0 +1,1 @@
+{"name": "R_rule_masked", "split": "val", "seed": 2, "condition": "rule_masked", "n": 48, "success": 27, "caught": 5, "timeout": 16, "decisions": 323, "invalid": 0, "mean_service": 0.0, "wall": 81}

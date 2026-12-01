@@ -1,0 +1,10 @@
+{
+ "instr": [
+  "events",
+  "progress_hint"
+ ],
+ "system": [
+  "rules",
+  "hide_guide"
+ ]
+}

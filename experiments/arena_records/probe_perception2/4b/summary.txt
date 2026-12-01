@@ -1,0 +1,16 @@
+states 176, model /home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct
+== unlabeled
+  room_shape    acc 0.74 bal 0.74 p(true) 0.67 chance 0.50  answers {'직사각형': 101, 'L자': 75}
+  dist_head     acc 0.30 bal 0.31 p(true) 0.27 chance 0.25  answers {'1m 미만': 0, '1~2m': 119, '2~3m': 57, '3m 이상': 0}
+  nearest_part  acc 0.41 bal 0.37 p(true) 0.42 chance 0.33  answers {'머리': 128, '팔': 24, '종아리': 24}
+  hand_moving   acc 0.83 bal 0.50 p(true) 0.83 chance 0.50  answers {'예': 0, '아니오': 176}
+== labeled
+  room_shape    acc 0.61 bal 0.66 p(true) 0.58 chance 0.50  answers {'직사각형': 66, 'L자': 110}
+  dist_head     acc 0.23 bal 0.27 p(true) 0.27 chance 0.25  answers {'1m 미만': 0, '1~2m': 166, '2~3m': 10, '3m 이상': 0}
+  nearest_part  acc 0.47 bal 0.59 p(true) 0.41 chance 0.33  answers {'머리': 111, '팔': 25, '종아리': 40}
+  hand_moving   acc 0.83 bal 0.50 p(true) 0.83 chance 0.50  answers {'예': 0, '아니오': 176}
+== none
+  room_shape    acc 0.65 bal 0.50 p(true) 0.60 chance 0.50  answers {'직사각형': 176, 'L자': 0}
+  dist_head     acc 0.38 bal 0.25 p(true) 0.33 chance 0.25  answers {'1m 미만': 176, '1~2m': 0, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.32 bal 0.33 p(true) 0.32 chance 0.33  answers {'머리': 176, '팔': 0, '종아리': 0}
+  hand_moving   acc 0.83 bal 0.50 p(true) 0.82 chance 0.50  answers {'예': 0, '아니오': 176}

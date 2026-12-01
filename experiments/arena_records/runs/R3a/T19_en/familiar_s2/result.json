@@ -1,0 +1,1 @@
+{"name": "T19_en", "split": "familiar", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 21, "caught": 25, "timeout": 2, "decisions": 232, "invalid": 0, "mean_service": 0.82, "wall": 248}

@@ -1,0 +1,1 @@
+{"name": "OWNW_agentlm-7b", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 23, "caught": 19, "timeout": 6, "decisions": 178, "invalid": 8, "mean_service": 1.92, "wall": 436}

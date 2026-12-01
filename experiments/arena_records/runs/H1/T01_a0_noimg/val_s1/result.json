@@ -1,0 +1,1 @@
+{"name": "T01_a0_noimg", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 26, "caught": 17, "timeout": 5, "decisions": 128, "invalid": 128, "mean_service": 0.35, "wall": 94}

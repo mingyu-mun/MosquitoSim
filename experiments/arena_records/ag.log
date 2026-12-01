@@ -1,0 +1,86 @@
+13:14:07 42 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+13:14:18 slot 0 gpu 0: M3_mem_cot__gskill-qwen3-4b val s1 started
+13:14:23 slot 1 gpu 1: M3_mem_cot__gskill-qwen3-4b val s2 started
+13:14:28 slot 2 gpu 2: M3_mem_cot__gskill-qwen3-4b val s3 started
+13:25:14 done M3_mem_cot__gskill-qwen3-4b val s3: 25/48 success, caught 23, timeout 0, invalid 0/129, 656 s
+13:25:24 slot 2 gpu 2: M3_mem_cot__qwen3-4b-2507 val s1 started
+13:28:17 done M3_mem_cot__gskill-qwen3-4b val s2: 28/48 success, caught 20, timeout 0, invalid 0/163, 844 s
+13:28:29 slot 1 gpu 1: M3_mem_cot__qwen3-4b-2507 val s2 started
+13:35:10 done M3_mem_cot__qwen3-4b-2507 val s1: 27/48 success, caught 19, timeout 2, invalid 0/194, 594 s
+13:35:23 slot 2 gpu 2: M3_mem_cot__qwen3-4b-2507 val s3 started
+13:36:17 done M3_mem_cot__qwen3-4b-2507 val s2: 25/48 success, caught 22, timeout 1, invalid 0/151, 478 s
+13:36:29 slot 1 gpu 1: M3_mem_cot__agentlm-7b val s1 started
+13:36:34 done M3_mem_cot__gskill-qwen3-4b val s1: 23/48 success, caught 20, timeout 5, invalid 0/245, 1347 s
+13:36:46 slot 0 gpu 0: M3_mem_cot__agentlm-7b val s2 started
+13:42:06 done M3_mem_cot__agentlm-7b val s1: 26/48 success, caught 17, timeout 5, invalid 87/129, 347 s
+13:42:18 slot 1 gpu 1: M3_mem_cot__agentlm-7b val s3 started
+13:42:21 done M3_mem_cot__agentlm-7b val s2: 25/48 success, caught 17, timeout 6, invalid 91/123, 345 s
+13:42:36 slot 0 gpu 0: I27_mem_cot_img__cosmos-reason1-7b val s1 started
+13:44:19 done M3_mem_cot__qwen3-4b-2507 val s3: 26/48 success, caught 22, timeout 0, invalid 0/144, 547 s
+13:44:32 slot 2 gpu 2: I27_mem_cot_img__cosmos-reason1-7b val s2 started
+13:48:12 done I27_mem_cot_img__cosmos-reason1-7b val s1: 25/48 success, caught 21, timeout 2, invalid 19/162, 348 s
+13:48:15 done M3_mem_cot__agentlm-7b val s3: 30/48 success, caught 11, timeout 7, invalid 92/127, 367 s
+13:48:26 slot 0 gpu 0: I27_mem_cot_img__cosmos-reason1-7b val s3 started
+13:48:29 slot 1 gpu 1: M3_mem_cot__cosmos-reason1-7b val s1 started
+13:51:18 done I27_mem_cot_img__cosmos-reason1-7b val s2: 24/48 success, caught 19, timeout 5, invalid 18/172, 416 s
+13:51:32 slot 2 gpu 2: M3_mem_cot__cosmos-reason1-7b val s2 started
+13:53:21 done M3_mem_cot__cosmos-reason1-7b val s1: 22/48 success, caught 21, timeout 5, invalid 38/144, 304 s
+13:53:36 slot 1 gpu 1: M3_mem_cot__cosmos-reason1-7b val s3 started
+13:55:29 done I27_mem_cot_img__cosmos-reason1-7b val s3: 28/48 success, caught 17, timeout 3, invalid 33/163, 435 s
+13:55:43 slot 0 gpu 0: I27_mem_cot_img__qwen2.5-vl-7b val s1 started
+13:56:04 done M3_mem_cot__cosmos-reason1-7b val s2: 23/48 success, caught 18, timeout 7, invalid 41/138, 284 s
+13:56:18 slot 2 gpu 2: I27_mem_cot_img__qwen2.5-vl-7b val s2 started
+13:58:13 done M3_mem_cot__cosmos-reason1-7b val s3: 32/48 success, caught 14, timeout 2, invalid 37/142, 289 s
+13:58:27 slot 1 gpu 1: I27_mem_cot_img__qwen2.5-vl-7b val s3 started
+14:00:50 done I27_mem_cot_img__qwen2.5-vl-7b val s1: 20/48 success, caught 19, timeout 9, invalid 111/140, 319 s
+14:01:05 slot 0 gpu 0: M3_mem_cot__qwen2.5-vl-7b val s1 started
+14:01:45 done I27_mem_cot_img__qwen2.5-vl-7b val s2: 24/48 success, caught 17, timeout 7, invalid 105/126, 339 s
+14:01:59 slot 2 gpu 2: M3_mem_cot__qwen2.5-vl-7b val s2 started
+14:02:55 done I27_mem_cot_img__qwen2.5-vl-7b val s3: 30/48 success, caught 12, timeout 6, invalid 111/129, 280 s
+14:03:09 slot 1 gpu 1: M3_mem_cot__qwen2.5-vl-7b val s3 started
+14:08:54 done M3_mem_cot__qwen2.5-vl-7b val s1: 22/48 success, caught 20, timeout 6, invalid 48/150, 482 s
+14:09:07 slot 0 gpu 0: T01_a0_noimg__gskill-qwen3-4b val s1 started
+14:09:19 done M3_mem_cot__qwen2.5-vl-7b val s2: 22/48 success, caught 21, timeout 5, invalid 59/121, 451 s
+14:09:31 slot 2 gpu 2: T01_a0_noimg__gskill-qwen3-4b val s2 started
+14:10:49 done M3_mem_cot__qwen2.5-vl-7b val s3: 33/48 success, caught 10, timeout 5, invalid 55/129, 472 s
+14:11:01 slot 1 gpu 1: T01_a0_noimg__gskill-qwen3-4b val s3 started
+14:11:45 done T01_a0_noimg__gskill-qwen3-4b val s1: 24/48 success, caught 21, timeout 3, invalid 0/176, 168 s
+14:11:57 slot 0 gpu 0: T01_a0_noimg__qwen3-4b-2507 val s1 started
+14:12:05 done T01_a0_noimg__gskill-qwen3-4b val s2: 25/48 success, caught 20, timeout 3, invalid 0/163, 164 s
+14:12:17 slot 2 gpu 2: T01_a0_noimg__qwen3-4b-2507 val s2 started
+14:13:20 done T01_a0_noimg__gskill-qwen3-4b val s3: 26/48 success, caught 21, timeout 1, invalid 0/160, 148 s
+14:13:32 slot 1 gpu 1: T01_a0_noimg__qwen3-4b-2507 val s3 started
+14:14:39 done T01_a0_noimg__qwen3-4b-2507 val s1: 24/48 success, caught 20, timeout 4, invalid 0/191, 172 s
+14:14:44 done T01_a0_noimg__qwen3-4b-2507 val s2: 25/48 success, caught 23, timeout 0, invalid 0/165, 157 s
+14:14:52 slot 0 gpu 0: T01_a0_noimg__agentlm-7b val s1 started
+14:14:56 slot 2 gpu 2: T01_a0_noimg__agentlm-7b val s2 started
+14:15:58 done T01_a0_noimg__qwen3-4b-2507 val s3: 26/48 success, caught 21, timeout 1, invalid 0/152, 157 s
+14:16:11 slot 1 gpu 1: T01_a0_noimg__agentlm-7b val s3 started
+14:17:33 done T01_a0_noimg__agentlm-7b val s1: 19/48 success, caught 28, timeout 1, invalid 1/159, 172 s
+14:17:48 slot 0 gpu 0: T00_a0__cosmos-reason1-7b val s1 started
+14:19:00 done T01_a0_noimg__agentlm-7b val s2: 12/48 success, caught 29, timeout 7, invalid 0/208, 254 s
+14:19:15 slot 2 gpu 2: T00_a0__cosmos-reason1-7b val s2 started
+14:20:21 done T01_a0_noimg__agentlm-7b val s3: 14/48 success, caught 31, timeout 3, invalid 0/190, 260 s
+14:20:35 slot 1 gpu 1: T00_a0__cosmos-reason1-7b val s3 started
+14:22:35 done T00_a0__cosmos-reason1-7b val s1: 25/48 success, caught 22, timeout 1, invalid 0/170, 299 s
+14:22:49 slot 0 gpu 0: T01_a0_noimg__cosmos-reason1-7b val s1 started
+14:25:26 done T00_a0__cosmos-reason1-7b val s3: 26/48 success, caught 21, timeout 1, invalid 0/167, 303 s
+14:25:41 slot 1 gpu 1: T01_a0_noimg__cosmos-reason1-7b val s2 started
+14:26:12 done T01_a0_noimg__cosmos-reason1-7b val s1: 29/48 success, caught 16, timeout 3, invalid 0/234, 215 s
+14:26:13 done T00_a0__cosmos-reason1-7b val s2: 24/48 success, caught 19, timeout 5, invalid 0/198, 430 s
+14:26:26 slot 0 gpu 0: T01_a0_noimg__cosmos-reason1-7b val s3 started
+14:26:27 slot 2 gpu 2: T00_a0__qwen2.5-vl-7b val s1 started
+14:30:25 done T01_a0_noimg__cosmos-reason1-7b val s3: 33/48 success, caught 14, timeout 1, invalid 0/243, 250 s
+14:30:39 slot 0 gpu 0: T00_a0__qwen2.5-vl-7b val s2 started
+14:30:43 done T01_a0_noimg__cosmos-reason1-7b val s2: 26/48 success, caught 17, timeout 5, invalid 0/258, 315 s
+14:30:58 slot 1 gpu 1: T00_a0__qwen2.5-vl-7b val s3 started
+14:31:16 done T00_a0__qwen2.5-vl-7b val s1: 25/48 success, caught 22, timeout 1, invalid 0/182, 301 s
+14:31:30 slot 2 gpu 2: T01_a0_noimg__qwen2.5-vl-7b val s1 started
+14:34:36 done T01_a0_noimg__qwen2.5-vl-7b val s1: 28/48 success, caught 18, timeout 2, invalid 1/211, 197 s
+14:34:50 slot 2 gpu 2: T01_a0_noimg__qwen2.5-vl-7b val s2 started
+14:36:03 done T00_a0__qwen2.5-vl-7b val s3: 23/48 success, caught 24, timeout 1, invalid 0/174, 318 s
+14:36:18 slot 1 gpu 1: T01_a0_noimg__qwen2.5-vl-7b val s3 started
+14:37:02 done T00_a0__qwen2.5-vl-7b val s2: 16/48 success, caught 27, timeout 5, invalid 0/211, 395 s
+14:37:47 done T01_a0_noimg__qwen2.5-vl-7b val s2: 20/48 success, caught 25, timeout 3, invalid 0/221, 189 s
+14:38:29 done T01_a0_noimg__qwen2.5-vl-7b val s3: 33/48 success, caught 15, timeout 0, invalid 0/205, 143 s
+14:38:31 all done: 42 results -> /home/stadymoon/arena/runs/AG/summary.csv

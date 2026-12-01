@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<04:55,  2.53it/s]Loading weights:   1%|          | 9/750 [00:00<00:32, 22.54it/s]Loading weights:   2%|▏         | 17/750 [00:00<00:19, 36.75it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:13, 53.48it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:11, 63.43it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:09, 71.77it/s]Loading weights:   8%|▊         | 61/750 [00:01<00:08, 77.32it/s]Loading weights:  10%|▉         | 72/750 [00:01<00:08, 79.36it/s]Loading weights:  11%|█         | 83/750 [00:01<00:08, 80.59it/s]Loading weights:  13%|█▎        | 94/750 [00:01<00:07, 82.25it/s]Loading weights:  14%|█▍        | 105/750 [00:01<00:07, 85.50it/s]Loading weights:  15%|█▌        | 116/750 [00:01<00:07, 87.23it/s]Loading weights:  17%|█▋        | 127/750 [00:01<00:06, 89.65it/s]Loading weights:  18%|█▊        | 138/750 [00:01<00:06, 90.82it/s]Loading weights:  20%|█▉        | 149/750 [00:02<00:06, 89.72it/s]Loading weights:  21%|██▏       | 160/750 [00:02<00:06, 91.29it/s]Loading weights:  23%|██▎       | 171/750 [00:02<00:06, 92.65it/s]Loading weights:  24%|██▍       | 182/750 [00:02<00:06, 93.27it/s]Loading weights:  26%|██▌       | 193/750 [00:02<00:05, 93.09it/s]Loading weights:  27%|██▋       | 204/750 [00:02<00:05, 91.95it/s]Loading weights:  29%|██▊       | 215/750 [00:02<00:05, 90.02it/s]Loading weights:  30%|███       | 226/750 [00:02<00:05, 88.04it/s]Loading weights:  32%|███▏      | 237/750 [00:03<00:05, 89.83it/s]Loading weights:  33%|███▎      | 248/750 [00:03<00:05, 91.00it/s]Loading weights:  35%|███▍      | 259/750 [00:03<00:05, 90.90it/s]Loading weights:  36%|███▌      | 270/750 [00:03<00:05, 92.50it/s]Loading weights:  37%|███▋      | 281/750 [00:03<00:05, 93.41it/s]Loading weights:  39%|███▉      | 292/750 [00:03<00:04, 94.31it/s]Loading weights:  40%|████      | 303/750 [00:03<00:04, 92.91it/s]Loading weights:  42%|████▏     | 317/750 [00:03<00:04, 105.41it/s]Loading weights:  44%|████▎     | 328/750 [00:03<00:04, 102.24it/s]Loading weights:  45%|████▌     | 339/750 [00:04<00:04, 99.75it/s] Loading weights:  47%|████▋     | 350/750 [00:04<00:04, 98.90it/s]Loading weights:  48%|████▊     | 360/750 [00:04<00:04, 93.95it/s]Loading weights:  49%|████▉     | 370/750 [00:04<00:04, 89.72it/s]Loading weights:  51%|█████     | 380/750 [00:04<00:04, 88.26it/s]Loading weights:  52%|█████▏    | 391/750 [00:04<00:04, 89.06it/s]Loading weights:  62%|██████▏   | 467/750 [00:04<00:01, 263.57it/s]Loading weights:  77%|███████▋  | 578/750 [00:04<00:00, 493.18it/s]Loading weights:  90%|█████████ | 675/750 [00:05<00:00, 624.84it/s]Loading weights:  99%|█████████▉| 741/750 [00:05<00:00, 589.66it/s]Loading weights: 100%|██████████| 750/750 [00:05<00:00, 145.49it/s]
+[unlabeled 1/176] 3s
+[unlabeled 26/176] 57s
+[unlabeled 51/176] 112s
+[unlabeled 76/176] 166s
+[unlabeled 101/176] 221s
+[unlabeled 126/176] 276s
+[unlabeled 151/176] 331s
+[unlabeled 176/176] 386s
+[labeled 1/176] 388s
+[labeled 26/176] 433s
+[labeled 51/176] 479s
+[labeled 76/176] 524s
+[labeled 101/176] 569s
+[labeled 126/176] 614s
+[labeled 151/176] 659s
+[labeled 176/176] 703s
+[none 1/176] 703s
+[none 26/176] 711s
+[none 51/176] 718s
+[none 76/176] 726s
+[none 101/176] 733s
+[none 126/176] 741s
+[none 151/176] 748s
+[none 176/176] 756s
+states 176, model /home/stadymoon/arena/models/Qwen3-VL-8B-Instruct
+== unlabeled
+  room_shape    acc 0.73 bal 0.66 p(true) 0.72 chance 0.50  answers {'직사각형': 141, 'L자': 35}
+  dist_head     acc 0.20 bal 0.25 p(true) 0.25 chance 0.25  answers {'1m 미만': 0, '1~2m': 176, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.48 bal 0.54 p(true) 0.47 chance 0.33  answers {'머리': 133, '팔': 24, '종아리': 19}
+  hand_moving   acc 0.72 bal 0.45 p(true) 0.69 chance 0.50  answers {'예': 21, '아니오': 155}
+== labeled
+  room_shape    acc 0.78 bal 0.72 p(true) 0.76 chance 0.50  answers {'직사각형': 135, 'L자': 41}
+  dist_head     acc 0.20 bal 0.25 p(true) 0.25 chance 0.25  answers {'1m 미만': 0, '1~2m': 176, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.42 bal 0.38 p(true) 0.41 chance 0.33  answers {'머리': 110, '팔': 32, '종아리': 34}
+  hand_moving   acc 0.74 bal 0.45 p(true) 0.70 chance 0.50  answers {'예': 15, '아니오': 161}
+== none
+  room_shape    acc 0.65 bal 0.50 p(true) 0.65 chance 0.50  answers {'직사각형': 176, 'L자': 0}
+  dist_head     acc 0.38 bal 0.25 p(true) 0.35 chance 0.25  answers {'1m 미만': 176, '1~2m': 0, '2~3m': 0, '3m 이상': 0}
+  nearest_part  acc 0.32 bal 0.33 p(true) 0.32 chance 0.33  answers {'머리': 176, '팔': 0, '종아리': 0}
+  hand_moving   acc 0.17 bal 0.50 p(true) 0.36 chance 0.50  answers {'예': 176, '아니오': 0}

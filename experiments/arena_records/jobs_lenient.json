@@ -1,0 +1,280 @@
+[
+ {
+  "name": "M3_mem_cot__cosmos-reason1-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b"
+ },
+ {
+  "name": "M3_mem_cot__cosmos-reason1-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b"
+ },
+ {
+  "name": "M3_mem_cot__cosmos-reason1-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b"
+ },
+ {
+  "name": "M3_mem_cot__qwen2.5-vl-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b"
+ },
+ {
+  "name": "M3_mem_cot__qwen2.5-vl-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b"
+ },
+ {
+  "name": "M3_mem_cot__qwen2.5-vl-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b"
+ },
+ {
+  "name": "M3_mem_cot__agentlm-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b"
+ },
+ {
+  "name": "M3_mem_cot__agentlm-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b"
+ },
+ {
+  "name": "M3_mem_cot__agentlm-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b"
+ },
+ {
+  "name": "I27_mem_cot_img__cosmos-reason1-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b"
+ },
+ {
+  "name": "I27_mem_cot_img__qwen2.5-vl-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b"
+ },
+ {
+  "name": "I27_mem_cot_img__qwen2.5-vl-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b"
+ },
+ {
+  "name": "I27_mem_cot_img__qwen2.5-vl-7b__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b"
+ },
+ {
+  "name": "T00_a0__lenient",
+  "cfg": {
+   "lenient": true,
+   "lang": "ko"
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/HoliSpatial-8B"
+ },
+ {
+  "name": "I27_mem_cot_img__lenient",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "lenient": true
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/HoliSpatial-8B"
+ },
+ {
+  "name": "T01_a0_noimg__lenient",
+  "cfg": {
+   "lenient": true,
+   "lang": "ko"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/HoliSpatial-8B"
+ }
+]

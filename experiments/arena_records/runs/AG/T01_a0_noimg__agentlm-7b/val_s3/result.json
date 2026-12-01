@@ -1,0 +1,1 @@
+{"name": "T01_a0_noimg__agentlm-7b", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 14, "caught": 31, "timeout": 3, "decisions": 190, "invalid": 0, "mean_service": 0.87, "wall": 260}

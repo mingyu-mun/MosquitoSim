@@ -1,0 +1,9 @@
+{
+ "instr": [
+  "events"
+ ],
+ "episode_chat": {
+  "past_images": "compact",
+  "past_size": 168
+ }
+}

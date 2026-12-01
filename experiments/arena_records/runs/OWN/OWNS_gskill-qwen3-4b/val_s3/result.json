@@ -1,0 +1,1 @@
+{"name": "OWNS_gskill-qwen3-4b", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 26, "caught": 18, "timeout": 4, "decisions": 235, "invalid": 1, "mean_service": 4.91, "wall": 1218}

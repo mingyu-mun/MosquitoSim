@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<05:55,  2.11it/s]Loading weights:   1%|▏         | 10/750 [00:00<00:33, 21.92it/s]Loading weights:   2%|▏         | 17/750 [00:00<00:22, 32.43it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:14, 48.71it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:11, 59.40it/s]Loading weights:   7%|▋         | 50/750 [00:01<00:10, 67.98it/s]Loading weights:   8%|▊         | 61/750 [00:01<00:09, 74.24it/s]Loading weights:  10%|▉         | 72/750 [00:01<00:08, 77.63it/s]Loading weights:  11%|█         | 83/750 [00:01<00:08, 80.91it/s]Loading weights:  13%|█▎        | 94/750 [00:01<00:07, 83.40it/s]Loading weights:  14%|█▍        | 105/750 [00:01<00:07, 85.95it/s]Loading weights:  15%|█▌        | 116/750 [00:01<00:07, 85.33it/s]Loading weights:  17%|█▋        | 127/750 [00:01<00:07, 84.78it/s]Loading weights:  18%|█▊        | 138/750 [00:02<00:07, 84.31it/s]Loading weights:  20%|█▉        | 149/750 [00:02<00:07, 85.13it/s]Loading weights:  21%|██▏       | 160/750 [00:02<00:06, 84.82it/s]Loading weights:  23%|██▎       | 171/750 [00:02<00:06, 84.76it/s]Loading weights:  24%|██▍       | 182/750 [00:02<00:06, 85.32it/s]Loading weights:  26%|██▌       | 193/750 [00:02<00:06, 85.71it/s]Loading weights:  27%|██▋       | 204/750 [00:02<00:06, 83.80it/s]Loading weights:  29%|██▊       | 215/750 [00:03<00:06, 83.48it/s]Loading weights:  30%|███       | 226/750 [00:03<00:06, 83.61it/s]Loading weights:  32%|███▏      | 237/750 [00:03<00:06, 84.92it/s]Loading weights:  33%|███▎      | 248/750 [00:03<00:05, 85.84it/s]Loading weights:  35%|███▍      | 259/750 [00:03<00:05, 85.90it/s]Loading weights:  36%|███▌      | 270/750 [00:03<00:05, 85.87it/s]Loading weights:  37%|███▋      | 281/750 [00:03<00:05, 86.35it/s]Loading weights:  39%|███▉      | 292/750 [00:03<00:05, 85.36it/s]Loading weights:  40%|████      | 303/750 [00:04<00:05, 86.11it/s]Loading weights:  42%|████▏     | 314/750 [00:04<00:04, 87.41it/s]Loading weights:  43%|████▎     | 325/750 [00:04<00:04, 87.19it/s]Loading weights:  45%|████▍     | 336/750 [00:04<00:04, 86.61it/s]Loading weights:  46%|████▋     | 347/750 [00:04<00:04, 86.30it/s]Loading weights:  48%|████▊     | 358/750 [00:04<00:04, 87.03it/s]Loading weights:  49%|████▉     | 369/750 [00:04<00:04, 86.98it/s]Loading weights:  51%|█████     | 380/750 [00:04<00:04, 88.29it/s]Loading weights:  52%|█████▏    | 391/750 [00:05<00:04, 88.34it/s]Loading weights:  62%|██████▏   | 465/750 [00:05<00:01, 254.92it/s]Loading weights:  73%|███████▎  | 551/750 [00:05<00:00, 413.54it/s]Loading weights:  85%|████████▍ | 635/750 [00:05<00:00, 530.67it/s]Loading weights:  96%|█████████▌| 718/750 [00:05<00:00, 613.97it/s]Loading weights: 100%|██████████| 750/750 [00:05<00:00, 134.92it/s]
+model /home/stadymoon/arena/models/HoliSpatial-8B
+== base: correct 11/12 (stated in base prompt 3/3, not stated 8/9), mean p(true) 0.85
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=0.69  picked: 90초
+   O caught             p=0.98  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=0.92  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=0.83  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=0.82  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   X hide_route         p=0.20  picked: 그 자리에서 멈춘다
+   O timeout            p=0.97  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=0.78  picked: 바닥에서의 높이
+== world: correct 12/12 (stated in base prompt 3/3, not stated 9/9), mean p(true) 1.00
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=1.00  picked: 90초
+   O caught             p=1.00  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=0.99  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=1.00  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=1.00  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   O hide_route         p=1.00  picked: 장애물을 돌아가는 길로 그 지점까지 가서 머문다
+   O timeout            p=1.00  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=0.98  picked: 바닥에서의 높이

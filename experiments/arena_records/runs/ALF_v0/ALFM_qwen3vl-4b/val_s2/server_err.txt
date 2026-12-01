@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:   4%|▍         | 27/713 [00:00<00:02, 262.65it/s]Loading weights:   8%|▊         | 54/713 [00:00<00:02, 245.50it/s]Loading weights:  11%|█         | 79/713 [00:00<00:02, 245.79it/s]Loading weights:  15%|█▍        | 104/713 [00:00<00:02, 215.09it/s]Loading weights:  18%|█▊        | 126/713 [00:00<00:02, 216.34it/s]Loading weights:  21%|██        | 151/713 [00:00<00:02, 226.44it/s]Loading weights:  24%|██▍       | 174/713 [00:00<00:02, 223.17it/s]Loading weights:  28%|██▊       | 197/713 [00:00<00:02, 220.10it/s]Loading weights:  31%|███       | 220/713 [00:00<00:02, 209.65it/s]Loading weights:  34%|███▍      | 242/713 [00:01<00:02, 205.31it/s]Loading weights:  37%|███▋      | 263/713 [00:01<00:02, 204.61it/s]Loading weights:  40%|███▉      | 284/713 [00:01<00:02, 197.84it/s]Loading weights:  43%|████▎     | 306/713 [00:01<00:01, 203.88it/s]Loading weights:  46%|████▌     | 327/713 [00:01<00:01, 203.99it/s]Loading weights:  49%|████▉     | 348/713 [00:01<00:01, 203.57it/s]Loading weights:  52%|█████▏    | 369/713 [00:01<00:01, 200.21it/s]Loading weights:  55%|█████▍    | 390/713 [00:01<00:01, 193.28it/s]Loading weights:  73%|███████▎  | 524/713 [00:01<00:00, 513.76it/s]Loading weights:  94%|█████████▍| 670/713 [00:02<00:00, 781.44it/s]Loading weights: 100%|██████████| 713/713 [00:02<00:00, 334.25it/s]
+Traceback (most recent call last):
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 70, in do_POST
+    self._send(200, out)
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 43, in _send
+    self.wfile.write(body)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60764)
+Traceback (most recent call last):
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 70, in do_POST
+    self._send(200, out)
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 43, in _send
+    self.wfile.write(body)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 75, in do_POST
+    self._send(500, {"error": repr(e)})
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 42, in _send
+    self.end_headers()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 542, in end_headers
+    self.flush_headers()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 546, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------

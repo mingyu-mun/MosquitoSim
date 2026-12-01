@@ -1,0 +1,10 @@
+{
+ "lang": "en",
+ "instr": [
+  "events",
+  "progress_hint"
+ ],
+ "system": [
+  "rules"
+ ]
+}

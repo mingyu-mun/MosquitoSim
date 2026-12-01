@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:21, 13.25it/s]Loading weights:   5%|▌         | 15/291 [00:00<00:04, 68.11it/s]Loading weights:   9%|▉         | 26/291 [00:00<00:03, 84.05it/s]Loading weights:  12%|█▏        | 36/291 [00:00<00:02, 87.49it/s]Loading weights:  16%|█▌        | 46/291 [00:00<00:02, 87.72it/s]Loading weights:  19%|█▉        | 56/291 [00:00<00:02, 83.48it/s]Loading weights:  23%|██▎       | 67/291 [00:00<00:02, 84.54it/s]Loading weights:  26%|██▌       | 76/291 [00:00<00:02, 82.77it/s]Loading weights:  30%|██▉       | 86/291 [00:01<00:02, 84.13it/s]Loading weights:  33%|███▎      | 95/291 [00:01<00:02, 78.57it/s]Loading weights:  36%|███▌      | 105/291 [00:01<00:02, 83.15it/s]Loading weights:  41%|████      | 118/291 [00:01<00:01, 93.92it/s]Loading weights:  44%|████▍     | 128/291 [00:01<00:01, 92.34it/s]Loading weights:  48%|████▊     | 139/291 [00:01<00:01, 89.28it/s]Loading weights:  51%|█████     | 149/291 [00:01<00:01, 87.88it/s]Loading weights:  54%|█████▍    | 158/291 [00:01<00:01, 84.53it/s]Loading weights:  57%|█████▋    | 167/291 [00:01<00:01, 85.82it/s]Loading weights:  61%|██████    | 177/291 [00:02<00:01, 84.50it/s]Loading weights:  65%|██████▌   | 190/291 [00:02<00:01, 96.16it/s]Loading weights:  69%|██████▊   | 200/291 [00:02<00:00, 92.98it/s]Loading weights:  73%|███████▎  | 211/291 [00:02<00:00, 91.60it/s]Loading weights:  76%|███████▌  | 221/291 [00:02<00:00, 87.70it/s]Loading weights:  79%|███████▉  | 230/291 [00:02<00:00, 87.50it/s]Loading weights:  82%|████████▏ | 239/291 [00:02<00:00, 79.10it/s]Loading weights:  87%|████████▋ | 252/291 [00:02<00:00, 91.39it/s]Loading weights:  90%|█████████ | 262/291 [00:03<00:00, 90.64it/s]Loading weights:  93%|█████████▎| 272/291 [00:03<00:00, 92.39it/s]Loading weights:  97%|█████████▋| 283/291 [00:03<00:00, 92.52it/s]Loading weights: 100%|██████████| 291/291 [00:03<00:00, 87.24it/s]
+model /home/stadymoon/arena/models/agentlm-7b
+== base: correct 6/12 (stated in base prompt 3/3, not stated 3/9), mean p(true) 0.41
+   O success            p=0.44  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   X time_limit         p=0.20  picked: 제한 없음
+   O caught             p=0.60  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   X alert_cause        p=0.19  picked: 평온한 사람의 얼굴 앞에서 눈에 띔
+   O hidden             p=0.42  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   X approach_straight  p=0.13  picked: 장애물을 돌아가는 길을 찾아 간다
+   X hide_route         p=0.23  picked: 그 자리에서 멈춘다
+   X timeout            p=0.28  picked: 에피소드가 바로 실패한다
+   O failed_skin        p=0.96  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=0.81  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=0.56  picked: 장애물을 돌아갈 때
+   X point_numbers      p=0.13  picked: 모기로부터의 거리
+== world: correct 9/12 (stated in base prompt 3/3, not stated 6/9), mean p(true) 0.54
+   O success            p=0.88  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=0.94  picked: 90초
+   O caught             p=0.70  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   X alert_cause        p=0.07  picked: 모기가 머리 가까이에서 윙윙거림
+   O hidden             p=0.48  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   X approach_straight  p=0.16  picked: 장애물을 돌아가는 길을 찾아 간다
+   O hide_route         p=0.52  picked: 장애물을 돌아가는 길로 그 지점까지 가서 머문다
+   O timeout            p=0.50  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=0.85  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=0.67  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=0.59  picked: 장애물을 돌아갈 때
+   X point_numbers      p=0.17  picked: 모기로부터의 거리

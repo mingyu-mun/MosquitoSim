@@ -1,0 +1,9 @@
+{
+ "system": [
+  "memory:/home/stadymoon/arena/own_mem/stats_gskill-qwen3-4b.txt"
+ ],
+ "decode": {
+  "mode": "cot"
+ },
+ "lenient": true
+}

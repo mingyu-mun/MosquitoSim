@@ -1,0 +1,1 @@
+{"name": "I05_mosq_over_m", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 24, "caught": 14, "timeout": 10, "decisions": 404, "invalid": 0, "mean_service": 1.16, "wall": 685}

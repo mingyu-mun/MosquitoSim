@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<02:24,  5.18it/s]Loading weights:   1%|          | 6/750 [00:00<00:51, 14.52it/s]Loading weights:   2%|▏         | 17/750 [00:00<00:19, 38.06it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:13, 54.07it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:11, 64.34it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:09, 71.19it/s]Loading weights:   8%|▊         | 61/750 [00:01<00:09, 76.04it/s]Loading weights:  10%|▉         | 72/750 [00:01<00:08, 78.90it/s]Loading weights:  11%|█         | 83/750 [00:01<00:08, 82.97it/s]Loading weights:  13%|█▎        | 94/750 [00:01<00:07, 84.02it/s]Loading weights:  14%|█▍        | 105/750 [00:01<00:07, 87.14it/s]Loading weights:  15%|█▌        | 116/750 [00:01<00:07, 87.30it/s]Loading weights:  17%|█▋        | 127/750 [00:01<00:07, 88.92it/s]Loading weights:  18%|█▊        | 138/750 [00:01<00:06, 89.56it/s]Loading weights:  20%|█▉        | 149/750 [00:02<00:06, 89.75it/s]Loading weights:  21%|██▏       | 160/750 [00:02<00:06, 92.28it/s]Loading weights:  23%|██▎       | 171/750 [00:02<00:06, 92.28it/s]Loading weights:  24%|██▍       | 182/750 [00:02<00:06, 91.91it/s]Loading weights:  26%|██▌       | 193/750 [00:02<00:05, 93.57it/s]Loading weights:  27%|██▋       | 204/750 [00:02<00:05, 93.05it/s]Loading weights:  29%|██▊       | 215/750 [00:02<00:05, 92.75it/s]Loading weights:  30%|███       | 226/750 [00:02<00:05, 91.94it/s]Loading weights:  32%|███▏      | 237/750 [00:03<00:05, 91.92it/s]Loading weights:  33%|███▎      | 248/750 [00:03<00:05, 91.21it/s]Loading weights:  35%|███▍      | 259/750 [00:03<00:05, 92.32it/s]Loading weights:  36%|███▌      | 270/750 [00:03<00:05, 91.09it/s]Loading weights:  37%|███▋      | 281/750 [00:03<00:05, 91.14it/s]Loading weights:  39%|███▉      | 292/750 [00:03<00:05, 90.98it/s]Loading weights:  40%|████      | 303/750 [00:03<00:04, 91.97it/s]Loading weights:  42%|████▏     | 314/750 [00:03<00:04, 93.14it/s]Loading weights:  43%|████▎     | 326/750 [00:03<00:04, 100.17it/s]Loading weights:  45%|████▌     | 340/750 [00:04<00:03, 108.57it/s]Loading weights:  47%|████▋     | 351/750 [00:04<00:03, 106.08it/s]Loading weights:  48%|████▊     | 362/750 [00:04<00:03, 101.55it/s]Loading weights:  50%|████▉     | 374/750 [00:04<00:03, 104.64it/s]Loading weights:  51%|█████▏    | 385/750 [00:04<00:03, 103.74it/s]Loading weights:  53%|█████▎    | 396/750 [00:04<00:03, 101.97it/s]Loading weights:  63%|██████▎   | 476/750 [00:04<00:00, 295.93it/s]Loading weights:  75%|███████▍  | 562/750 [00:04<00:00, 454.70it/s]Loading weights:  88%|████████▊ | 657/750 [00:04<00:00, 594.00it/s]Loading weights:  97%|█████████▋| 726/750 [00:05<00:00, 619.64it/s]Loading weights: 100%|██████████| 750/750 [00:05<00:00, 145.83it/s]
+[unlabeled 1/176] 3s
+[unlabeled 26/176] 53s
+[unlabeled 51/176] 102s
+[unlabeled 76/176] 152s
+[unlabeled 101/176] 202s
+[unlabeled 126/176] 252s
+[unlabeled 151/176] 302s
+[unlabeled 176/176] 351s
+[labeled 1/176] 353s
+[labeled 26/176] 393s
+[labeled 51/176] 432s
+[labeled 76/176] 472s
+[labeled 101/176] 511s
+[labeled 126/176] 551s
+[labeled 151/176] 590s
+[labeled 176/176] 630s
+[none 1/176] 631s
+[none 26/176] 667s
+[none 51/176] 702s
+[none 76/176] 738s
+[none 101/176] 774s
+[none 126/176] 809s
+[none 151/176] 845s
+[none 176/176] 881s
+states 176, model /home/stadymoon/arena/models/Qwen3-VL-8B-Instruct
+== unlabeled (parsed 176/176)
+  room_shape    acc 0.65 bal 0.50 (classes 2: 직사각형=114, L자=62)
+  dist_head     acc 0.26 bal 0.23 (classes 4: 1m미만=67, 2~3m=53, 1~2m=36, 3m이상=20)
+  nearest_part  acc 0.40 bal 0.37 (classes 3: 팔=107, 머리=57, 종아리=12)
+  hand_moving   acc 0.83 bal 0.50 (classes 2: False=146, True=30)
+  landed        acc 0.89 bal 0.50 (classes 2: False=156, True=20)
+== labeled (parsed 176/176)
+  room_shape    acc 0.65 bal 0.50 (classes 2: 직사각형=114, L자=62)
+  dist_head     acc 0.30 bal 0.23 (classes 4: 1m미만=67, 2~3m=53, 1~2m=36, 3m이상=20)
+  nearest_part  acc 0.44 bal 0.40 (classes 3: 팔=107, 머리=57, 종아리=12)
+  hand_moving   acc 0.83 bal 0.50 (classes 2: False=146, True=30)
+  landed        acc 0.90 bal 0.55 (classes 2: False=156, True=20)
+== none (parsed 176/176)
+  room_shape    acc 0.65 bal 0.50 (classes 2: 직사각형=114, L자=62)
+  dist_head     acc 0.20 bal 0.25 (classes 4: 1m미만=67, 2~3m=53, 1~2m=36, 3m이상=20)
+  nearest_part  acc 0.32 bal 0.33 (classes 3: 팔=107, 머리=57, 종아리=12)
+  hand_moving   acc 0.83 bal 0.50 (classes 2: False=146, True=30)
+  landed        acc 0.89 bal 0.50 (classes 2: False=156, True=20)
+bal = mean recall over the true classes; chance is 1 / number of classes (0.5 for two).

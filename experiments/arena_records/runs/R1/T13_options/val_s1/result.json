@@ -1,0 +1,1 @@
+{"name": "T13_options", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 21, "caught": 7, "timeout": 20, "decisions": 669, "invalid": 0, "mean_service": 1.0, "wall": 790}

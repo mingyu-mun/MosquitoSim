@@ -1,0 +1,1 @@
+{"name": "T11_ev_prog", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 31, "caught": 14, "timeout": 3, "decisions": 214, "invalid": 0, "mean_service": 0.96, "wall": 280}

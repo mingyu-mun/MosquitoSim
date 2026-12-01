@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<04:28,  2.71it/s]Loading weights:   1%|          | 6/729 [00:00<00:49, 14.51it/s]Loading weights:   2%|▏         | 17/729 [00:00<00:17, 39.65it/s]Loading weights:   4%|▍         | 28/729 [00:00<00:13, 52.57it/s]Loading weights:   5%|▌         | 39/729 [00:00<00:12, 55.22it/s]Loading weights:   7%|▋         | 51/729 [00:01<00:10, 63.79it/s]Loading weights:   9%|▉         | 65/729 [00:01<00:08, 74.31it/s]Loading weights:  11%|█         | 77/729 [00:01<00:07, 84.04it/s]Loading weights:  12%|█▏        | 89/729 [00:01<00:07, 84.47it/s]Loading weights:  14%|█▍        | 101/729 [00:01<00:07, 86.24it/s]Loading weights:  16%|█▌        | 113/729 [00:01<00:07, 86.19it/s]Loading weights:  17%|█▋        | 125/729 [00:01<00:07, 86.14it/s]Loading weights:  19%|█▊        | 136/729 [00:02<00:06, 84.72it/s]Loading weights:  20%|██        | 149/729 [00:02<00:06, 87.81it/s]Loading weights:  22%|██▏       | 160/729 [00:02<00:06, 92.13it/s]Loading weights:  23%|██▎       | 170/729 [00:02<00:06, 89.74it/s]Loading weights:  25%|██▍       | 180/729 [00:02<00:06, 81.55it/s]Loading weights:  26%|██▌       | 189/729 [00:02<00:06, 79.53it/s]Loading weights:  27%|██▋       | 198/729 [00:02<00:07, 75.64it/s]Loading weights:  29%|██▉       | 210/729 [00:02<00:06, 78.23it/s]Loading weights:  30%|███       | 222/729 [00:03<00:06, 83.22it/s]Loading weights:  32%|███▏      | 234/729 [00:03<00:05, 84.99it/s]Loading weights:  34%|███▎      | 246/729 [00:03<00:05, 85.97it/s]Loading weights:  35%|███▌      | 258/729 [00:03<00:05, 87.09it/s]Loading weights:  37%|███▋      | 270/729 [00:03<00:05, 86.88it/s]Loading weights:  39%|███▊      | 281/729 [00:03<00:04, 91.87it/s]Loading weights:  40%|████      | 292/729 [00:03<00:05, 78.51it/s]Loading weights:  42%|████▏     | 306/729 [00:04<00:04, 85.71it/s]Loading weights:  43%|████▎     | 316/729 [00:04<00:05, 79.65it/s]Loading weights:  45%|████▌     | 329/729 [00:04<00:04, 89.34it/s]Loading weights:  50%|█████     | 365/729 [00:04<00:02, 154.04it/s]Loading weights:  61%|██████    | 445/729 [00:04<00:00, 319.07it/s]Loading weights:  71%|███████   | 515/729 [00:04<00:00, 420.86it/s]Loading weights:  80%|████████  | 585/729 [00:04<00:00, 494.32it/s]Loading weights:  90%|████████▉ | 654/729 [00:04<00:00, 547.62it/s]Loading weights:  99%|█████████▉| 725/729 [00:04<00:00, 573.94it/s]Loading weights: 100%|██████████| 729/729 [00:04<00:00, 148.32it/s]
+Traceback (most recent call last):
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 70, in do_POST
+    self._send(200, out)
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 43, in _send
+    self.wfile.write(body)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 47584)
+Traceback (most recent call last):
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 70, in do_POST
+    self._send(200, out)
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 43, in _send
+    self.wfile.write(body)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 75, in do_POST
+    self._send(500, {"error": repr(e)})
+  File "/home/stadymoon/arena/repo/python/planner_server/server.py", line 42, in _send
+    self.end_headers()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 542, in end_headers
+    self.flush_headers()
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/server.py", line 546, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/home/stadymoon/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------

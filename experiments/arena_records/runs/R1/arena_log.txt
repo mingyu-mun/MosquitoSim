@@ -1,0 +1,118 @@
+21:23:42 58 jobs, slots [0, 1, 2, 0, 1, 2], code /home/stadymoon/arena/repo
+21:23:53 slot 0 gpu 0: I19_describe val s1 started
+21:23:58 slot 1 gpu 1: I20_describe_text val s1 started
+21:24:03 slot 2 gpu 2: I21_cot_img val s1 started
+21:24:08 slot 3 gpu 0: T21_cot val s1 started
+21:24:13 slot 4 gpu 1: T22_ev_cot val s1 started
+21:24:18 slot 5 gpu 2: T23_vote val s1 started
+21:40:09 done T23_vote val s1: 25/48 success, caught 17, timeout 6, invalid 0/325, 962 s
+21:40:23 slot 5 gpu 2: T24_ev_vote val s1 started
+21:41:18 done I21_cot_img val s1: 17/48 success, caught 19, timeout 12, invalid 0/452, 1046 s
+21:41:32 slot 2 gpu 2: T29_ev_prog_cot val s1 started
+21:58:40 done T21_cot val s1: 30/48 success, caught 12, timeout 6, invalid 0/407, 2082 s
+21:58:54 slot 3 gpu 0: T00_a0 val s1 started
+22:00:09 done T22_ev_cot val s1: 25/48 success, caught 15, timeout 8, invalid 0/426, 2166 s
+22:00:23 slot 4 gpu 1: I01_ev_img val s1 started
+22:01:45 done T24_ev_vote val s1: 24/48 success, caught 12, timeout 12, invalid 0/442, 1294 s
+22:02:00 slot 5 gpu 2: I02_mosq val s1 started
+22:05:24 done T00_a0 val s1: 18/48 success, caught 27, timeout 3, invalid 0/212, 402 s
+22:05:30 done I20_describe_text val s1: 19/48 success, caught 16, timeout 13, invalid 0/385, 2502 s
+22:05:37 slot 3 gpu 0: I03_over val s1 started
+22:05:44 slot 1 gpu 1: I04_over_m val s1 started
+22:13:40 done I19_describe val s1: 17/48 success, caught 14, timeout 17, invalid 0/489, 2998 s
+22:13:42 done I01_ev_img val s1: 20/48 success, caught 18, timeout 10, invalid 0/424, 811 s
+22:13:53 slot 0 gpu 0: I05_mosq_over_m val s1 started
+22:13:57 slot 4 gpu 1: I06_mosq_over2_m val s1 started
+22:14:04 done I02_mosq val s1: 18/48 success, caught 17, timeout 13, invalid 0/431, 737 s
+22:14:16 slot 5 gpu 2: I07_grid672 val s1 started
+22:16:13 done T29_ev_prog_cot val s1: 24/48 success, caught 12, timeout 12, invalid 0/436, 2093 s
+22:16:27 slot 2 gpu 2: I08_grid336 val s1 started
+22:17:15 done I03_over val s1: 20/48 success, caught 18, timeout 10, invalid 0/392, 708 s
+22:17:29 slot 3 gpu 0: I09_captions val s1 started
+22:17:32 done I04_over_m val s1: 23/48 success, caught 14, timeout 11, invalid 0/431, 720 s
+22:17:47 slot 1 gpu 1: I10_ring_m val s1 started
+22:25:07 done I05_mosq_over_m val s1: 24/48 success, caught 14, timeout 10, invalid 0/404, 685 s
+22:25:22 slot 0 gpu 0: I11_grey_bg val s1 started
+22:25:59 done I07_grid672 val s1: 25/48 success, caught 15, timeout 8, invalid 0/375, 713 s
+22:26:12 slot 5 gpu 2: I12_grey_ring_cap val s1 started
+22:26:13 done I06_mosq_over2_m val s1: 22/48 success, caught 16, timeout 10, invalid 0/428, 749 s
+22:26:27 slot 4 gpu 1: I13_size448 val s1 started
+22:27:24 done I08_grid336 val s1: 21/48 success, caught 17, timeout 10, invalid 0/407, 668 s
+22:27:38 slot 2 gpu 2: I14_size224 val s1 started
+22:28:25 done I09_captions val s1: 19/48 success, caught 20, timeout 9, invalid 0/362, 668 s
+22:28:38 slot 3 gpu 0: I15_when_alert val s1 started
+22:28:38 FAILED I14_size224 val s1: exit 1 (eval_err.txt)
+22:28:51 slot 2 gpu 2: I16_when_notcalm val s1 started
+22:31:25 done I10_ring_m val s1: 18/48 success, caught 20, timeout 10, invalid 0/427, 830 s
+22:31:40 slot 1 gpu 1: I17_spatial_guide val s1 started
+22:34:20 done I15_when_alert val s1: 15/48 success, caught 27, timeout 6, invalid 86/222, 352 s
+22:34:32 slot 3 gpu 0: I18_image_guide val s1 started
+22:34:48 done I11_grey_bg val s1: 23/48 success, caught 16, timeout 9, invalid 48/316, 578 s
+22:35:04 slot 0 gpu 0: I22_upscale2 val s1 started
+22:37:39 done I22_upscale2 val s1: 26/48 success, caught 17, timeout 5, invalid 128/128, 168 s
+22:37:53 slot 0 gpu 0: I23_combo val s1 started
+22:38:29 done I12_grey_ring_cap val s1: 15/48 success, caught 19, timeout 14, invalid 0/453, 747 s
+22:38:41 slot 5 gpu 2: I24_alert_mosq_over_m val s1 started
+22:38:57 done I16_when_notcalm val s1: 20/48 success, caught 22, timeout 6, invalid 0/365, 617 s
+22:39:00 slot 2 gpu 2: R_fixed val s1 started
+22:39:41 done R_fixed val s1: 27/48 success, caught 17, timeout 4, invalid 0/169, 41 s
+22:39:43 slot 2 gpu 2: R_nearest val s1 started
+22:39:58 done I13_size448 val s1: 19/48 success, caught 19, timeout 10, invalid 0/415, 822 s
+22:40:00 slot 4 gpu 1: R_rule_masked val s1 started
+22:40:19 done R_nearest val s1: 26/48 success, caught 19, timeout 3, invalid 0/170, 36 s
+22:40:21 slot 2 gpu 2: R_rule_oracle val s1 started
+22:41:26 done R_rule_masked val s1: 21/48 success, caught 2, timeout 25, invalid 0/446, 86 s
+22:41:29 done R_rule_oracle val s1: 34/48 success, caught 8, timeout 6, invalid 0/484, 68 s
+22:41:38 slot 4 gpu 1: T01_a0_noimg val s1 started
+22:41:41 slot 2 gpu 2: T02_render val s1 started
+22:45:06 done I18_image_guide val s1: 24/48 success, caught 12, timeout 12, invalid 17/410, 644 s
+22:45:08 done I17_spatial_guide val s1: 19/48 success, caught 24, timeout 5, invalid 0/456, 821 s
+22:45:19 slot 3 gpu 0: T03_events val s1 started
+22:45:23 slot 1 gpu 1: T04_rules val s1 started
+22:47:48 done T01_a0_noimg val s1: 22/48 success, caught 19, timeout 7, invalid 0/292, 380 s
+22:47:55 done I24_alert_mosq_over_m val s1: 22/48 success, caught 17, timeout 9, invalid 0/373, 564 s
+22:48:03 slot 4 gpu 1: T05_goal val s1 started
+22:48:07 slot 5 gpu 2: T06_ev_rules val s1 started
+22:48:21 done T02_render val s1: 27/48 success, caught 13, timeout 8, invalid 0/346, 410 s
+22:48:33 slot 2 gpu 2: T07_ev_goal val s1 started
+22:50:43 done I23_combo val s1: 20/48 success, caught 21, timeout 7, invalid 0/468, 782 s
+22:50:59 slot 0 gpu 0: T08_progress val s1 started
+22:52:25 done T05_goal val s1: 19/48 success, caught 28, timeout 1, invalid 0/188, 274 s
+22:52:39 slot 4 gpu 1: T09_prog_hint val s1 started
+22:54:02 done T03_events val s1: 27/48 success, caught 10, timeout 11, invalid 0/453, 533 s
+22:54:16 slot 3 gpu 0: T10_history val s1 started
+22:55:23 done T04_rules val s1: 22/48 success, caught 7, timeout 19, invalid 0/445, 612 s
+22:55:32 done T08_progress val s1: 19/48 success, caught 26, timeout 3, invalid 0/216, 287 s
+22:55:37 slot 1 gpu 1: T11_ev_prog val s1 started
+22:55:44 slot 0 gpu 0: T12_ev_hist_prog val s1 started
+22:55:46 done T06_ev_rules val s1: 20/48 success, caught 15, timeout 13, invalid 0/388, 469 s
+22:55:59 slot 5 gpu 2: T13_options val s1 started
+22:56:06 done T07_ev_goal val s1: 22/48 success, caught 19, timeout 7, invalid 0/354, 462 s
+22:56:20 slot 2 gpu 2: T14_ev_options val s1 started
+22:57:16 done T09_prog_hint val s1: 18/48 success, caught 27, timeout 3, invalid 0/230, 289 s
+22:57:28 slot 4 gpu 1: T15_ev_lean val s1 started
+23:00:01 done T10_history val s1: 24/48 success, caught 20, timeout 4, invalid 0/267, 357 s
+23:00:16 slot 3 gpu 0: T16_fewshot val s1 started
+23:04:48 done T12_ev_hist_prog val s1: 22/48 success, caught 20, timeout 6, invalid 0/430, 554 s
+23:05:04 slot 0 gpu 0: T17_ev_fewshot2 val s1 started
+23:06:31 done T11_ev_prog val s1: 25/48 success, caught 8, timeout 15, invalid 0/481, 666 s
+23:06:46 slot 1 gpu 1: T18_ev_hideguide val s1 started
+23:06:46 done T15_ev_lean val s1: 25/48 success, caught 11, timeout 12, invalid 0/432, 568 s
+23:07:00 slot 4 gpu 1: T19_en val s1 started
+23:08:33 done T14_ev_options val s1: 18/48 success, caught 11, timeout 19, invalid 0/599, 745 s
+23:08:45 slot 2 gpu 2: T20_en_ev val s1 started
+23:08:58 done T13_options val s1: 21/48 success, caught 7, timeout 20, invalid 0/669, 790 s
+23:09:12 slot 5 gpu 2: T25_ev_fallback val s1 started
+23:09:53 done T16_fewshot val s1: 21/48 success, caught 10, timeout 17, invalid 0/446, 589 s
+23:10:07 slot 3 gpu 0: T26_ev_rules_hide_prog val s1 started
+23:11:20 done T19_en val s1: 27/48 success, caught 19, timeout 2, invalid 0/203, 272 s
+23:11:34 slot 4 gpu 1: T27_ev_goal_prog_few val s1 started
+23:15:40 done T17_ev_fewshot2 val s1: 20/48 success, caught 13, timeout 15, invalid 0/467, 650 s
+23:15:56 slot 0 gpu 0: T28_en_ev_rules_prog val s1 started
+23:17:16 done T20_en_ev val s1: 27/48 success, caught 12, timeout 9, invalid 0/425, 521 s
+23:17:46 done T18_ev_hideguide val s1: 23/48 success, caught 6, timeout 19, invalid 0/515, 672 s
+23:18:21 done T26_ev_rules_hide_prog val s1: 24/48 success, caught 13, timeout 11, invalid 0/381, 506 s
+23:18:24 done T25_ev_fallback val s1: 27/48 success, caught 10, timeout 11, invalid 0/453, 563 s
+23:20:52 done T27_ev_goal_prog_few val s1: 26/48 success, caught 11, timeout 11, invalid 0/493, 570 s
+23:22:31 done T28_en_ev_rules_prog val s1: 24/48 success, caught 15, timeout 9, invalid 0/416, 408 s
+23:22:33 all done: 57 results -> /home/stadymoon/arena/runs/R1/summary.csv

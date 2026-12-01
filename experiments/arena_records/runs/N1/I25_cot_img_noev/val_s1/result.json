@@ -1,0 +1,1 @@
+{"name": "I25_cot_img_noev", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 19, "caught": 23, "timeout": 6, "decisions": 376, "invalid": 0, "mean_service": 3.88, "wall": 1624}

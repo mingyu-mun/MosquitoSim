@@ -1,0 +1,7 @@
+name,split,seed,condition,n,success,caught,timeout,decisions,invalid,mean_service,wall
+M3_mem_cot,val,1,vlm_noimg,48,29,17,2,160,1,1.08,218
+I28_mem_cot_over_m,val,1,vlm,48,28,18,2,184,0,1.4,352
+T00_a0,val,1,vlm,48,26,17,5,128,128,0.6,168
+T01_a0_noimg,val,1,vlm_noimg,48,26,17,5,128,128,0.35,94
+I27_mem_cot_img,val,1,vlm,48,25,20,3,143,47,1.33,274
+T21_cot,val,1,vlm_noimg,48,25,20,3,252,16,0.84,268

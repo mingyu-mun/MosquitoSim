@@ -1,0 +1,1 @@
+{"name": "T06_ev_rules", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 20, "caught": 15, "timeout": 13, "decisions": 388, "invalid": 0, "mean_service": 0.98, "wall": 469}

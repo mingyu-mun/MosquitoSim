@@ -1,0 +1,6 @@
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    48   48    | 0.53 (368/257)            | 0.47 (306/185)             | 0.62 (true 41, said true 44)
+reason_all    48   44    | 0.50 (326/235)            | 0.45 (178/169)             | 0.49 (true 38, said true 43)
+direct_over   48   48    | 0.53 (368/257)            | 0.48 (302/185)             | 0.55 (true 41, said true 45)
+direct_txt    48   48    | 0.51 (378/257)            | 0.48 (274/185)             | 0.49 (true 41, said true 47)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.

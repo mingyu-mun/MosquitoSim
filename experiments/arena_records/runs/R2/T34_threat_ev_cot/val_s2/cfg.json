@@ -1,0 +1,8 @@
+{
+ "instr": [
+  "threat_events"
+ ],
+ "decode": {
+  "mode": "cot"
+ }
+}

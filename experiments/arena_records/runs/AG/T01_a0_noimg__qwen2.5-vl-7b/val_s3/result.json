@@ -1,0 +1,1 @@
+{"name": "T01_a0_noimg__qwen2.5-vl-7b", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 33, "caught": 15, "timeout": 0, "decisions": 205, "invalid": 0, "mean_service": 0.53, "wall": 143}

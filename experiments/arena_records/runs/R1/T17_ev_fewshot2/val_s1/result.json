@@ -1,0 +1,1 @@
+{"name": "T17_ev_fewshot2", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 20, "caught": 13, "timeout": 15, "decisions": 467, "invalid": 0, "mean_service": 1.12, "wall": 650}

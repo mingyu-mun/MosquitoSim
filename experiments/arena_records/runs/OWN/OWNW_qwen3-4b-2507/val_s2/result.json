@@ -1,0 +1,1 @@
+{"name": "OWNW_qwen3-4b-2507", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 23, "caught": 25, "timeout": 0, "decisions": 141, "invalid": 0, "mean_service": 2.32, "wall": 366}

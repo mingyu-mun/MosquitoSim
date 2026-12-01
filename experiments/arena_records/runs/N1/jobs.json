@@ -1,0 +1,373 @@
+[
+ {
+  "name": "I21_cot_img",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I25_cot_img_noev",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I01_ev_img",
+  "cfg": {
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I02_mosq",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "select": "mosq"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I03_over",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "select": "over"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I04_over_m",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "select": "over_m"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I05_mosq_over_m",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "select": "mosq+over_m"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I07_grid672",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "grid": true
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I08_grid336",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "grid": true,
+    "grid_size": 336
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I09_captions",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "captions": true
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I13_size448",
+  "cfg": {
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm",
+  "image_size": 448,
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I17_spatial_guide",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "system": [
+    "spatial_guide"
+   ]
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "A5_chat_compact",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "episode_chat": {
+    "past_images": "compact",
+    "past_size": 168
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "A8_chat_actions_img",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "episode_chat": {
+    "past_images": "none"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "I26_en_img",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "E26_top_view",
+  "cfg": {},
+  "condition": "vlm",
+  "repo": "/home/stadymoon/arena/ed",
+  "server_args": [],
+  "params": "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1 top_view=1",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "E27_top_view_memory",
+  "cfg": {},
+  "condition": "vlm",
+  "repo": "/home/stadymoon/arena/ed",
+  "params": "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1 top_view=1",
+  "server_args": [
+   "--memory",
+   "/home/stadymoon/arena/memory_ed.json",
+   "--memory-mode",
+   "count",
+   "--memory-calm-only"
+  ],
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "E28_threat_img",
+  "cfg": {},
+  "condition": "vlm",
+  "repo": "/home/stadymoon/arena/ed",
+  "server_args": [],
+  "params": "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "E24_threat_text_nocoll",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "repo": "/home/stadymoon/arena/ed",
+  "server_args": [],
+  "params": "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ },
+ {
+  "name": "E25_text_memory",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "repo": "/home/stadymoon/arena/ed",
+  "params": "human_strict=1 alert_lethal=0 episode_seconds=90 alert_min=1.5 alert_max=2.5 fixed_layout=1 mark_mosquito=1 collision_event=0 threat_events=1",
+  "server_args": [
+   "--memory",
+   "/home/stadymoon/arena/memory_ed.json",
+   "--memory-mode",
+   "count",
+   "--memory-calm-only"
+  ],
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64"
+ }
+]

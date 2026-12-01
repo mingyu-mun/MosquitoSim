@@ -1,0 +1,14 @@
+{
+ "instr": [
+  "events"
+ ],
+ "system": [
+  "spatial_guide"
+ ],
+ "images": {
+  "select": "mosq+over_m",
+  "ring_m": true,
+  "bg": "grey",
+  "captions": true
+ }
+}

@@ -1,0 +1,1 @@
+{"name": "M3_mem_cot__agentlm-7b", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 26, "caught": 17, "timeout": 5, "decisions": 129, "invalid": 87, "mean_service": 2.31, "wall": 347}

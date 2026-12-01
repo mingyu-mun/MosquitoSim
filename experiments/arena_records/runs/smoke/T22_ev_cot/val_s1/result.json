@@ -1,0 +1,1 @@
+{"name": "T22_ev_cot", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 4, "success": 2, "caught": 0, "timeout": 2, "decisions": 10, "invalid": 4, "mean_service": 5.6, "wall": 95}

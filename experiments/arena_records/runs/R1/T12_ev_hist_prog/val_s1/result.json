@@ -1,0 +1,1 @@
+{"name": "T12_ev_hist_prog", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 22, "caught": 20, "timeout": 6, "decisions": 430, "invalid": 0, "mean_service": 1.06, "wall": 554}

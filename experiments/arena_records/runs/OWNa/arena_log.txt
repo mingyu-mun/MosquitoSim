@@ -1,0 +1,26 @@
+15:56:02 12 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+15:56:12 slot 0 gpu 0: X_qwen3vl-4b familiar s1 started
+15:56:17 slot 1 gpu 1: X_qwen3vl-4b familiar s2 started
+15:56:22 slot 2 gpu 2: X_gskill-qwen3-4b familiar s1 started
+15:59:19 done X_gskill-qwen3-4b familiar s1: 34/48 success, caught 12, timeout 2, invalid 0/180, 187 s
+15:59:31 slot 2 gpu 2: X_gskill-qwen3-4b familiar s2 started
+16:00:00 done X_qwen3vl-4b familiar s1: 24/48 success, caught 19, timeout 5, invalid 0/252, 238 s
+16:00:12 slot 0 gpu 0: X_qwen3-4b-2507 familiar s1 started
+16:00:19 done X_qwen3vl-4b familiar s2: 23/48 success, caught 17, timeout 8, invalid 0/279, 251 s
+16:00:31 slot 1 gpu 1: X_qwen3-4b-2507 familiar s2 started
+16:02:12 done X_gskill-qwen3-4b familiar s2: 24/48 success, caught 20, timeout 4, invalid 0/183, 170 s
+16:02:24 slot 2 gpu 2: X_agentlm-7b familiar s1 started
+16:02:53 done X_qwen3-4b-2507 familiar s1: 27/48 success, caught 19, timeout 2, invalid 0/185, 170 s
+16:03:05 slot 0 gpu 0: X_agentlm-7b familiar s2 started
+16:03:32 done X_qwen3-4b-2507 familiar s2: 25/48 success, caught 21, timeout 2, invalid 0/191, 191 s
+16:03:46 slot 1 gpu 1: X_cosmos-reason1-7b familiar s1 started
+16:05:47 done X_agentlm-7b familiar s1: 29/48 success, caught 14, timeout 5, invalid 3/164, 213 s
+16:06:01 slot 2 gpu 2: X_cosmos-reason1-7b familiar s2 started
+16:06:47 done X_agentlm-7b familiar s2: 21/48 success, caught 21, timeout 6, invalid 1/190, 232 s
+16:07:01 slot 0 gpu 0: X_qwen2.5-vl-7b familiar s1 started
+16:07:21 done X_cosmos-reason1-7b familiar s1: 28/48 success, caught 15, timeout 5, invalid 0/182, 227 s
+16:07:36 slot 1 gpu 1: X_qwen2.5-vl-7b familiar s2 started
+16:08:50 done X_cosmos-reason1-7b familiar s2: 29/48 success, caught 15, timeout 4, invalid 0/175, 181 s
+16:09:52 done X_qwen2.5-vl-7b familiar s1: 35/48 success, caught 11, timeout 2, invalid 0/216, 183 s
+16:10:24 done X_qwen2.5-vl-7b familiar s2: 25/48 success, caught 20, timeout 3, invalid 0/224, 180 s
+16:10:26 all done: 12 results -> /home/stadymoon/arena/runs/OWNa/summary.csv

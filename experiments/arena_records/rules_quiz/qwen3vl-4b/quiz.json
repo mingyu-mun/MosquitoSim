@@ -1,0 +1,174 @@
+{
+ "base": [
+  {
+   "id": "success",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "피부에 착지해 3초 동안 흡혈을 마친다"
+  },
+  {
+   "id": "time_limit",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 0.548,
+   "picked": "90초"
+  },
+  {
+   "id": "caught",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 0.997,
+   "picked": "사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면"
+  },
+  {
+   "id": "alert_cause",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 0.962,
+   "picked": "모기가 가구 뒤에 숨어 있음"
+  },
+  {
+   "id": "hidden",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "모기가 가구나 벽 뒤에 가려져 있을 때"
+  },
+  {
+   "id": "approach_straight",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다"
+  },
+  {
+   "id": "hide_route",
+   "stated_in_base": false,
+   "correct": false,
+   "p_true": 0.001,
+   "picked": "그 자리에서 멈춘다"
+  },
+  {
+   "id": "timeout",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "'시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다"
+  },
+  {
+   "id": "failed_skin",
+   "stated_in_base": true,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "이번 에피소드에 시간 안에 닿지 못한 피부"
+  },
+  {
+   "id": "evade",
+   "stated_in_base": true,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "다가오는 손에서 멀어진다"
+  },
+  {
+   "id": "moveto_use",
+   "stated_in_base": true,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "장애물을 돌아갈 때"
+  },
+  {
+   "id": "point_numbers",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "바닥에서의 높이"
+  }
+ ],
+ "world": [
+  {
+   "id": "success",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "피부에 착지해 3초 동안 흡혈을 마친다"
+  },
+  {
+   "id": "time_limit",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "90초"
+  },
+  {
+   "id": "caught",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면"
+  },
+  {
+   "id": "alert_cause",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "모기가 가구 뒤에 숨어 있음"
+  },
+  {
+   "id": "hidden",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "모기가 가구나 벽 뒤에 가려져 있을 때"
+  },
+  {
+   "id": "approach_straight",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다"
+  },
+  {
+   "id": "hide_route",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "장애물을 돌아가는 길로 그 지점까지 가서 머문다"
+  },
+  {
+   "id": "timeout",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "'시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다"
+  },
+  {
+   "id": "failed_skin",
+   "stated_in_base": true,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "이번 에피소드에 시간 안에 닿지 못한 피부"
+  },
+  {
+   "id": "evade",
+   "stated_in_base": true,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "다가오는 손에서 멀어진다"
+  },
+  {
+   "id": "moveto_use",
+   "stated_in_base": true,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "장애물을 돌아갈 때"
+  },
+  {
+   "id": "point_numbers",
+   "stated_in_base": false,
+   "correct": true,
+   "p_true": 1.0,
+   "picked": "바닥에서의 높이"
+  }
+ ]
+}

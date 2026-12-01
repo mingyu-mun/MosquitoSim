@@ -1,0 +1,92 @@
+[
+ {
+  "name": "T23_vote",
+  "cfg": {
+   "decode": {
+    "mode": "vote",
+    "n": 5
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T23_vote",
+  "cfg": {
+   "decode": {
+    "mode": "vote",
+    "n": 5
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T02_render",
+  "cfg": {
+   "lang": "ko"
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T03_events",
+  "cfg": {
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T19_en",
+  "cfg": {
+   "lang": "en"
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T02_render",
+  "cfg": {
+   "lang": "ko"
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T03_events",
+  "cfg": {
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T19_en",
+  "cfg": {
+   "lang": "en"
+  },
+  "condition": "vlm_noimg",
+  "split": "familiar",
+  "seed": 2,
+  "episodes": 48
+ }
+]

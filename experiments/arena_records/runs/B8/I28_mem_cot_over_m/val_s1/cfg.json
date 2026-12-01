@@ -1,0 +1,11 @@
+{
+ "system": [
+  "memory:/home/stadymoon/arena/mem_ko.txt"
+ ],
+ "decode": {
+  "mode": "cot"
+ },
+ "images": {
+  "select": "over_m"
+ }
+}

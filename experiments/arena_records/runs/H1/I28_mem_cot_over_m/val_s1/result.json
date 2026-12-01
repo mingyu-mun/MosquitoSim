@@ -1,0 +1,1 @@
+{"name": "I28_mem_cot_over_m", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 28, "caught": 18, "timeout": 2, "decisions": 184, "invalid": 0, "mean_service": 1.4, "wall": 352}

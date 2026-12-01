@@ -1,0 +1,1 @@
+{"name": "A5_chat_compact", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 16, "caught": 20, "timeout": 12, "decisions": 540, "invalid": 0, "mean_service": 1.68, "wall": 1109}

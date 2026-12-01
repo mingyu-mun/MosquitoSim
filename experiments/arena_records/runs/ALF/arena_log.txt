@@ -1,0 +1,18 @@
+18:55:59 36 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+18:56:09 slot 0 gpu 0: ALF_qwen3vl-4b val s1 started
+18:56:14 slot 1 gpu 1: ALF_qwen3vl-4b val s2 started
+18:56:19 slot 2 gpu 2: ALF_qwen3vl-4b val s3 started
+20:00:04 done ALF_qwen3vl-4b val s3: 35/48 success, caught 13, timeout 0, invalid 6/264, 3836 s
+20:00:17 slot 2 gpu 2: ALFM_qwen3vl-4b val s1 started
+20:06:41 done ALF_qwen3vl-4b val s2: 29/48 success, caught 18, timeout 1, invalid 6/300, 4238 s
+20:06:53 slot 1 gpu 1: ALFM_qwen3vl-4b val s2 started
+20:14:55 done ALF_qwen3vl-4b val s1: 25/48 success, caught 19, timeout 4, invalid 12/339, 4736 s
+20:15:07 slot 0 gpu 0: ALFM_qwen3vl-4b val s3 started
+20:33:46 36 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+20:34:01 slot 1 gpu 1: ALF_gskill-qwen3-4b val s1 started
+20:34:02 slot 0 gpu 0: ALF_gskill-qwen3-4b val s2 started
+20:34:06 slot 2 gpu 2: ALF_gskill-qwen3-4b val s3 started
+21:43:20 done ALF_gskill-qwen3-4b val s2: 23/48 success, caught 23, timeout 2, invalid 0/264, 4168 s
+21:43:32 slot 0 gpu 0: ALF_qwen3-4b-2507 val s1 started
+21:49:49 done ALF_gskill-qwen3-4b val s3: 21/48 success, caught 26, timeout 1, invalid 0/287, 4553 s
+21:49:59 slot 2 gpu 2: ALF_qwen3-4b-2507 val s2 started

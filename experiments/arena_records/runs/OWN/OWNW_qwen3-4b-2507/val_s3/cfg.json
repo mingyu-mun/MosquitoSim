@@ -1,0 +1,9 @@
+{
+ "system": [
+  "memory:/home/stadymoon/arena/own_mem/written_qwen3-4b-2507.txt"
+ ],
+ "decode": {
+  "mode": "cot"
+ },
+ "lenient": true
+}

@@ -1,0 +1,1 @@
+{"name": "T15_ev_lean", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 27, "caught": 19, "timeout": 2, "decisions": 231, "invalid": 0, "mean_service": 0.79, "wall": 233}

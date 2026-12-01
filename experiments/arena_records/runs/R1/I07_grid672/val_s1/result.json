@@ -1,0 +1,1 @@
+{"name": "I07_grid672", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 25, "caught": 15, "timeout": 8, "decisions": 375, "invalid": 0, "mean_service": 1.3, "wall": 713}

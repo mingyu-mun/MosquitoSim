@@ -1,0 +1,9 @@
+{
+ "instr": [
+  "events"
+ ],
+ "decode": {
+  "mode": "vote",
+  "n": 5
+ }
+}

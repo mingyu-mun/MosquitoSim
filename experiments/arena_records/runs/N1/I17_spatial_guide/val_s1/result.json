@@ -1,0 +1,1 @@
+{"name": "I17_spatial_guide", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 21, "caught": 23, "timeout": 4, "decisions": 389, "invalid": 0, "mean_service": 1.34, "wall": 752}

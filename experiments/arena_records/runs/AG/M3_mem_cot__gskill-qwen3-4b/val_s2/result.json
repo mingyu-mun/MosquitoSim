@@ -1,0 +1,1 @@
+{"name": "M3_mem_cot__gskill-qwen3-4b", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 28, "caught": 20, "timeout": 0, "decisions": 163, "invalid": 0, "mean_service": 4.9, "wall": 844}

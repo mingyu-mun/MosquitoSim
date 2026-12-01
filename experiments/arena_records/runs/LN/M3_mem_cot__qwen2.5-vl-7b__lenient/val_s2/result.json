@@ -1,0 +1,1 @@
+{"name": "M3_mem_cot__qwen2.5-vl-7b__lenient", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 22, "caught": 25, "timeout": 1, "decisions": 172, "invalid": 0, "mean_service": 3.47, "wall": 647}

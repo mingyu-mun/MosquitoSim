@@ -1,0 +1,1 @@
+{"name": "W1e_world_mem_cot_en__qwen3vl-4b__lenient", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 32, "caught": 4, "timeout": 12, "decisions": 344, "invalid": 0, "mean_service": 2.52, "wall": 951}

@@ -1,0 +1,13 @@
+name,split,seed,condition,n,success,caught,timeout,decisions,invalid,mean_service,wall
+X_qwen2.5-vl-7b,familiar,1,vlm_noimg,48,35,11,2,216,0,0.57,183
+X_gskill-qwen3-4b,familiar,1,vlm_noimg,48,34,12,2,180,0,0.69,187
+X_agentlm-7b,familiar,1,vlm_noimg,48,29,14,5,164,3,0.86,213
+X_cosmos-reason1-7b,familiar,2,vlm_noimg,48,29,15,4,175,0,0.71,181
+X_cosmos-reason1-7b,familiar,1,vlm_noimg,48,28,15,5,182,0,0.85,227
+X_qwen3-4b-2507,familiar,1,vlm_noimg,48,27,19,2,185,0,0.67,170
+X_qwen2.5-vl-7b,familiar,2,vlm_noimg,48,25,20,3,224,0,0.57,180
+X_qwen3-4b-2507,familiar,2,vlm_noimg,48,25,21,2,191,0,0.7,191
+X_gskill-qwen3-4b,familiar,2,vlm_noimg,48,24,20,4,183,0,0.68,170
+X_qwen3vl-4b,familiar,1,vlm_noimg,48,24,19,5,252,0,0.66,238
+X_qwen3vl-4b,familiar,2,vlm_noimg,48,23,17,8,279,0,0.66,251
+X_agentlm-7b,familiar,2,vlm_noimg,48,21,21,6,190,1,0.86,232

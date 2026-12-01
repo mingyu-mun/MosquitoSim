@@ -1,0 +1,12 @@
+21:21:25 5 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+21:21:35 slot 0 gpu 0: T22_ev_cot val s1 started
+21:21:40 slot 1 gpu 1: I08_grid336 val s1 started
+21:21:45 slot 2 gpu 2: I23_combo val s1 started
+21:23:00 done T22_ev_cot val s1: 2/4 success, caught 0, timeout 2, invalid 4/10, 95 s
+21:23:02 done I08_grid336 val s1: 2/4 success, caught 0, timeout 2, invalid 0/32, 92 s
+21:23:05 done I23_combo val s1: 2/4 success, caught 1, timeout 1, invalid 0/28, 91 s
+21:23:12 slot 0 gpu 0: T02_render val s1 started
+21:23:15 slot 1 gpu 1: T09_prog_hint val s1 started
+21:23:28 done T02_render val s1: 2/4 success, caught 2, timeout 0, invalid 0/13, 26 s
+21:23:28 done T09_prog_hint val s1: 2/4 success, caught 2, timeout 0, invalid 0/10, 24 s
+21:23:31 all done: 5 results -> /home/stadymoon/arena/runs/smoke/summary.csv

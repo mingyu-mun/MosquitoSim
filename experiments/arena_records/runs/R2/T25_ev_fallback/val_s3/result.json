@@ -1,0 +1,1 @@
+{"name": "T25_ev_fallback", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 27, "caught": 17, "timeout": 4, "decisions": 239, "invalid": 0, "mean_service": 0.74, "wall": 243}

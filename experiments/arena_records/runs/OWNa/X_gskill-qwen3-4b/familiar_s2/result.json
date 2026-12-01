@@ -1,0 +1,1 @@
+{"name": "X_gskill-qwen3-4b", "split": "familiar", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 24, "caught": 20, "timeout": 4, "decisions": 183, "invalid": 0, "mean_service": 0.68, "wall": 170}

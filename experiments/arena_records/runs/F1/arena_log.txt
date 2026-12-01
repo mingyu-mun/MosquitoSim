@@ -1,0 +1,7 @@
+09:49:07 45 jobs, slots [0, 1, 2, 0, 1, 2], code /home/stadymoon/arena/repo
+09:49:17 slot 0 gpu 0: T21_cot val s4 started
+09:49:22 slot 1 gpu 1: M3_mem_cot val s4 started
+09:49:27 slot 2 gpu 2: T21_cot val s5 started
+09:49:32 slot 3 gpu 0: M3_mem_cot val s5 started
+09:49:37 slot 4 gpu 1: T21_cot new_room s1 started
+09:49:42 slot 5 gpu 2: M3_mem_cot new_room s1 started

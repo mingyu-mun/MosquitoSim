@@ -1,0 +1,1 @@
+{"name": "M3_mem_cot", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 36, "caught": 12, "timeout": 0, "decisions": 149, "invalid": 0, "mean_service": 6.23, "wall": 965}

@@ -1,0 +1,1 @@
+{"name": "T00_a0__cosmos-reason1-7b", "split": "val", "seed": 3, "condition": "vlm", "n": 48, "success": 26, "caught": 21, "timeout": 1, "decisions": 167, "invalid": 0, "mean_service": 1.28, "wall": 303}

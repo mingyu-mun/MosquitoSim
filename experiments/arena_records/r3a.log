@@ -1,0 +1,18 @@
+01:44:46 8 jobs, slots [0, 1, 2, 0, 1, 2], code /home/stadymoon/arena/repo
+01:44:56 slot 0 gpu 0: T23_vote familiar s1 started
+01:45:01 slot 1 gpu 1: T23_vote familiar s2 started
+01:45:06 slot 2 gpu 2: T02_render familiar s1 started
+01:45:11 slot 3 gpu 0: T03_events familiar s1 started
+01:45:16 slot 4 gpu 1: T19_en familiar s1 started
+01:45:23 slot 5 gpu 2: T02_render familiar s2 started
+01:51:02 done T19_en familiar s1: 29/48 success, caught 14, timeout 5, invalid 0/222, 356 s
+01:51:16 slot 4 gpu 1: T03_events familiar s2 started
+01:51:35 done T02_render familiar s1: 24/48 success, caught 19, timeout 5, invalid 0/268, 399 s
+01:51:52 slot 2 gpu 2: T19_en familiar s2 started
+01:52:10 done T02_render familiar s2: 23/48 success, caught 17, timeout 8, invalid 0/279, 419 s
+01:53:12 done T03_events familiar s1: 27/48 success, caught 13, timeout 8, invalid 0/333, 491 s
+01:55:45 done T19_en familiar s2: 21/48 success, caught 25, timeout 2, invalid 0/232, 248 s
+01:56:03 done T23_vote familiar s1: 26/48 success, caught 17, timeout 5, invalid 0/268, 677 s
+01:56:48 done T23_vote familiar s2: 21/48 success, caught 19, timeout 8, invalid 0/274, 717 s
+01:57:30 done T03_events familiar s2: 22/48 success, caught 14, timeout 12, invalid 0/342, 385 s
+01:57:32 all done: 8 results -> /home/stadymoon/arena/runs/R3a/summary.csv

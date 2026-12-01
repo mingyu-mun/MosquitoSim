@@ -1,0 +1,1 @@
+{"name": "A8_chat_actions_img", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 21, "caught": 25, "timeout": 2, "decisions": 142, "invalid": 94, "mean_service": 0.53, "wall": 257}

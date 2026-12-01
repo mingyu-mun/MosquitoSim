@@ -1,0 +1,442 @@
+[
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 4,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 5,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "R_fixed",
+  "cfg": {},
+  "condition": "fixed",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_nearest",
+  "cfg": {},
+  "condition": "nearest",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_masked",
+  "cfg": {},
+  "condition": "rule_masked",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "R_rule_oracle",
+  "cfg": {},
+  "condition": "rule_oracle",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "T20_en_ev",
+  "cfg": {
+   "lang": "en",
+   "instr": [
+    "events"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "new_room",
+  "seed": 3,
+  "episodes": 48
+ }
+]

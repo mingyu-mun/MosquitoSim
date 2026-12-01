@@ -1,0 +1,8 @@
+18:52:21 3 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+18:52:31 slot 0 gpu 0: ALF_qwen3vl-4b val s1 started
+18:52:36 slot 1 gpu 1: ALF_gskill-qwen3-4b val s1 started
+18:52:41 slot 2 gpu 2: ALF_agentlm-7b val s1 started
+18:53:04 done ALF_agentlm-7b val s1: 1/3 success, caught 2, timeout 0, invalid 0/8, 33 s
+18:55:32 done ALF_qwen3vl-4b val s1: 2/3 success, caught 1, timeout 0, invalid 0/12, 190 s
+18:55:41 done ALF_gskill-qwen3-4b val s1: 1/3 success, caught 2, timeout 0, invalid 0/11, 195 s
+18:55:43 all done: 3 results -> /home/stadymoon/arena/runs/ALFsmoke/summary.csv

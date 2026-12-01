@@ -1,0 +1,10 @@
+17:45:20 36 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+17:45:31 slot 0 gpu 0: ALF_qwen3vl-4b val s1 started
+17:45:36 slot 1 gpu 1: ALF_qwen3vl-4b val s2 started
+17:45:41 slot 2 gpu 2: ALF_qwen3vl-4b val s3 started
+18:29:29 done ALF_qwen3vl-4b val s2: 21/48 success, caught 15, timeout 12, invalid 57/179, 2644 s
+18:29:42 slot 1 gpu 1: ALFM_qwen3vl-4b val s1 started
+18:30:55 done ALF_qwen3vl-4b val s3: 30/48 success, caught 12, timeout 6, invalid 46/188, 2725 s
+18:31:08 slot 2 gpu 2: ALFM_qwen3vl-4b val s2 started
+18:34:53 done ALF_qwen3vl-4b val s1: 21/48 success, caught 14, timeout 13, invalid 62/218, 2972 s
+18:35:05 slot 0 gpu 0: ALFM_qwen3vl-4b val s3 started

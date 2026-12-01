@@ -1,0 +1,1 @@
+{"name": "I09_captions", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 19, "caught": 20, "timeout": 9, "decisions": 362, "invalid": 0, "mean_service": 1.29, "wall": 668}

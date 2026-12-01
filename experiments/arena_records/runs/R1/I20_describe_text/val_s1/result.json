@@ -1,0 +1,1 @@
+{"name": "I20_describe_text", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 19, "caught": 16, "timeout": 13, "decisions": 385, "invalid": 0, "mean_service": 5.94, "wall": 2502}

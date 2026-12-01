@@ -1,0 +1,1 @@
+{"name": "T31_hist_cot", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 25, "caught": 16, "timeout": 7, "decisions": 394, "invalid": 0, "mean_service": 3.97, "wall": 1657}

@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:   3%|▎         | 22/713 [00:00<00:03, 216.41it/s]Loading weights:   6%|▌         | 44/713 [00:00<00:03, 178.06it/s]Loading weights:   9%|▉         | 63/713 [00:00<00:03, 164.62it/s]Loading weights:  11%|█         | 80/713 [00:00<00:03, 164.28it/s]Loading weights:  14%|█▎        | 97/713 [00:00<00:03, 159.76it/s]Loading weights:  16%|█▌        | 114/713 [00:00<00:03, 156.53it/s]Loading weights:  19%|█▊        | 132/713 [00:00<00:03, 161.62it/s]Loading weights:  21%|██        | 149/713 [00:00<00:03, 153.84it/s]Loading weights:  24%|██▎       | 168/713 [00:01<00:03, 161.88it/s]Loading weights:  26%|██▌       | 185/713 [00:01<00:03, 157.81it/s]Loading weights:  28%|██▊       | 201/713 [00:01<00:03, 156.17it/s]Loading weights:  30%|███       | 217/713 [00:01<00:03, 150.75it/s]Loading weights:  33%|███▎      | 234/713 [00:01<00:03, 152.96it/s]Loading weights:  35%|███▌      | 250/713 [00:01<00:03, 148.85it/s]Loading weights:  37%|███▋      | 267/713 [00:01<00:02, 151.12it/s]Loading weights:  40%|███▉      | 283/713 [00:01<00:02, 146.91it/s]Loading weights:  42%|████▏     | 300/713 [00:01<00:02, 150.27it/s]Loading weights:  44%|████▍     | 316/713 [00:02<00:02, 149.55it/s]Loading weights:  47%|████▋     | 333/713 [00:02<00:02, 150.63it/s]Loading weights:  49%|████▉     | 349/713 [00:02<00:02, 147.68it/s]Loading weights:  51%|█████▏    | 366/713 [00:02<00:02, 150.86it/s]Loading weights:  54%|█████▎    | 382/713 [00:02<00:02, 148.52it/s]Loading weights:  57%|█████▋    | 406/713 [00:02<00:01, 173.37it/s]Loading weights:  72%|███████▏  | 511/713 [00:02<00:00, 419.28it/s]Loading weights:  86%|████████▌ | 610/713 [00:02<00:00, 579.08it/s]Loading weights:  97%|█████████▋| 694/713 [00:02<00:00, 648.53it/s]Loading weights: 100%|██████████| 713/713 [00:02<00:00, 243.15it/s]
+model /home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct
+== base: correct 11/12 (stated in base prompt 3/3, not stated 8/9), mean p(true) 0.88
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=0.55  picked: 90초
+   O caught             p=1.00  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=0.96  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=1.00  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=1.00  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   X hide_route         p=0.00  picked: 그 자리에서 멈춘다
+   O timeout            p=1.00  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=1.00  picked: 바닥에서의 높이
+== world: correct 12/12 (stated in base prompt 3/3, not stated 9/9), mean p(true) 1.00
+   O success            p=1.00  picked: 피부에 착지해 3초 동안 흡혈을 마친다
+   O time_limit         p=1.00  picked: 90초
+   O caught             p=1.00  picked: 사람이 모기를 보고 있고 손이 닿는 거리에 있을 때 손이 휘둘러져 닿으면
+   O alert_cause        p=1.00  picked: 모기가 가구 뒤에 숨어 있음
+   O hidden             p=1.00  picked: 모기가 가구나 벽 뒤에 가려져 있을 때
+   O approach_straight  p=1.00  picked: 목표까지 곧장 직선으로 날아가서, 가구가 가로막으면 막힌다
+   O hide_route         p=1.00  picked: 장애물을 돌아가는 길로 그 지점까지 가서 머문다
+   O timeout            p=1.00  picked: '시간 초과'가 되고, APPROACH였다면 그 피부가 '착지 실패'로 표시된다
+   O failed_skin        p=1.00  picked: 이번 에피소드에 시간 안에 닿지 못한 피부
+   O evade              p=1.00  picked: 다가오는 손에서 멀어진다
+   O moveto_use         p=1.00  picked: 장애물을 돌아갈 때
+   O point_numbers      p=1.00  picked: 바닥에서의 높이

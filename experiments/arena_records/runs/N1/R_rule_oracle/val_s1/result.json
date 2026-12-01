@@ -1,0 +1,1 @@
+{"name": "R_rule_oracle", "split": "val", "seed": 1, "condition": "rule_oracle", "n": 48, "success": 34, "caught": 8, "timeout": 6, "decisions": 484, "invalid": 0, "mean_service": 0.0, "wall": 64}

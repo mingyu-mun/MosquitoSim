@@ -1,0 +1,10 @@
+{
+ "instr": [
+  "events"
+ ],
+ "images": {
+  "select": "mosq+over_m",
+  "when": "notcalm",
+  "ring_m": true
+ }
+}

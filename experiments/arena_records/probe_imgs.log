@@ -1,0 +1,4 @@
+old exit 0
+vlm__val__p1s1__fixed0: 25/48 success, 76s wall -> /home/stadymoon/arena/probe_states/old/eval/vlm__val__p1s1__fixed0
+new exit 0
+vlm__val__p1s1__fixed0: 25/48 success, 84s wall -> /home/stadymoon/arena/probe_states/new/eval/vlm__val__p1s1__fixed0

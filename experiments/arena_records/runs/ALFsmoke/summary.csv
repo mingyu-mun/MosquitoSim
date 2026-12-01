@@ -1,0 +1,4 @@
+name,split,seed,condition,n,success,caught,timeout,decisions,invalid,mean_service,wall
+ALF_qwen3vl-4b,val,1,vlm_noimg,3,2,1,0,12,0,14.05,190
+ALF_agentlm-7b,val,1,vlm_noimg,3,1,2,0,8,0,1.95,33
+ALF_gskill-qwen3-4b,val,1,vlm_noimg,3,1,2,0,11,0,15.87,195

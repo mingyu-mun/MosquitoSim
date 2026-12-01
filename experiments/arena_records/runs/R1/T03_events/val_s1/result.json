@@ -1,0 +1,1 @@
+{"name": "T03_events", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 27, "caught": 10, "timeout": 11, "decisions": 453, "invalid": 0, "mean_service": 0.92, "wall": 533}

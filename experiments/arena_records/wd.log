@@ -1,0 +1,8 @@
+15:33:12 72 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+15:33:22 slot 0 gpu 0: W1_world_mem_cot__qwen3vl-4b__lenient val s1 started
+15:33:27 slot 1 gpu 1: W1e_world_mem_cot_en__qwen3vl-4b__lenient val s1 started
+15:33:32 slot 2 gpu 2: W1_world_mem_cot__qwen3vl-4b__lenient val s2 started
+15:46:25 done W1_world_mem_cot__qwen3vl-4b__lenient val s2: 35/48 success, caught 9, timeout 4, invalid 1/206, 783 s
+15:46:37 slot 2 gpu 2: W1e_world_mem_cot_en__qwen3vl-4b__lenient val s2 started
+15:49:07 done W1e_world_mem_cot_en__qwen3vl-4b__lenient val s1: 32/48 success, caught 4, timeout 12, invalid 0/344, 951 s
+15:49:20 slot 1 gpu 1: W1_world_mem_cot__qwen3vl-4b__lenient val s3 started

@@ -1,0 +1,215 @@
+[
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "M5_en_mem_cot",
+  "cfg": {
+   "lang": "en",
+   "system": [
+    "memory:/home/stadymoon/arena/mem_en.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "M5_en_mem_cot",
+  "cfg": {
+   "lang": "en",
+   "system": [
+    "memory:/home/stadymoon/arena/mem_en.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "M5_en_mem_cot",
+  "cfg": {
+   "lang": "en",
+   "system": [
+    "memory:/home/stadymoon/arena/mem_en.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "M1_mem",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "M2_ev_mem",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "M4_en_mem",
+  "cfg": {
+   "lang": "en",
+   "system": [
+    "memory:/home/stadymoon/arena/mem_en.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48
+ },
+ {
+  "name": "M1_mem",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "M2_ev_mem",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "M4_en_mem",
+  "cfg": {
+   "lang": "en",
+   "system": [
+    "memory:/home/stadymoon/arena/mem_en.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48
+ },
+ {
+  "name": "M1_mem",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "M2_ev_mem",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ },
+ {
+  "name": "M4_en_mem",
+  "cfg": {
+   "lang": "en",
+   "system": [
+    "memory:/home/stadymoon/arena/mem_en.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48
+ }
+]

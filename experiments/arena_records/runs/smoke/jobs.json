@@ -1,0 +1,76 @@
+[
+ {
+  "name": "T22_ev_cot",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 4
+ },
+ {
+  "name": "I08_grid336",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "grid": true,
+    "grid_size": 336
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 4
+ },
+ {
+  "name": "I23_combo",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "system": [
+    "spatial_guide"
+   ],
+   "images": {
+    "select": "mosq+over_m",
+    "ring_m": true,
+    "bg": "grey",
+    "captions": true
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 4
+ },
+ {
+  "name": "T02_render",
+  "cfg": {
+   "lang": "ko"
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 4
+ },
+ {
+  "name": "T09_prog_hint",
+  "cfg": {
+   "instr": [
+    "progress_hint"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 4
+ }
+]

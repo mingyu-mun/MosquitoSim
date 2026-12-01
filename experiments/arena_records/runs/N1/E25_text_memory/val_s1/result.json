@@ -1,0 +1,1 @@
+{"name": "E25_text_memory", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 30, "caught": 7, "timeout": 11, "decisions": 333, "invalid": 0, "mean_service": 0.9, "wall": 382}

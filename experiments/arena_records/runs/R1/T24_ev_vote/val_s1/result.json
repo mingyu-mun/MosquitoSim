@@ -1,0 +1,1 @@
+{"name": "T24_ev_vote", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 24, "caught": 12, "timeout": 12, "decisions": 442, "invalid": 0, "mean_service": 2.65, "wall": 1294}

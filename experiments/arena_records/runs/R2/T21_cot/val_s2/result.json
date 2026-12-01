@@ -1,0 +1,1 @@
+{"name": "T21_cot", "split": "val", "seed": 2, "condition": "vlm_noimg", "n": 48, "success": 31, "caught": 15, "timeout": 2, "decisions": 241, "invalid": 0, "mean_service": 3.85, "wall": 997}

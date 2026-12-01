@@ -1,0 +1,1 @@
+{"name": "R_nearest", "split": "val", "seed": 3, "condition": "nearest", "n": 48, "success": 32, "caught": 15, "timeout": 1, "decisions": 137, "invalid": 0, "mean_service": 0.0, "wall": 37}

@@ -1,0 +1,10 @@
+{
+ "instr": [
+  "events"
+ ],
+ "images": {
+  "bg": "grey",
+  "ring_m": true,
+  "captions": true
+ }
+}

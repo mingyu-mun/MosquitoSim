@@ -1,0 +1,1 @@
+{"name": "R_fixed", "split": "val", "seed": 2, "condition": "fixed", "n": 48, "success": 27, "caught": 16, "timeout": 5, "decisions": 164, "invalid": 0, "mean_service": 0.0, "wall": 91}

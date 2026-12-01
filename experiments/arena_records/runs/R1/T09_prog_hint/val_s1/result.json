@@ -1,0 +1,1 @@
+{"name": "T09_prog_hint", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 18, "caught": 27, "timeout": 3, "decisions": 230, "invalid": 0, "mean_service": 0.98, "wall": 289}

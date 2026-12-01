@@ -1,0 +1,2 @@
+model /home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct: NVIDIA GeForce RTX 3090: allocated 8.3 GB, peak 8.4 GB
+planner server: transformers /home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct on http://127.0.0.1:9180

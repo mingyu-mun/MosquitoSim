@@ -1,0 +1,1 @@
+{"name": "I13_size448", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 19, "caught": 19, "timeout": 10, "decisions": 415, "invalid": 0, "mean_service": 1.32, "wall": 822}

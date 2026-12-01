@@ -1,0 +1,139 @@
+[
+ {
+  "name": "I27_mem_cot_img",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "I28_mem_cot_over_m",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   },
+   "images": {
+    "select": "over_m"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "I25_cot_img_noev",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "T21_cot",
+  "cfg": {
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "M3_mem_cot",
+  "cfg": {
+   "system": [
+    "memory:/home/stadymoon/arena/mem_ko.txt"
+   ],
+   "decode": {
+    "mode": "cot"
+   }
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "T00_a0",
+  "cfg": {},
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "I04_over_m",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "images": {
+    "select": "over_m"
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "A5_chat_compact",
+  "cfg": {
+   "instr": [
+    "events"
+   ],
+   "episode_chat": {
+    "past_images": "compact",
+    "past_size": 168
+   }
+  },
+  "condition": "vlm",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ },
+ {
+  "name": "T01_a0_noimg",
+  "cfg": {},
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/Qwen3-VL-8B-Instruct"
+ }
+]

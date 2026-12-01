@@ -1,0 +1,1 @@
+{"name": "I27_mem_cot_img__cosmos-reason1-7b", "split": "val", "seed": 2, "condition": "vlm", "n": 48, "success": 24, "caught": 19, "timeout": 5, "decisions": 172, "invalid": 18, "mean_service": 1.67, "wall": 416}

@@ -1,0 +1,1 @@
+{"name": "I27_mem_cot_img", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 24, "caught": 16, "timeout": 8, "decisions": 361, "invalid": 0, "mean_service": 3.79, "wall": 1560}

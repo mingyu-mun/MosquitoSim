@@ -1,0 +1,1 @@
+{"name": "M1_mem", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 14, "caught": 33, "timeout": 1, "decisions": 194, "invalid": 0, "mean_service": 1.41, "wall": 329}

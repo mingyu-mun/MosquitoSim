@@ -1,0 +1,560 @@
+[
+ {
+  "name": "ALF_qwen3vl-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen3vl-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen3vl-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_gskill-qwen3-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/gskill-qwen3-4b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_gskill-qwen3-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/gskill-qwen3-4b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_gskill-qwen3-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/gskill-qwen3-4b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen3-4b-2507",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen3-4b-2507",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen3-4b-2507",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen3-4b-2507",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen3-4b-2507",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen3-4b-2507",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_agentlm-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_agentlm-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_agentlm-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_cosmos-reason1-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_cosmos-reason1-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_cosmos-reason1-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen2.5-vl-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen2.5-vl-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALF_qwen2.5-vl-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen3vl-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen3vl-4b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen3vl-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen3vl-4b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen3vl-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen3vl-4b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_gskill-qwen3-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_gskill-qwen3-4b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/gskill-qwen3-4b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_gskill-qwen3-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_gskill-qwen3-4b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/gskill-qwen3-4b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_gskill-qwen3-4b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_gskill-qwen3-4b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/gskill-qwen3-4b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen3-4b-2507",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen3-4b-2507.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen3-4b-2507",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen3-4b-2507",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen3-4b-2507.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen3-4b-2507",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen3-4b-2507",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen3-4b-2507.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen3-4b-2507",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_agentlm-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_agentlm-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_agentlm-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_agentlm-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_agentlm-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_agentlm-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/agentlm-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_cosmos-reason1-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_cosmos-reason1-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_cosmos-reason1-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_cosmos-reason1-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_cosmos-reason1-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_cosmos-reason1-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/cosmos-reason1-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen2.5-vl-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen2.5-vl-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 1,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen2.5-vl-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen2.5-vl-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 2,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b",
+  "max_seconds": 7200
+ },
+ {
+  "name": "ALFM_qwen2.5-vl-7b",
+  "cfg": {
+   "alfworld": true,
+   "alf_history": 2,
+   "system": [
+    "memory:/home/stadymoon/arena/own_mem/written_qwen2.5-vl-7b.txt"
+   ]
+  },
+  "condition": "vlm_noimg",
+  "split": "val",
+  "seed": 3,
+  "episodes": 48,
+  "build": "/home/stadymoon/arena/build_new/Linux/MosquitoSim.x86_64",
+  "model": "/home/stadymoon/arena/models/qwen2.5-vl-7b",
+  "max_seconds": 7200
+ }
+]

@@ -1,0 +1,32 @@
+01:57:32 15 jobs, slots [0, 1, 2, 0, 1, 2], code /home/stadymoon/arena/repo
+01:57:43 slot 0 gpu 0: M3_mem_cot val s1 started
+01:57:48 slot 1 gpu 1: M5_en_mem_cot val s1 started
+01:57:53 slot 2 gpu 2: M3_mem_cot val s2 started
+01:57:58 slot 3 gpu 0: M5_en_mem_cot val s2 started
+01:58:03 slot 4 gpu 1: M3_mem_cot val s3 started
+01:58:10 slot 5 gpu 2: M5_en_mem_cot val s3 started
+02:10:39 done M5_en_mem_cot val s3: 31/48 success, caught 17, timeout 0, invalid 0/150, 762 s
+02:10:47 done M5_en_mem_cot val s2: 24/48 success, caught 24, timeout 0, invalid 0/161, 779 s
+02:10:52 slot 5 gpu 2: M1_mem val s1 started
+02:11:03 slot 3 gpu 0: M2_ev_mem val s1 started
+02:12:22 done M5_en_mem_cot val s1: 23/48 success, caught 23, timeout 2, invalid 0/183, 884 s
+02:12:38 slot 1 gpu 1: M4_en_mem val s1 started
+02:13:48 done M3_mem_cot val s2: 36/48 success, caught 12, timeout 0, invalid 0/149, 965 s
+02:14:04 slot 2 gpu 2: M1_mem val s2 started
+02:16:11 done M1_mem val s1: 14/48 success, caught 33, timeout 1, invalid 0/194, 329 s
+02:16:28 slot 5 gpu 2: M2_ev_mem val s2 started
+02:17:28 done M3_mem_cot val s3: 40/48 success, caught 8, timeout 0, invalid 1/177, 1176 s
+02:17:43 slot 4 gpu 1: M4_en_mem val s2 started
+02:17:55 done M1_mem val s2: 22/48 success, caught 26, timeout 0, invalid 0/146, 245 s
+02:18:04 done M4_en_mem val s1: 24/48 success, caught 22, timeout 2, invalid 0/195, 339 s
+02:18:10 slot 2 gpu 2: M1_mem val s3 started
+02:18:18 slot 1 gpu 1: M2_ev_mem val s3 started
+02:18:24 done M3_mem_cot val s1: 32/48 success, caught 13, timeout 3, invalid 2/191, 1251 s
+02:18:40 slot 0 gpu 0: M4_en_mem val s3 started
+02:21:40 done M2_ev_mem val s1: 21/48 success, caught 20, timeout 7, invalid 0/340, 651 s
+02:21:40 done M1_mem val s3: 23/48 success, caught 25, timeout 0, invalid 0/128, 223 s
+02:21:44 done M4_en_mem val s2: 20/48 success, caught 27, timeout 1, invalid 0/143, 253 s
+02:22:02 done M2_ev_mem val s2: 25/48 success, caught 21, timeout 2, invalid 0/201, 348 s
+02:22:08 done M4_en_mem val s3: 24/48 success, caught 24, timeout 0, invalid 0/137, 223 s
+02:23:44 done M2_ev_mem val s3: 28/48 success, caught 18, timeout 2, invalid 0/248, 338 s
+02:23:46 all done: 15 results -> /home/stadymoon/arena/runs/R3/summary.csv

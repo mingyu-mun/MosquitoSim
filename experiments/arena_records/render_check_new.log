@@ -1,0 +1,2 @@
+exit 1
+	 If you're running on a headless server without graphics support, turn off display by either passing --no-graphics option or build your Unity executable as server build.

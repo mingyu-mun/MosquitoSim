@@ -1,0 +1,1 @@
+{"name": "T32_en_hist", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 26, "caught": 19, "timeout": 3, "decisions": 205, "invalid": 0, "mean_service": 0.88, "wall": 239}

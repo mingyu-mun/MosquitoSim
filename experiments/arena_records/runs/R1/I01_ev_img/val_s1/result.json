@@ -1,0 +1,1 @@
+{"name": "I01_ev_img", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 20, "caught": 18, "timeout": 10, "decisions": 424, "invalid": 0, "mean_service": 1.39, "wall": 811}

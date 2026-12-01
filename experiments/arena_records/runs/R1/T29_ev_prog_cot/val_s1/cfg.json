@@ -1,0 +1,9 @@
+{
+ "instr": [
+  "events",
+  "progress_hint"
+ ],
+ "decode": {
+  "mode": "cot"
+ }
+}

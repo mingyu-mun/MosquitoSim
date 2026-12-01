@@ -1,0 +1,1 @@
+{"name": "E24_threat_text_nocoll", "split": "val", "seed": 1, "condition": "vlm_noimg", "n": 48, "success": 18, "caught": 11, "timeout": 19, "decisions": 598, "invalid": 0, "mean_service": 0.75, "wall": 550}

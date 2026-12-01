@@ -1,0 +1,1 @@
+{"name": "T00_a0", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 18, "caught": 27, "timeout": 3, "decisions": 212, "invalid": 0, "mean_service": 1.38, "wall": 402}

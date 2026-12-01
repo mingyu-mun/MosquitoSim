@@ -1,0 +1,14 @@
+13:05:44 6 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+13:05:56 slot 0 gpu 0: I27_mem_cot_img val s1 started
+13:06:01 slot 1 gpu 1: I28_mem_cot_over_m val s1 started
+13:06:06 slot 2 gpu 2: T21_cot val s1 started
+13:10:18 done I27_mem_cot_img val s1: 25/48 success, caught 20, timeout 3, invalid 47/143, 274 s
+13:10:22 done T21_cot val s1: 25/48 success, caught 20, timeout 3, invalid 16/252, 268 s
+13:10:32 slot 0 gpu 0: M3_mem_cot val s1 started
+13:10:36 slot 2 gpu 2: T00_a0 val s1 started
+13:11:41 done I28_mem_cot_over_m val s1: 28/48 success, caught 18, timeout 2, invalid 0/184, 352 s
+13:11:55 slot 1 gpu 1: T01_a0_noimg val s1 started
+13:13:12 done T00_a0 val s1: 26/48 success, caught 17, timeout 5, invalid 128/128, 168 s
+13:13:17 done T01_a0_noimg val s1: 26/48 success, caught 17, timeout 5, invalid 128/128, 94 s
+13:13:58 done M3_mem_cot val s1: 29/48 success, caught 17, timeout 2, invalid 1/160, 218 s
+13:14:01 all done: 6 results -> /home/stadymoon/arena/runs/H1/summary.csv

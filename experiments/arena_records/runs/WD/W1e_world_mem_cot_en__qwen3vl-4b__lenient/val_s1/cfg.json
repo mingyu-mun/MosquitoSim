@@ -1,0 +1,11 @@
+{
+ "lang": "en",
+ "system": [
+  "world",
+  "memory:/home/stadymoon/arena/mem_en.txt"
+ ],
+ "decode": {
+  "mode": "cot"
+ },
+ "lenient": true
+}

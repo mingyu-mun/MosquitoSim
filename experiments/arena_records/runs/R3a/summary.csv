@@ -1,0 +1,9 @@
+name,split,seed,condition,n,success,caught,timeout,decisions,invalid,mean_service,wall
+T19_en,familiar,1,vlm_noimg,48,29,14,5,222,0,1.19,356
+T03_events,familiar,1,vlm_noimg,48,27,13,8,333,0,1.13,491
+T23_vote,familiar,1,vlm_noimg,48,26,17,5,268,0,2.23,677
+T02_render,familiar,1,vlm_noimg,48,24,19,5,268,0,1.14,399
+T02_render,familiar,2,vlm_noimg,48,23,17,8,279,0,1.17,419
+T03_events,familiar,2,vlm_noimg,48,22,14,12,342,0,0.86,385
+T19_en,familiar,2,vlm_noimg,48,21,25,2,232,0,0.82,248
+T23_vote,familiar,2,vlm_noimg,48,21,19,8,274,0,2.34,717

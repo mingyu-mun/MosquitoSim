@@ -1,0 +1,17 @@
+name,split,seed,condition,n,success,caught,timeout,decisions,invalid,mean_service,wall
+M3_mem_cot__cosmos-reason1-7b__lenient,val,3,vlm_noimg,48,34,13,1,149,0,1.88,342
+I27_mem_cot_img__cosmos-reason1-7b__lenient,val,3,vlm,48,29,16,3,163,0,1.56,436
+I27_mem_cot_img__qwen2.5-vl-7b__lenient,val,3,vlm,48,28,19,1,155,0,1.27,298
+M3_mem_cot__qwen2.5-vl-7b__lenient,val,3,vlm_noimg,48,27,20,1,164,0,3.35,605
+M3_mem_cot__cosmos-reason1-7b__lenient,val,1,vlm_noimg,48,26,18,4,180,3,1.83,378
+M3_mem_cot__cosmos-reason1-7b__lenient,val,2,vlm_noimg,48,26,18,4,164,2,1.79,366
+I27_mem_cot_img__lenient,val,1,vlm,48,25,20,3,178,0,1.15,294
+M3_mem_cot__agentlm-7b__lenient,val,3,vlm_noimg,48,25,20,3,163,1,2.4,486
+M3_mem_cot__qwen2.5-vl-7b__lenient,val,1,vlm_noimg,48,24,22,2,191,0,3.39,700
+I27_mem_cot_img__qwen2.5-vl-7b__lenient,val,1,vlm,48,23,21,4,199,0,1.32,358
+I27_mem_cot_img__qwen2.5-vl-7b__lenient,val,2,vlm,48,23,21,4,184,0,1.37,393
+M3_mem_cot__qwen2.5-vl-7b__lenient,val,2,vlm_noimg,48,22,25,1,172,0,3.47,647
+M3_mem_cot__agentlm-7b__lenient,val,1,vlm_noimg,48,20,26,2,167,6,2.65,493
+M3_mem_cot__agentlm-7b__lenient,val,2,vlm_noimg,48,19,23,6,179,5,2.38,519
+T01_a0_noimg__lenient,val,1,vlm_noimg,48,17,21,10,256,7,0.34,175
+T00_a0__lenient,val,1,vlm,48,15,32,1,223,1,0.64,245

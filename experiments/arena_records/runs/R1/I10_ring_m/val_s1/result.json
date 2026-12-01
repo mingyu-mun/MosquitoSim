@@ -1,0 +1,1 @@
+{"name": "I10_ring_m", "split": "val", "seed": 1, "condition": "vlm", "n": 48, "success": 18, "caught": 20, "timeout": 10, "decisions": 427, "invalid": 0, "mean_service": 1.37, "wall": 830}

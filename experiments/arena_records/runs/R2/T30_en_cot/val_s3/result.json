@@ -1,0 +1,1 @@
+{"name": "T30_en_cot", "split": "val", "seed": 3, "condition": "vlm_noimg", "n": 48, "success": 27, "caught": 19, "timeout": 2, "decisions": 312, "invalid": 0, "mean_service": 3.14, "wall": 1055}

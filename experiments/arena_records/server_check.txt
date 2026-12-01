@@ -1,0 +1,88 @@
+== date / host
+2026. 11. 30. (월) 21:03:08 KST
+jay-g
+== OS
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+6.8.0-149-generic
+== CPU / RAM
+64
+               총계         사용        여분      공유    버퍼/캐시    가용
+메모리:          251           4         118           0         130         246
+== disk (home, /tmp)
+파일 시스템     크기  사용  가용 사용% 마운트위치
+/dev/nvme0n1p2  916G  557G  313G   65% /
+/dev/nvme0n1p2  916G  557G  313G   65% /
+== GPUs
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], driver_version
+0, NVIDIA GeForce RTX 3090, 24576 MiB, 2 MiB, 0 %, 565.57.01
+1, NVIDIA GeForce RTX 3090, 24576 MiB, 2 MiB, 0 %, 565.57.01
+2, NVIDIA GeForce RTX 3090, 24576 MiB, 2 MiB, 0 %, 565.57.01
+== GPU processes
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+== CUDA (nvcc)
+== python
+python3: Python 3.10.12 /usr/bin/python3
+python3.10: Python 3.10.12 /usr/bin/python3.10
+== conda
+== venv module
+ok
+== git
+git version 2.43.0
+== MosquitoSim checkouts (branch, last commit, dirty files)
+-- /home/stadymoon/MosquitoSim
+exp/vlm-prompt
+d55885c train_stage2.sh: hide the GPUs when training on cpu (mlagents device mix-up)
+63a6c5c Linux server: stage 2 training + subgoal checks (port of the desktop stage2_run), seeds in parallel
+7ca106d Linux server: render on the GPU with VirtualGL (EGL) under Xvfb, OpenGL core player
+0
+Mosquito_s1.onnx
+Mosquito_s1_200k.onnx
+Mosquito_s1_50k.onnx
+Mosquito_s2.onnx
+Mosquito_s2_200k.onnx
+Mosquito_s2_50k.onnx
+Mosquito_s3.onnx
+Mosquito_s3_200k.onnx
+Mosquito_s3_50k.onnx
+README.md
+== venvs inside checkouts: torch / transformers / mlagents
+== Qwen models (HF cache and home)
+/home/stadymoon/.cache/huggingface/hub/models--Qwen--Qwen3-VL-4B-Instruct
+/home/stadymoon/MosquitoSim/models/Qwen3-VL-4B-Instruct
+/home/stadymoon/.cache/huggingface/hub/models--Qwen--Qwen3-VL-4B-Instruct
+== Unity Linux builds (*.x86_64)
+/home/stadymoon/MosquitoSim/builds/linux/MosquitoSim.x86_64
+== internet: pip / github / huggingface
+https://pypi.org/simple/ -> 200
+https://github.com -> 200
+https://huggingface.co -> 200
+== display / rendering (only needed for image conditions)
+DISPLAY=
+/usr/bin/Xvfb
+/usr/bin/xvfb-run
+== Unity player libs
+libGL.so.1 yes
+libvulkan.so.1 yes
+libX11.so.6 yes
+libXrandr.so.2 yes
+libXcursor.so.1 yes
+== ports 5005-5100 / 8008-8010 in use
+none
+== user limits
+1024
+uid=1003(stadymoon) gid=1003(stadymoon) groups=1003(stadymoon),999(docker)
+== done
+
+== 추가 점검 (Claude, 2026-11-30 21:05 KST, 읽기 전용)
+checkout ~/MosquitoSim: origin = github.com/stadymoon/MosquitoSim, branch exp/vlm-prompt d55885c (clean, origin 과 같음)
+  - eval/deterministic 023cae4 에서 갈라짐. mingyu-mun 의 9e60498..03fefc6(플레이북·OPRO 규칙)와 미푸시 ~25 커밋(memory.py, threat_events, collision_event, 24/25 bat) 없음
+  - Linux 스크립트 scripts/linux/compare.sh(GPU당 1 실행, xvfb + VirtualGL EGL), train_stage2.sh 있음
+venvs: .venv torch 2.2.2+cu121 cuda True x3, mlagents_envs·onnxruntime 1.23.2 (transformers 없음)
+       .venv-planner torch 2.11.0+cu126 cuda True x3, transformers 5.24.1
+VirtualGL: ~/vgl/root/opt/VirtualGL/bin/vglrun
+Qwen3-VL-4B: ~/MosquitoSim/models/Qwen3-VL-4B-Instruct 8.3G (safetensors 2/2). HF 캐시 쪽은 12K(빈 껍데기)
+Linux build: ~/MosquitoSim/builds/linux (1.6G, 11-30 16:29)
+11-30 19:09 서버 측정 (val 48, 시드 p1s1): fixed 27, nearest 26, rule_masked 21, rule_oracle 34, vlm 18, vlm_noimg 22

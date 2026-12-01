@@ -1,0 +1,20 @@
+09:55:03 9 jobs, slots [0, 1, 2], code /home/stadymoon/arena/repo
+09:55:15 slot 0 gpu 0: I27_mem_cot_img val s1 started
+09:55:20 slot 1 gpu 1: I28_mem_cot_over_m val s1 started
+09:55:25 slot 2 gpu 2: I25_cot_img_noev val s1 started
+10:21:04 done I27_mem_cot_img val s1: 24/48 success, caught 16, timeout 8, invalid 0/361, 1560 s
+10:21:18 slot 0 gpu 0: T21_cot val s1 started
+10:24:29 done I28_mem_cot_over_m val s1: 25/48 success, caught 12, timeout 11, invalid 1/391, 1761 s
+10:24:43 slot 1 gpu 1: M3_mem_cot val s1 started
+10:41:29 done I25_cot_img_noev val s1: 12/48 success, caught 22, timeout 14, invalid 6/773, 2776 s
+10:41:44 slot 2 gpu 2: T00_a0 val s1 started
+10:43:55 done M3_mem_cot val s1: 31/48 success, caught 10, timeout 7, invalid 1/291, 1164 s
+10:44:10 slot 1 gpu 1: I04_over_m val s1 started
+10:54:09 done T00_a0 val s1: 21/48 success, caught 19, timeout 8, invalid 0/464, 757 s
+10:54:23 slot 2 gpu 2: A5_chat_compact val s1 started
+10:54:40 done I04_over_m val s1: 20/48 success, caught 20, timeout 8, invalid 0/424, 643 s
+10:54:55 slot 1 gpu 1: T01_a0_noimg val s1 started
+10:59:06 done T21_cot val s1: 14/48 success, caught 18, timeout 16, invalid 0/741, 2281 s
+11:00:19 done T01_a0_noimg val s1: 22/48 success, caught 25, timeout 1, invalid 0/303, 336 s
+11:12:40 done A5_chat_compact val s1: 16/48 success, caught 20, timeout 12, invalid 0/540, 1109 s
+11:12:43 all done: 9 results -> /home/stadymoon/arena/runs/B8/summary.csv

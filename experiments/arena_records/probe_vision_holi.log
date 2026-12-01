@@ -1,0 +1,242 @@
+48 states x 4 variants
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:18,  9.57it/s]Loading weights:   0%|          | 2/750 [00:00<02:51,  4.36it/s]Loading weights:   1%|▏         | 10/750 [00:00<00:30, 23.99it/s]Loading weights:   2%|▏         | 17/750 [00:00<00:20, 36.33it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:13, 55.26it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:10, 67.16it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:09, 74.91it/s]Loading weights:   8%|▊         | 61/750 [00:01<00:08, 79.20it/s]Loading weights:  10%|▉         | 72/750 [00:01<00:07, 85.02it/s]Loading weights:  11%|█         | 83/750 [00:01<00:07, 87.18it/s]Loading weights:  13%|█▎        | 94/750 [00:01<00:07, 87.46it/s]Loading weights:  14%|█▍        | 105/750 [00:01<00:07, 88.97it/s]Loading weights:  15%|█▌        | 116/750 [00:01<00:07, 89.88it/s]Loading weights:  17%|█▋        | 127/750 [00:01<00:07, 87.76it/s]Loading weights:  18%|█▊        | 138/750 [00:01<00:06, 88.13it/s]Loading weights:  20%|█▉        | 149/750 [00:02<00:06, 88.31it/s]Loading weights:  21%|██▏       | 160/750 [00:02<00:06, 88.68it/s]Loading weights:  23%|██▎       | 171/750 [00:02<00:06, 89.23it/s]Loading weights:  24%|██▍       | 182/750 [00:02<00:06, 89.90it/s]Loading weights:  26%|██▌       | 193/750 [00:02<00:06, 90.03it/s]Loading weights:  27%|██▋       | 204/750 [00:02<00:06, 88.73it/s]Loading weights:  29%|██▊       | 215/750 [00:02<00:05, 90.21it/s]Loading weights:  30%|███       | 226/750 [00:02<00:05, 90.01it/s]Loading weights:  32%|███▏      | 237/750 [00:03<00:05, 89.49it/s]Loading weights:  33%|███▎      | 248/750 [00:03<00:05, 87.81it/s]Loading weights:  35%|███▍      | 259/750 [00:03<00:05, 88.76it/s]Loading weights:  36%|███▌      | 270/750 [00:03<00:05, 90.73it/s]Loading weights:  37%|███▋      | 281/750 [00:03<00:05, 92.38it/s]Loading weights:  39%|███▉      | 292/750 [00:03<00:04, 91.87it/s]Loading weights:  40%|████      | 303/750 [00:03<00:04, 93.10it/s]Loading weights:  42%|████▏     | 314/750 [00:03<00:04, 93.00it/s]Loading weights:  43%|████▎     | 325/750 [00:04<00:04, 91.94it/s]Loading weights:  45%|████▍     | 336/750 [00:04<00:04, 94.04it/s]Loading weights:  46%|████▋     | 347/750 [00:04<00:04, 92.27it/s]Loading weights:  48%|████▊     | 358/750 [00:04<00:04, 92.19it/s]Loading weights:  49%|████▉     | 369/750 [00:04<00:04, 94.49it/s]Loading weights:  51%|█████     | 380/750 [00:04<00:03, 94.68it/s]Loading weights:  52%|█████▏    | 391/750 [00:04<00:03, 96.98it/s]Loading weights:  62%|██████▏   | 465/750 [00:04<00:01, 272.29it/s]Loading weights:  72%|███████▏  | 539/750 [00:04<00:00, 403.31it/s]Loading weights:  84%|████████▍ | 629/750 [00:05<00:00, 543.80it/s]Loading weights:  95%|█████████▌| 715/750 [00:05<00:00, 634.22it/s]Loading weights: 100%|██████████| 750/750 [00:05<00:00, 143.14it/s]
+[1/48] val/s1/r08e0000 direct_all: 3.3s ok
+[1/48] val/s1/r08e0000 reason_all: 2.0s NO JSON
+[1/48] val/s1/r08e0000 direct_over: 2.6s ok
+[1/48] val/s1/r08e0000 direct_txt: 2.5s ok
+[2/48] val/s1/r05e0000 direct_all: 2.4s ok
+[2/48] val/s1/r05e0000 reason_all: 2.1s NO JSON
+[2/48] val/s1/r05e0000 direct_over: 2.5s ok
+[2/48] val/s1/r05e0000 direct_txt: 1.8s ok
+[3/48] val/s1/r14e0000 direct_all: 2.7s ok
+[3/48] val/s1/r14e0000 reason_all: 23.4s NO JSON
+[3/48] val/s1/r14e0000 direct_over: 2.6s ok
+[3/48] val/s1/r14e0000 direct_txt: 2.5s ok
+[4/48] val/s1/r07e0000 direct_all: 2.5s ok
+[4/48] val/s1/r07e0000 reason_all: 1.9s NO JSON
+[4/48] val/s1/r07e0000 direct_over: 1.7s ok
+[4/48] val/s1/r07e0000 direct_txt: 1.9s ok
+[5/48] val/s1/r09e0000 direct_all: 2.1s ok
+[5/48] val/s1/r09e0000 reason_all: 8.8s NO JSON
+[5/48] val/s1/r09e0000 direct_over: 1.6s ok
+[5/48] val/s1/r09e0000 direct_txt: 2.4s ok
+[6/48] val/s1/r01e0000 direct_all: 1.7s ok
+[6/48] val/s1/r01e0000 reason_all: 1.1s NO JSON
+[6/48] val/s1/r01e0000 direct_over: 1.7s ok
+[6/48] val/s1/r01e0000 direct_txt: 2.1s ok
+[7/48] val/s1/r12e0000 direct_all: 2.1s ok
+[7/48] val/s1/r12e0000 reason_all: 11.8s NO JSON
+[7/48] val/s1/r12e0000 direct_over: 2.3s ok
+[7/48] val/s1/r12e0000 direct_txt: 2.5s ok
+[8/48] val/s1/r02e0000 direct_all: 2.5s ok
+[8/48] val/s1/r02e0000 reason_all: 1.8s NO JSON
+[8/48] val/s1/r02e0000 direct_over: 2.7s ok
+[8/48] val/s1/r02e0000 direct_txt: 2.5s ok
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all     8    8    | 0.50 (60/47)              | 0.47 (41/28)               | 0.50 (true 7, said true 8)
+reason_all     8    0    | 0.00 (0/0)                | 0.00 (0/0)                 | 0.00 (true 0, said true 0)
+direct_over    8    8    | 0.56 (58/47)              | 0.54 (36/28)               | 0.50 (true 7, said true 8)
+direct_txt     8    8    | 0.49 (63/47)              | 0.47 (43/28)               | 0.50 (true 7, said true 8)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
+elapsed 108s
+[9/48] val/s1/r15e0000 direct_all: 2.7s ok
+[9/48] val/s1/r15e0000 reason_all: 8.3s NO JSON
+[9/48] val/s1/r15e0000 direct_over: 1.7s ok
+[9/48] val/s1/r15e0000 direct_txt: 2.5s ok
+[10/48] val/s1/r06e0000 direct_all: 2.7s ok
+[10/48] val/s1/r06e0000 reason_all: 2.0s NO JSON
+[10/48] val/s1/r06e0000 direct_over: 2.7s ok
+[10/48] val/s1/r06e0000 direct_txt: 2.5s ok
+[11/48] val/s1/r10e0000 direct_all: 1.7s ok
+[11/48] val/s1/r10e0000 reason_all: 23.4s NO JSON
+[11/48] val/s1/r10e0000 direct_over: 2.1s ok
+[11/48] val/s1/r10e0000 direct_txt: 2.2s ok
+[12/48] val/s1/r04e0000 direct_all: 2.0s ok
+[12/48] val/s1/r04e0000 reason_all: 1.7s NO JSON
+[12/48] val/s1/r04e0000 direct_over: 2.1s ok
+[12/48] val/s1/r04e0000 direct_txt: 2.5s ok
+[13/48] val/s1/r13e0000 direct_all: 1.7s ok
+[13/48] val/s1/r13e0000 reason_all: 1.5s NO JSON
+[13/48] val/s1/r13e0000 direct_over: 1.7s ok
+[13/48] val/s1/r13e0000 direct_txt: 2.4s ok
+[14/48] val/s1/r11e0000 direct_all: 2.5s ok
+[14/48] val/s1/r11e0000 reason_all: 1.9s NO JSON
+[14/48] val/s1/r11e0000 direct_over: 2.5s ok
+[14/48] val/s1/r11e0000 direct_txt: 2.5s ok
+[15/48] val/s1/r00e0000 direct_all: 1.7s ok
+[15/48] val/s1/r00e0000 reason_all: 1.1s NO JSON
+[15/48] val/s1/r00e0000 direct_over: 1.7s ok
+[15/48] val/s1/r00e0000 direct_txt: 2.5s ok
+[16/48] val/s1/r03e0000 direct_all: 2.5s ok
+[16/48] val/s1/r03e0000 reason_all: 1.3s NO JSON
+[16/48] val/s1/r03e0000 direct_over: 1.9s ok
+[16/48] val/s1/r03e0000 direct_txt: 2.4s ok
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    16   16    | 0.52 (115/79)             | 0.51 (78/61)               | 0.50 (true 13, said true 16)
+reason_all    16    0    | 0.00 (0/0)                | 0.00 (0/0)                 | 0.00 (true 0, said true 0)
+direct_over   16   16    | 0.55 (110/79)             | 0.51 (68/61)               | 0.50 (true 13, said true 16)
+direct_txt    16   16    | 0.51 (124/79)             | 0.49 (98/61)               | 0.50 (true 13, said true 16)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
+elapsed 204s
+[17/48] val/s1/r06e0001 direct_all: 2.5s ok
+[17/48] val/s1/r06e0001 reason_all: 2.0s NO JSON
+[17/48] val/s1/r06e0001 direct_over: 1.7s ok
+[17/48] val/s1/r06e0001 direct_txt: 1.9s ok
+[18/48] val/s1/r09e0001 direct_all: 2.0s ok
+[18/48] val/s1/r09e0001 reason_all: 23.3s NO JSON
+[18/48] val/s1/r09e0001 direct_over: 2.5s ok
+[18/48] val/s1/r09e0001 direct_txt: 2.0s ok
+[19/48] val/s1/r08e0001 direct_all: 2.7s ok
+[19/48] val/s1/r08e0001 reason_all: 1.6s NO JSON
+[19/48] val/s1/r08e0001 direct_over: 2.7s ok
+[19/48] val/s1/r08e0001 direct_txt: 2.5s ok
+[20/48] val/s1/r15e0001 direct_all: 1.8s ok
+[20/48] val/s1/r15e0001 reason_all: 7.3s NO JSON
+[20/48] val/s1/r15e0001 direct_over: 1.3s ok
+[20/48] val/s1/r15e0001 direct_txt: 2.1s ok
+[21/48] val/s1/r06e0002 direct_all: 2.1s ok
+[21/48] val/s1/r06e0002 reason_all: 1.6s NO JSON
+[21/48] val/s1/r06e0002 direct_over: 2.5s ok
+[21/48] val/s1/r06e0002 direct_txt: 3.2s ok
+[22/48] val/s1/r09e0002 direct_all: 3.3s ok
+[22/48] val/s1/r09e0002 reason_all: 16.5s ok
+[22/48] val/s1/r09e0002 direct_over: 3.3s ok
+[22/48] val/s1/r09e0002 direct_txt: 3.3s ok
+[23/48] val/s1/r08e0002 direct_all: 2.6s ok
+[23/48] val/s1/r08e0002 reason_all: 1.7s NO JSON
+[23/48] val/s1/r08e0002 direct_over: 2.2s ok
+[23/48] val/s1/r08e0002 direct_txt: 3.3s ok
+[24/48] val/s1/r03e0001 direct_all: 3.2s ok
+[24/48] val/s1/r03e0001 reason_all: 2.6s NO JSON
+[24/48] val/s1/r03e0001 direct_over: 3.4s ok
+[24/48] val/s1/r03e0001 direct_txt: 3.3s ok
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    24   24    | 0.52 (172/124)            | 0.56 (117/94)              | 0.50 (true 21, said true 24)
+reason_all    24    1    | 0.50 (8/6)                | 0.62 (7/4)                 | 0.50 (true 1, said true 1)
+direct_over   24   24    | 0.57 (164/124)            | 0.51 (103/94)              | 0.50 (true 21, said true 24)
+direct_txt    24   24    | 0.51 (188/124)            | 0.50 (142/94)              | 0.50 (true 21, said true 24)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
+elapsed 321s
+[25/48] val/s1/r15e0002 direct_all: 2.2s ok
+[25/48] val/s1/r15e0002 reason_all: 30.5s NO JSON
+[25/48] val/s1/r15e0002 direct_over: 2.4s ok
+[25/48] val/s1/r15e0002 direct_txt: 2.0s ok
+[26/48] val/s1/r00e0001 direct_all: 3.4s ok
+[26/48] val/s1/r00e0001 reason_all: 15.2s NO JSON
+[26/48] val/s1/r00e0001 direct_over: 3.4s ok
+[26/48] val/s1/r00e0001 direct_txt: 2.7s ok
+[27/48] val/s1/r11e0001 direct_all: 2.4s ok
+[27/48] val/s1/r11e0001 reason_all: 14.7s NO JSON
+[27/48] val/s1/r11e0001 direct_over: 2.4s ok
+[27/48] val/s1/r11e0001 direct_txt: 3.2s ok
+[28/48] val/s1/r01e0001 direct_all: 2.6s ok
+[28/48] val/s1/r01e0001 reason_all: 1.9s NO JSON
+[28/48] val/s1/r01e0001 direct_over: 2.7s ok
+[28/48] val/s1/r01e0001 direct_txt: 1.9s ok
+[29/48] val/s1/r05e0001 direct_all: 2.9s ok
+[29/48] val/s1/r05e0001 reason_all: 11.3s NO JSON
+[29/48] val/s1/r05e0001 direct_over: 2.9s ok
+[29/48] val/s1/r05e0001 direct_txt: 3.3s ok
+[30/48] val/s1/r11e0002 direct_all: 3.4s ok
+[30/48] val/s1/r11e0002 reason_all: 2.6s NO JSON
+[30/48] val/s1/r11e0002 direct_over: 3.4s ok
+[30/48] val/s1/r11e0002 direct_txt: 3.3s ok
+[31/48] val/s1/r02e0001 direct_all: 2.9s ok
+[31/48] val/s1/r02e0001 reason_all: 30.9s NO JSON
+[31/48] val/s1/r02e0001 direct_over: 3.4s ok
+[31/48] val/s1/r02e0001 direct_txt: 3.3s ok
+[32/48] val/s1/r00e0002 direct_all: 2.0s ok
+[32/48] val/s1/r00e0002 reason_all: 14.2s ok
+[32/48] val/s1/r00e0002 direct_over: 2.0s ok
+[32/48] val/s1/r00e0002 direct_txt: 2.4s ok
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    32   32    | 0.52 (226/174)            | 0.55 (151/126)             | 0.50 (true 27, said true 32)
+reason_all    32    2    | 0.54 (13/12)              | 0.50 (8/8)                 | 0.50 (true 1, said true 2)
+direct_over   32   32    | 0.55 (222/174)            | 0.51 (138/126)             | 0.50 (true 27, said true 32)
+direct_txt    32   32    | 0.50 (244/174)            | 0.52 (183/126)             | 0.50 (true 27, said true 32)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
+elapsed 509s
+[33/48] val/s1/r03e0002 direct_all: 2.2s ok
+[33/48] val/s1/r03e0002 reason_all: 1.5s NO JSON
+[33/48] val/s1/r03e0002 direct_over: 1.8s ok
+[33/48] val/s1/r03e0002 direct_txt: 2.0s ok
+[34/48] val/s1/r12e0001 direct_all: 2.2s ok
+[34/48] val/s1/r12e0001 reason_all: 1.8s NO JSON
+[34/48] val/s1/r12e0001 direct_over: 2.2s ok
+[34/48] val/s1/r12e0001 direct_txt: 2.2s ok
+[35/48] val/s1/r04e0001 direct_all: 2.5s ok
+[35/48] val/s1/r04e0001 reason_all: 2.0s NO JSON
+[35/48] val/s1/r04e0001 direct_over: 3.4s ok
+[35/48] val/s1/r04e0001 direct_txt: 2.6s ok
+[36/48] val/s1/r02e0002 direct_all: 3.5s ok
+[36/48] val/s1/r02e0002 reason_all: 2.3s NO JSON
+[36/48] val/s1/r02e0002 direct_over: 3.1s ok
+[36/48] val/s1/r02e0002 direct_txt: 3.3s ok
+[37/48] val/s1/r07e0001 direct_all: 3.4s ok
+[37/48] val/s1/r07e0001 reason_all: 30.5s NO JSON
+[37/48] val/s1/r07e0001 direct_over: 3.2s ok
+[37/48] val/s1/r07e0001 direct_txt: 3.3s ok
+[38/48] val/s1/r05e0002 direct_all: 1.5s ok
+[38/48] val/s1/r05e0002 reason_all: 30.5s NO JSON
+[38/48] val/s1/r05e0002 direct_over: 3.2s ok
+[38/48] val/s1/r05e0002 direct_txt: 3.3s ok
+[39/48] val/s1/r01e0002 direct_all: 2.6s ok
+[39/48] val/s1/r01e0002 reason_all: 13.7s NO JSON
+[39/48] val/s1/r01e0002 direct_over: 3.4s ok
+[39/48] val/s1/r01e0002 direct_txt: 3.2s ok
+[40/48] val/s1/r04e0002 direct_all: 2.2s ok
+[40/48] val/s1/r04e0002 reason_all: 1.6s NO JSON
+[40/48] val/s1/r04e0002 direct_over: 1.8s ok
+[40/48] val/s1/r04e0002 direct_txt: 2.0s ok
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    40   40    | 0.51 (280/220)            | 0.53 (175/160)             | 0.50 (true 35, said true 40)
+reason_all    40    2    | 0.54 (13/12)              | 0.50 (8/8)                 | 0.50 (true 1, said true 2)
+direct_over   40   40    | 0.55 (277/220)            | 0.49 (176/160)             | 0.50 (true 35, said true 40)
+direct_txt    40   40    | 0.50 (305/220)            | 0.49 (218/160)             | 0.50 (true 35, said true 40)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
+elapsed 658s
+[41/48] val/s1/r07e0002 direct_all: 2.7s ok
+[41/48] val/s1/r07e0002 reason_all: 1.7s NO JSON
+[41/48] val/s1/r07e0002 direct_over: 1.8s ok
+[41/48] val/s1/r07e0002 direct_txt: 3.2s ok
+[42/48] val/s1/r12e0002 direct_all: 2.3s ok
+[42/48] val/s1/r12e0002 reason_all: 1.8s NO JSON
+[42/48] val/s1/r12e0002 direct_over: 2.3s ok
+[42/48] val/s1/r12e0002 direct_txt: 2.9s ok
+[43/48] val/s1/r14e0001 direct_all: 2.0s ok
+[43/48] val/s1/r14e0001 reason_all: 2.0s NO JSON
+[43/48] val/s1/r14e0001 direct_over: 3.2s ok
+[43/48] val/s1/r14e0001 direct_txt: 3.2s ok
+[44/48] val/s1/r14e0002 direct_all: 3.4s ok
+[44/48] val/s1/r14e0002 reason_all: 13.3s NO JSON
+[44/48] val/s1/r14e0002 direct_over: 3.3s ok
+[44/48] val/s1/r14e0002 direct_txt: 3.2s ok
+[45/48] val/s1/r10e0001 direct_all: 3.3s ok
+[45/48] val/s1/r10e0001 reason_all: 11.9s NO JSON
+[45/48] val/s1/r10e0001 direct_over: 3.3s ok
+[45/48] val/s1/r10e0001 direct_txt: 3.2s ok
+[46/48] val/s1/r13e0001 direct_all: 3.3s ok
+[46/48] val/s1/r13e0001 reason_all: 2.5s NO JSON
+[46/48] val/s1/r13e0001 direct_over: 3.3s ok
+[46/48] val/s1/r13e0001 direct_txt: 3.2s ok
+[47/48] val/s1/r13e0002 direct_all: 2.0s ok
+[47/48] val/s1/r13e0002 reason_all: 1.6s NO JSON
+[47/48] val/s1/r13e0002 direct_over: 2.1s ok
+[47/48] val/s1/r13e0002 direct_txt: 3.2s ok
+[48/48] val/s1/r10e0002 direct_all: 3.3s ok
+[48/48] val/s1/r10e0002 reason_all: 2.6s NO JSON
+[48/48] val/s1/r10e0002 direct_over: 2.8s ok
+[48/48] val/s1/r10e0002 direct_txt: 3.2s ok
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    48   48    | 0.52 (334/257)            | 0.53 (215/185)             | 0.50 (true 41, said true 48)
+reason_all    48    2    | 0.54 (13/12)              | 0.50 (8/8)                 | 0.50 (true 1, said true 2)
+direct_over   48   48    | 0.56 (333/257)            | 0.49 (214/185)             | 0.50 (true 41, said true 48)
+direct_txt    48   48    | 0.50 (368/257)            | 0.50 (273/185)             | 0.50 (true 41, said true 48)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
+elapsed 765s
+variant        n  parsed | reach bal.acc (said/true) | hidden bal.acc (said/true) | skin_direct bal.acc
+direct_all    48   48    | 0.52 (334/257)            | 0.53 (215/185)             | 0.50 (true 41, said true 48)
+reason_all    48    2    | 0.54 (13/12)              | 0.50 (8/8)                 | 0.50 (true 1, said true 2)
+direct_over   48   48    | 0.56 (333/257)            | 0.49 (214/185)             | 0.50 (true 41, said true 48)
+direct_txt    48   48    | 0.50 (368/257)            | 0.50 (273/185)             | 0.50 (true 41, said true 48)
+balanced accuracy 0.5 = guessing, 1.0 = always right. (said/true) = items the model named / items that are true.
