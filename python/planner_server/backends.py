@@ -86,8 +86,20 @@ class TransformersBackend:
     def encode(self, messages):
         msgs = self.flatten(messages)
         if self.text_only:
-            ids = self.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
-                                                     return_dict=True, return_tensors="pt")
+            if getattr(self.processor, "chat_template", None):
+                ids = self.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
+                                                         return_dict=True, return_tensors="pt")
+            else:  # older Llama-2 chat checkpoints without a template (e.g. AgentLM): the Llama-2 [INST] format
+                sys_txt = "".join(m["content"] for m in msgs if m["role"] == "system")
+                turns, first = [], True
+                for m in msgs:
+                    if m["role"] == "user":
+                        u = (f"<<SYS>>\n{sys_txt}\n<</SYS>>\n\n" if first and sys_txt else "") + m["content"]
+                        turns.append(f"[INST] {u} [/INST]")
+                        first = False
+                    elif m["role"] == "assistant":
+                        turns.append(f" {m['content']} </s><s>")
+                ids = self.processor("<s>" + "".join(turns), return_tensors="pt", add_special_tokens=False)
             return ids.to(self.net.device)
         return self.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True,
                                                   return_tensors="pt").to(self.net.device)

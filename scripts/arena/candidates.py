@@ -159,6 +159,7 @@ def main() -> int:
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--build", default="", help="another player build (e.g. the one with the room render fix)")
     ap.add_argument("--model", default="", help="model folder for every job (e.g. the 8B)")
+    ap.add_argument("--suffix", default="", help="added to every job name (several models in one output folder)")
     a = ap.parse_args()
     if a.list:
         for n, c in C.items():
@@ -178,6 +179,8 @@ def main() -> int:
                 j["build"] = a.build
             if a.model:
                 j["model"] = a.model
+            if a.suffix:
+                j["name"] = j["name"] + "__" + a.suffix
             jobs.append(j)
     # slow decoders first so they do not end up alone at the end
     slow = lambda j: j["cfg"].get("decode", {}).get("mode", "greedy") != "greedy"
