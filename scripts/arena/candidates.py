@@ -74,6 +74,17 @@ add("M2_ev_mem", {"instr": E, "system": [MK]}, T)
 add("M3_mem_cot", {"system": [MK], "decode": {"mode": "cot"}}, T)
 add("M4_en_mem", {"lang": "en", "system": [ME]}, T)
 add("M5_en_mem_cot", {"lang": "en", "system": [ME], "decode": {"mode": "cot"}}, T)
+# --- round 4 (12/01): on top of M3 (memory + reasoning), the winner of round 3
+COT = {"mode": "cot"}
+mem = lambda f: "memory:" + str(HOME / "arena" / f)
+add("M6_mem_cot_ev", {"system": [MK], "instr": E, "decode": COT}, T, "M3 + events line")
+add("M7_mem_cot_prog", {"system": [MK], "instr": ["progress_hint"], "decode": COT}, T, "M3 + progress / blocked hint (route finding)")
+add("M8_mem_cot_hist", {"system": [MK], "instr": ["history"], "decode": COT}, T, "M3 + own commands this episode")
+add("M9_mem_cot_hide", {"system": [MK, "hide_guide"], "decode": COT}, T, "M3 + how to choose a hiding spot")
+add("M10_mem6_cot", {"system": [mem("mem_ko6.txt")], "decode": COT}, T, "M3 with 6 commands per situation")
+add("M13_mem2_cot", {"system": [mem("mem2_ko.txt")], "decode": COT}, T, "memory also from T20 / T21 runs (they use MOVE_TO)")
+add("M14_mem2_cot_prog", {"system": [mem("mem2_ko.txt")], "instr": ["progress_hint"], "decode": COT}, T)
+add("M16_mem3_cot", {"system": [mem("mem3_ko.txt")], "decode": COT}, T, "memory rebuilt from M3's own familiar runs (second iteration)")
 add("T33_threat_ev", {"instr": ["threat_events"]}, T, "experiment 24 in the arena: event line only for hand / alert start")
 add("T34_threat_ev_cot", {"instr": ["threat_events"], "decode": {"mode": "cot"}}, T)
 # --- eval/deterministic experiments 24 / 25 (need a build with threat_events; the 11/30 16:29 build has none) (home PC launchers), run from ~/arena/ed with that branch's code
