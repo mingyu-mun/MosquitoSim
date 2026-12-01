@@ -520,6 +520,8 @@ class ArenaPlanner:
             text = render_instruction(view, events, past, cfg, note)
         else:  # no view (old build): Unity's text
             text = (note + "\n" + instruction) if note else instruction
+        if (cfg.get("episode_chat") or {}).get("react") and view is not None:
+            text = (f"[Observation {_f(view['sim_time'])} s]\n" if lang == "en" else f"[관찰 {_f(view['sim_time'])}초]\n") + text
         dec = dict(cfg.get("decode", {}))
         mode = dec.get("mode", "greedy")
         out_line = OUT_ONLY[lang]
@@ -574,9 +576,12 @@ class ArenaPlanner:
                         for q in (pim[0], pim[1 + int(e.get("over_m", 0))]):
                             im = Image.open(q).convert("RGB").resize((sz, sz), Image.LANCZOS)
                             uc.append({"type": "image", "image": self.images._save(im)})
+                # 12/01 react: the stored text already opens with "[관찰 t초]" (observation -> thought + action chain)
                 uc.append({"type": "text", "text": e.get("text") or ""})
                 self._history_turns.append({"role": "user", "content": uc})
                 ans = json.dumps(e["command"], ensure_ascii=False) if e.get("command") else "{}"
+                if ec.get("react") and e.get("raw"):
+                    ans = e["raw"].strip()  # its own earlier thought and action, as it wrote them
                 self._history_turns.append({"role": "assistant", "content": [{"type": "text", "text": ans}]})
             detail["history_turns"] = len(self._history_turns) // 2
         oi = 0
@@ -673,7 +678,7 @@ class ArenaPlanner:
             self.log.add(ep, {"view": view, "events": events, "command": cmd,
                               "images": list(images) if use_images and len(images) >= 5 else None,
                               "over_m": max(range(len(reds)), key=lambda i: reds[i]) if reds else 0,
-                              "text": text})
+                              "text": text, "raw": (raw_all[-1] if raw_all else final)})
         self._history_turns = []
         if raw_all and mode != "greedy":
             detail["raw"] = raw_all[:6]
