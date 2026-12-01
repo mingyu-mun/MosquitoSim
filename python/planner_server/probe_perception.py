@@ -53,7 +53,7 @@ def label_mask(a: np.ndarray) -> np.ndarray:
     r, g, b = (a[..., i].astype(int) for i in range(3))
     yellow = (r > 170) & (g > 140) & (b < 90) & (r - b > 110)
     cyan = (r < 110) & (g > 150) & (b > 170)
-    red = (r > 170) & (g < 90) & (b < 90)
+    red = (r > 225) & (g < 75) & (b < 75)  # the M label; the red shirt is darker
     m = yellow | cyan | red
     # anti-aliased edges: grow the mask by two pixels
     for _ in range(2):
