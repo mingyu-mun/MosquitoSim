@@ -85,6 +85,12 @@ add("M10_mem6_cot", {"system": [mem("mem_ko6.txt")], "decode": COT}, T, "M3 with
 add("M13_mem2_cot", {"system": [mem("mem2_ko.txt")], "decode": COT}, T, "memory also from T20 / T21 runs (they use MOVE_TO)")
 add("M14_mem2_cot_prog", {"system": [mem("mem2_ko.txt")], "instr": ["progress_hint"], "decode": COT}, T)
 add("M16_mem3_cot", {"system": [mem("mem3_ko.txt")], "decode": COT}, T, "memory rebuilt from M3's own familiar runs (second iteration)")
+# --- transfer study (12/01): an explicit world card (rules of this world, how to read the caption)
+add("W0_world", {"system": ["world"]}, T, "world card + answer format + caption, greedy")
+add("W1_world_mem_cot", {"system": ["world", MK], "decode": {"mode": "cot"}}, T, "world card + memory + reasoning")
+add("W0e_world_en", {"lang": "en", "system": ["world"]}, T, "English world card")
+add("W1e_world_mem_cot_en", {"lang": "en", "system": ["world", ME], "decode": {"mode": "cot"}}, T,
+    "English world card + memory + reasoning")
 add("T33_threat_ev", {"instr": ["threat_events"]}, T, "experiment 24 in the arena: event line only for hand / alert start")
 add("T34_threat_ev_cot", {"instr": ["threat_events"], "decode": {"mode": "cot"}}, T)
 # --- eval/deterministic experiments 24 / 25 (need a build with threat_events; the 11/30 16:29 build has none) (home PC launchers), run from ~/arena/ed with that branch's code

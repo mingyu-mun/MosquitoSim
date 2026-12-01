@@ -98,7 +98,18 @@ BLOCKS = {
                          "같은 물체를 여러 그림에서 찾아 위치를 맞춘다. M과 목표 사이에 가구가 있으면 곧장 날아가면 막힌다. "
                          "그때는 가구를 돌아가는 쪽의 P로 MOVE_TO 한 다음 APPROACH 한다.",
         "image_guide": "[그림 사용] 그림은 위험을 판단하는 데 쓰지 말고, 길이 막혔는지와 숨을 곳을 고를 때만 참고한다.",
-        "fewshot": "[예시]\n상황: 사람 평온, 손 쉬는 중, 가장 가까운 피부 S3 → {\"subgoal\": \"APPROACH\", \"target\": \"S3\"}\n"
+        "world": "[이 세계의 규칙]\n"
+                 "- 한 에피소드는 90초다. 피부에 착지한 뒤 3초 동안 머물러 흡혈을 마치면 성공이다. 90초 안에 못 하면 실패(시간 초과)다.\n"
+                 "- 사람의 손이 모기에 닿으면 잡혀서 실패다. 손은 사람이 모기를 보고 있을 때, 모기가 손 닿는 거리(약 0.9m) 안에 있으면 휘두른다.\n"
+                 "- 사람은 다음 때 모기를 알아채고 '경계 중'이 된다: 모기가 머리 0.5m 안에서 윙윙거릴 때, 평온한 사람의 얼굴 앞 2m 안에서 눈에 띌 때, "
+                 "흡혈 중에 물린 것을 느낄 때(1초마다 일정 확률). 경계는 1.5~2.5초 이어지고, 그동안 사람은 멈춰 서서 고개를 좌우로 돌리며 둘러본다. "
+                 "시야(머리 방향 ±60°) 안에 가려지지 않은 모기가 있으면 계속 지켜보고 경계가 다시 시작되며, 손이 닿으면 휘두른다. 가구나 벽 뒤에 가려져 있으면 보지 못한다.\n"
+                 "- 지시는 하위 비행 정책이 수행한다. APPROACH와 MOVE_TO는 목표까지 곧장 직선으로 날아가므로, 가는 길에 가구나 벽이 있으면 막힌다. "
+                 "HIDE는 장애물을 돌아가는 길로 그 지점까지 가서 머문다. EVADE는 손에서 멀어진다.\n"
+                 "- 지시마다 8초 제한이 있다. 8초 안에 끝나지 않으면 '시간 초과' 사건이 생기고, APPROACH였다면 그 피부는 '착지 실패'로 표시된다.\n"
+                 "- 너는 다음 사건이 생길 때만 호출된다: 에피소드 시작, 경계 시작·끝, 손이 움직이기 시작함, 지시 완료, 지시 시간 초과, 숨은 곳에서 경계가 오래 이어짐.\n"
+                 "[상황 설명 읽는 법] 피부와 후보 지점의 거리는 모기로부터의 직선거리다. 후보 지점은 '모기로부터 / 사람 머리로부터 / 바닥에서의 높이' 순서다.",
+        "fewshot": "[예시]\n상황: 사람 평온, 손 쉬는 중, 가장 가까운 피부 S3 →{\"subgoal\": \"APPROACH\", \"target\": \"S3\"}\n"
                    "상황: 사람 경계 중, 손 쉬는 중 → 사람 머리로부터 멀고 낮은 지점: {\"subgoal\": \"HIDE\", \"target\": \"P4\"}\n"
                    "상황: 손 움직이는 중 0.6m → {\"subgoal\": \"EVADE\"}\n"
                    "상황: 숨은 뒤 경계가 끝나 평온 → {\"subgoal\": \"APPROACH\", \"target\": \"S2\"}",
@@ -117,7 +128,19 @@ BLOCKS = {
                          "cyan S labels are skins, yellow P labels are points. Match the same objects across images. If furniture lies between M "
                          "and the target, a straight flight gets blocked: MOVE_TO a P on the way around it, then APPROACH.",
         "image_guide": "[Using images] Do not judge danger from the images; use them only to see whether a path is blocked and where to hide.",
-        "fewshot": "[Examples]\nHuman calm, hand resting, nearest skin S3 -> {\"subgoal\": \"APPROACH\", \"target\": \"S3\"}\n"
+        "world": "[Rules of this world]\n"
+                 "- An episode lasts 90 s. Landing on a skin and staying 3 s to finish feeding is success. Not feeding within 90 s is a failure (timeout).\n"
+                 "- If the human's hand touches the mosquito it is caught (failure). The hand swings when the human is looking at the mosquito and it is within reach (about 0.9 m).\n"
+                 "- The human becomes 'alert' when the mosquito buzzes within 0.5 m of the head, when a calm human sees it in front of the face within 2 m, "
+                 "or when the human feels a bite while it feeds (a chance every second). An alert lasts 1.5-2.5 s; the human stands still and sweeps the head left and right. "
+                 "A mosquito in the field of view (+-60 deg of the head direction) with nothing in between is watched, the alert restarts, and the hand swings if it can reach. "
+                 "Behind furniture or a wall the mosquito is not seen.\n"
+                 "- A low-level flight policy carries out commands. APPROACH and MOVE_TO fly in a straight line to the target, so furniture or walls on the way block them. "
+                 "HIDE takes a path around obstacles to the point and stays there. EVADE moves away from the hand.\n"
+                 "- Every command has an 8 s limit. If it is not done in 8 s a 'timed out' event follows, and a skin that APPROACH could not reach is marked 'failed'.\n"
+                 "- You are called only on events: episode start, alert start / end, the hand starts moving, command completed, command timed out, a long alert while hiding.\n"
+                 "[Reading the situation] Distances of skins and points are straight-line distances from the mosquito. Points list: from the mosquito / from the human's head / height above the floor.",
+        "fewshot": "[Examples]\nHuman calm, hand resting, nearest skin S3 ->{\"subgoal\": \"APPROACH\", \"target\": \"S3\"}\n"
                    "Human alert, hand resting -> a point far from the head and low: {\"subgoal\": \"HIDE\", \"target\": \"P4\"}\n"
                    "Hand moving 0.6 m away -> {\"subgoal\": \"EVADE\"}\n"
                    "Alert ended after hiding, human calm -> {\"subgoal\": \"APPROACH\", \"target\": \"S2\"}",
