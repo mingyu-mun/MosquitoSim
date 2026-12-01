@@ -133,6 +133,9 @@ add("A8_chat_actions_img", {"instr": E, "episode_chat": {"past_images": "none"}}
     "current 5 images + past steps as chat turns with actions (and their text situation), no past images")
 add("A7_chat_text", {"instr": E, "episode_chat": {"past_images": "none"}}, T, "{s, a}_0..t as a multi-turn chat, no images")
 # --- for the fixed build (render fix): images with reasoning, and eval/deterministic's own image inputs
+add("I27_mem_cot_img", {"system": [MK], "decode": {"mode": "cot"}}, V, "M3 (memory + reasoning) with the five images")
+add("I28_mem_cot_over_m", {"system": [MK], "decode": {"mode": "cot"}, "images": {"select": "over_m"}}, V,
+    "M3 with the one overview where M is most visible")
 add("I25_cot_img_noev", {"decode": {"mode": "cot"}}, V, "T21 (reasoning) with the five images")
 add("I26_en_img", {"lang": "en", "instr": E}, V, "English + events + five images")
 EDP_TOP = EDP + " top_view=1"
@@ -155,6 +158,7 @@ def main() -> int:
     ap.add_argument("--episodes", type=int, default=48)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--build", default="", help="another player build (e.g. the one with the room render fix)")
+    ap.add_argument("--model", default="", help="model folder for every job (e.g. the 8B)")
     a = ap.parse_args()
     if a.list:
         for n, c in C.items():
@@ -172,6 +176,8 @@ def main() -> int:
             j.update(split=a.split, seed=int(s), episodes=a.episodes)
             if a.build:
                 j["build"] = a.build
+            if a.model:
+                j["model"] = a.model
             jobs.append(j)
     # slow decoders first so they do not end up alone at the end
     slow = lambda j: j["cfg"].get("decode", {}).get("mode", "greedy") != "greedy"
