@@ -502,7 +502,7 @@ class ArenaPlanner:
         view, events, ep = m["view"], m["events"], m["episode"]
         past = self.log.past(ep) if ep else []
         if cfg.get("alfworld") and view is not None and self.b is not None:
-            return self._alfworld(view, events, ep, past, cfg)
+            return self._alfworld(view, events, ep, past, cfg, images if use_images else None)
 
         # which images, if any
         iopt = dict(cfg.get("images", {}))
@@ -759,7 +759,7 @@ class ArenaPlanner:
                 return {"subgoal": sg, "target": mm.group(1).upper()}
         return None
 
-    def _alfworld(self, view, events, ep, past, cfg):
+    def _alfworld(self, view, events, ep, past, cfg, images=None):
         obs = self._alf_obs(view, events)
         acts = self._alf_actions(view)
         hl = int(cfg.get("alf_history", 2))
@@ -779,7 +779,17 @@ class ArenaPlanner:
                                               current_step=len(past) + 1, **fmt)
         else:
             prompt = self.ALF_TEMPLATE_NO_HIS.format(**fmt)
-        msgs = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
+        content = []
+        idet = {}
+        if images and cfg.get("alf_images"):  # 12/01 ALF+img: the same camera images as the I series, before the prompt
+            items, idet = self.images.prepare(images, dict(cfg.get("images", {})))
+            if items:
+                content.append({"type": "text", "text": "Camera images of the current situation (labels S# = skin targets, "
+                                                        "P# = points, as in the observation):"})
+                for k, q in items:
+                    cap = CAPTION["en"]["over"].format(i=k[-1]) if k.startswith("over") else CAPTION["en"].get(k, "Image")
+                    content += [{"type": "text", "text": cap}, {"type": "image", "image": q}]
+        msgs = [{"role": "user", "content": content + [{"type": "text", "text": prompt}]}]
         torch = self.b.torch
         inputs = self.b.encode(msgs)
         with torch.inference_mode():
@@ -819,7 +829,7 @@ class ArenaPlanner:
         if ep:
             self.log.add(ep, {"view": view, "events": events, "command": cmd, "images": None, "over_m": 0,
                               "text": obs, "raw": raw, "alf_obs": obs, "alf_act": act, "alf_forced": forced})
-        detail = {"prompt": prompt, "raw": [raw], "alf_forced": forced}
+        detail = {"prompt": prompt, "raw": [raw], "alf_forced": forced, "alf_images": [k for k in idet.get("images", [])] if isinstance(idet, dict) else None}
         return (json.dumps(cmd) if cmd else raw), detail
 
     @staticmethod
