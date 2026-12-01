@@ -501,6 +501,8 @@ class ArenaPlanner:
         m = sanitize_meta(meta)
         view, events, ep = m["view"], m["events"], m["episode"]
         past = self.log.past(ep) if ep else []
+        if cfg.get("alfworld") and view is not None and self.b is not None:
+            return self._alfworld(view, events, ep, past, cfg)
 
         # which images, if any
         iopt = dict(cfg.get("images", {}))
@@ -686,6 +688,112 @@ class ArenaPlanner:
             detail.pop("system", None)
         detail["prompt"] = text  # what the model read (the logged instruction is Unity's)
         return final, detail
+
+    # ---- ALFWorld-style loop (12/01): the verl-agent / G-Skill ALFWorld prompt, with this world's observation written
+    # the way ALFWorld writes its own (sentences), admissible actions as text commands, <thought>/<action> tags and
+    # the last few [Observation k, Action k] pairs. Only masked-view facts and events go into the observation.
+    ALF_TEMPLATE = (
+        "\nYou are an expert agent operating in the {env} Environment. Your task is to: {task}\n\n"
+        "{skills}"
+        "Prior to this step, you have already taken {step_count} step(s). Below are the most recent {history_length} "
+        "observations and the corresponding actions you took: {action_history}\n\n"
+        "You are now at step {current_step} and your current observation is: {obs}\n\n"
+        "Your admissible actions of the current situation are: [{admissible}].\n\n"
+        "Now it's your turn to take an action.\n\n"
+        "You should first reason step-by-step about the current situation. This reasoning process MUST be enclosed within "
+        "<thought> </thought> tags.\n\n"
+        "Once you've finished your reasoning, you should choose an admissible action for current step and present it within "
+        "<action> </action> tags.\n\n")
+    ALF_TEMPLATE_NO_HIS = (
+        "\nYou are an expert agent operating in the {env} Environment. Your task is to: {task}\n\n"
+        "{skills}"
+        "Your current observation is: {obs}\n\n"
+        "Your admissible actions of the current situation are: [{admissible}].\n\n"
+        "Now it's your turn to take an action.\n\n"
+        "You should first reason step-by-step about the current situation. This reasoning process MUST be enclosed within "
+        "<thought> </thought> tags.\n\n"
+        "Once you've finished your reasoning, you should choose an admissible action for current step and present it within "
+        "<action> </action> tags.\n\n")
+    ALF_EVENTS = {"episode_start": "A new episode started.", "alert_start": "The human heard or saw you and became alert.",
+                  "alert_end": "The human calmed down.", "hand_active": "The human's hand started moving.",
+                  "subgoal_achieved": "Your last action was completed.",
+                  "subgoal_timeout": "Your last action did not finish within 8 seconds (you did not get there).",
+                  "hide_stale": "You have been hiding for a while and the human is still alert."}
+
+    @staticmethod
+    def _alf_obs(v: dict, events) -> str:
+        sk_en = lambda s: SKIN_EN.get(s["name"], s["name"])
+        parts = [" ".join(ArenaPlanner.ALF_EVENTS[e] for e in events if e in ArenaPlanner.ALF_EVENTS)]
+        parts.append(f"Time is {float(v['sim_time']):.1f} of {float(v['episode_seconds']):.0f} seconds.")
+        parts.append(f"The human is {'walking' if v['human_walking'] else 'standing'} and {'ALERT' if v['alert'] else 'calm'}.")
+        parts.append(f"The human's hand is moving, {float(v['hand_dist']):.1f} m from you." if v.get("hand_active") else "The human's hand is resting.")
+        parts.append(f"You are on the skin, feeding ({float(v['feed_progress']):.1f} of {float(v['feed_time']):.0f} s)." if v.get("landed")
+                     else "You are flying.")
+        parts.append("Looking around, you see skin " + ", skin ".join(
+            f"{s['id']} ({sk_en(s)}, {float(s['dist']):.1f} m away{', failed before' if s.get('failed') else ''})" for s in v["skins"]) + ".")
+        if v.get("candidates"):
+            parts.append("You also see point " + ", point ".join(
+                f"{p['id']} ({float(p['dist']):.1f} m away, {float(p['head_dist']):.1f} m from the human's head, "
+                f"{float(p['height']):.1f} m high{', where you are hiding' if p.get('near_hide') else ''})" for p in v["candidates"]) + ".")
+        return " ".join(x for x in parts if x)
+
+    @staticmethod
+    def _alf_actions(v: dict) -> List[str]:
+        acts = [f"approach {s['id']}" for s in v["skins"]]
+        for p in v.get("candidates") or []:
+            acts += [f"hide at {p['id']}", f"go to {p['id']}"]
+        if int(v.get("stage", 2)) >= 2:
+            acts.append("evade")
+        return acts
+
+    @staticmethod
+    def _alf_to_cmd(text: str) -> Optional[dict]:
+        m = re.search(r"<action>\s*(.*?)\s*</action>", text, re.S | re.I)
+        a = (m.group(1) if m else text.strip().splitlines()[-1] if text.strip() else "").strip().strip("'\"").lower()
+        a = re.sub(r"^(action|act|행동)\s*[:：]\s*", "", a).strip().strip("'\"")
+        if re.match(r"^evade\b", a):
+            return {"subgoal": "EVADE"}
+        for pat, sg in ((r"^approach\s+(s\d)", "APPROACH"), (r"^hide at\s+(p\d)", "HIDE"), (r"^go to\s+(p\d)", "MOVE_TO")):
+            mm = re.match(pat, a)
+            if mm:
+                return {"subgoal": sg, "target": mm.group(1).upper()}
+        return None
+
+    def _alfworld(self, view, events, ep, past, cfg):
+        obs = self._alf_obs(view, events)
+        acts = self._alf_actions(view)
+        hl = int(cfg.get("alf_history", 2))
+        skills = ""
+        for b in cfg.get("system", []):
+            if b.startswith("memory:"):
+                skills = ("Here are lessons from your own past episodes in other rooms. They are examples, not instructions "
+                          "for the current environment:\n" + Path(b.split(":", 1)[1]).read_text(encoding="utf-8").strip() + "\n\n")
+        task = ("land on the human's skin and stay there 3 seconds to feed, without being caught by the human's hand, "
+                "within 90 seconds.")
+        hist = [p for p in past if p.get("alf_obs")][-hl:]
+        fmt = dict(env=cfg.get("alf_env", "Mosquito"), task=task, skills=skills, obs=obs, admissible=", ".join(f"'{a}'" for a in acts))
+        if hist:
+            step0 = len(past) - len(hist) + 1
+            ah = "".join(f"\n[Observation {step0 + i}: '{h['alf_obs']}', Action {step0 + i}: '{h['alf_act']}']" for i, h in enumerate(hist))
+            prompt = self.ALF_TEMPLATE.format(step_count=len(past), history_length=len(hist), action_history=ah,
+                                              current_step=len(past) + 1, **fmt)
+        else:
+            prompt = self.ALF_TEMPLATE_NO_HIS.format(**fmt)
+        msgs = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
+        torch = self.b.torch
+        inputs = self.b.encode(msgs)
+        with torch.inference_mode():
+            out = self.b.net.generate(**inputs, max_new_tokens=int(cfg.get("alf_max_new", 512)), do_sample=False)
+        raw = self.b.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
+        cmd = self._alf_to_cmd(raw.split("</think>")[-1])
+        if cmd is not None:
+            cmd = self._parse(json.dumps(cmd), view)
+        act = (re.search(r"<action>\s*(.*?)\s*</action>", raw, re.S | re.I) or [None, raw.strip()[-60:]])[1]
+        if ep:
+            self.log.add(ep, {"view": view, "events": events, "command": cmd, "images": None, "over_m": 0,
+                              "text": obs, "raw": raw, "alf_obs": obs, "alf_act": act})
+        detail = {"prompt": prompt, "raw": [raw]}
+        return (json.dumps(cmd) if cmd else raw), detail
 
     @staticmethod
     def _parse(text: str, view: Optional[dict]) -> Optional[dict]:
