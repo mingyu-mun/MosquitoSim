@@ -620,6 +620,16 @@ class ArenaPlanner:
             raise ValueError(f"unknown decode mode {mode}")
 
         cmd = self._parse(final, view)
+        if cmd is None and cfg.get("lenient"):
+            # 12/01 (transfer study): read a plain-text command ("APPROACH S1", "EVADE") as well; logged as lenient so
+            # strict answer-format compliance can still be reported
+            mm = re.findall(r"\b(APPROACH|HIDE|MOVE_TO|EVADE)\b(?:\s*[(:]?\s*([SP]\d))?", (raw_all[-1] if raw_all else final) or "")
+            if mm:
+                sg, tg = mm[-1]
+                cmd = self._parse(json.dumps({"subgoal": sg, **({"target": tg} if tg else {})}), view)
+                if cmd is not None:
+                    detail["lenient"] = True
+                    final = json.dumps(cmd)
         if cmd is None and cfg.get("fallback") == "nearest" and view and view.get("skins"):
             skins = [s for s in view["skins"] if not s.get("failed")] or view["skins"]
             cmd = {"subgoal": "APPROACH", "target": min(skins, key=lambda s: s["dist"])["id"]}

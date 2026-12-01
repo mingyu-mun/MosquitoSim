@@ -160,6 +160,7 @@ def main() -> int:
     ap.add_argument("--build", default="", help="another player build (e.g. the one with the room render fix)")
     ap.add_argument("--model", default="", help="model folder for every job (e.g. the 8B)")
     ap.add_argument("--suffix", default="", help="added to every job name (several models in one output folder)")
+    ap.add_argument("--lenient", action="store_true", help="also accept plain-text commands (logged as lenient)")
     a = ap.parse_args()
     if a.list:
         for n, c in C.items():
@@ -181,6 +182,9 @@ def main() -> int:
                 j["model"] = a.model
             if a.suffix:
                 j["name"] = j["name"] + "__" + a.suffix
+            if a.lenient:
+                j["cfg"] = {**j["cfg"], "lenient": True, **({} if j["cfg"] else {"lang": "ko"})}
+                j["name"] = j["name"] + "__lenient"
             jobs.append(j)
     # slow decoders first so they do not end up alone at the end
     slow = lambda j: j["cfg"].get("decode", {}).get("mode", "greedy") != "greedy"
