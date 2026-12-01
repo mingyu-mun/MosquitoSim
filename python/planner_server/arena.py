@@ -646,7 +646,17 @@ class ArenaPlanner:
         if cmd is None and cfg.get("lenient"):
             # 12/01 (transfer study): read a plain-text command ("APPROACH S1", "EVADE") as well; logged as lenient so
             # strict answer-format compliance can still be reported
-            mm = re.findall(r"\b(APPROACH|HIDE|MOVE_TO|EVADE)\b(?:\s*[(:]?\s*([SP]\d))?", (raw_all[-1] if raw_all else final) or "")
+            src = (raw_all[-1] if raw_all else final) or ""
+            mm = []
+            # JSON with a decorated target ("S1 머리", "P3 (low)") or other keys around it
+            for js in _JSON_ALL.findall(src):
+                sgm = re.search(r"\b(APPROACH|HIDE|MOVE_TO|EVADE)\b", js)
+                tgm = re.search(r"\"target\"\s*:\s*\"\s*([SP]\d)", js)
+                if sgm:
+                    mm.append((sgm.group(1), tgm.group(1) if tgm else ""))
+            # plain text ("APPROACH S1", "HIDE(P3)", "EVADE")
+            if not mm:
+                mm = re.findall(r"\b(APPROACH|HIDE|MOVE_TO|EVADE)\b(?:\s*[(:]?\s*([SP]\d))?", src)
             if mm:
                 sg, tg = mm[-1]
                 cmd = self._parse(json.dumps({"subgoal": sg, **({"target": tg} if tg else {})}), view)
