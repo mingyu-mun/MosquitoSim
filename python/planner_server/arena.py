@@ -785,14 +785,41 @@ class ArenaPlanner:
         with torch.inference_mode():
             out = self.b.net.generate(**inputs, max_new_tokens=int(cfg.get("alf_max_new", 512)), do_sample=False)
         raw = self.b.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
+        forced = False
+        if cfg.get("alf_force", True) and not re.search(r"<action>.*?</action>", raw, re.S | re.I):
+            # The reasoning ran out of tokens or stopped at </thought>: keep it, close the thought, open <action> and let
+            # the model write only the action (verl-agent counts this as invalid; here it would hand the step to the
+            # fallback, so the score would measure formatting instead of decisions).
+            tok = getattr(self.b.processor, "tokenizer", self.b.processor)
+            ids = out[0]
+            stop = {t for t in (tok.eos_token_id, tok.pad_token_id) if t is not None}
+            n = ids.shape[0]
+            while n > inputs["input_ids"].shape[1] and int(ids[n - 1]) in stop:
+                n -= 1
+            body = raw.split("<action>")[0].rstrip()
+            closing = "\n" if "</thought>" in body else "\n</thought>\n"
+            if "<action>" in raw:  # an unclosed <action>: regenerate from the prompt + body
+                n = inputs["input_ids"].shape[1]
+                head = tok.encode(body + closing + "<action>", add_special_tokens=False)
+            else:
+                head = tok.encode(closing + "<action>", add_special_tokens=False)
+            suf = torch.tensor(head, dtype=ids.dtype, device=ids.device)
+            ids2 = torch.cat([ids[:n], suf]).unsqueeze(0)
+            with torch.inference_mode():
+                out2 = self.b.net.generate(input_ids=ids2, attention_mask=torch.ones_like(ids2), max_new_tokens=16,
+                                           do_sample=False)
+            tail = self.b.processor.batch_decode(out2[:, ids2.shape[1]:], skip_special_tokens=True)[0]
+            tail = tail.split("</action>")[0].strip().splitlines()[0] if tail.strip() else ""
+            raw = body + closing + "<action>" + tail + "</action>"
+            forced = True
         cmd = self._alf_to_cmd(raw.split("</think>")[-1])
         if cmd is not None:
             cmd = self._parse(json.dumps(cmd), view)
         act = (re.search(r"<action>\s*(.*?)\s*</action>", raw, re.S | re.I) or [None, raw.strip()[-60:]])[1]
         if ep:
             self.log.add(ep, {"view": view, "events": events, "command": cmd, "images": None, "over_m": 0,
-                              "text": obs, "raw": raw, "alf_obs": obs, "alf_act": act})
-        detail = {"prompt": prompt, "raw": [raw]}
+                              "text": obs, "raw": raw, "alf_obs": obs, "alf_act": act, "alf_forced": forced})
+        detail = {"prompt": prompt, "raw": [raw], "alf_forced": forced}
         return (json.dumps(cmd) if cmd else raw), detail
 
     @staticmethod
