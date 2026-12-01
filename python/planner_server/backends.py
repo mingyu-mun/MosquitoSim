@@ -52,13 +52,45 @@ class TransformersBackend:
         self.torch = torch
         self.model = model
         torch_dtype = "auto" if dtype == "auto" else getattr(torch, dtype)
-        # transformers >= 5 calls the argument dtype; 4.x calls it torch_dtype
-        try:
-            self.net = AutoModelForImageTextToText.from_pretrained(model, dtype=torch_dtype, device_map="auto")
-        except TypeError:
-            self.net = AutoModelForImageTextToText.from_pretrained(model, torch_dtype=torch_dtype, device_map="auto")
-        self.processor = AutoProcessor.from_pretrained(model)
+        # 12/01: text-only checkpoints (e.g. ALFWorld-trained LLMs) load as causal LMs; images are then dropped
+        import json as _json
+        from pathlib import Path as _P
+        cfg_path = _P(model) / "config.json"
+        cfg = _json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+        self.text_only = "vision_config" not in cfg and "visual" not in cfg
+        if self.text_only:
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+            self.net = AutoModelForCausalLM.from_pretrained(model, dtype=torch_dtype, device_map="auto")
+            self.processor = AutoTokenizer.from_pretrained(model)
+        else:
+            # transformers >= 5 calls the argument dtype; 4.x calls it torch_dtype
+            try:
+                self.net = AutoModelForImageTextToText.from_pretrained(model, dtype=torch_dtype, device_map="auto")
+            except TypeError:
+                self.net = AutoModelForImageTextToText.from_pretrained(model, torch_dtype=torch_dtype, device_map="auto")
+            self.processor = AutoProcessor.from_pretrained(model)
         self.net.eval()
+
+    def flatten(self, messages):
+        """Text-only models: message content as one string, images left out."""
+        if not self.text_only:
+            return messages
+        out = []
+        for m in messages:
+            c = m["content"]
+            if isinstance(c, list):
+                c = "\n".join(x["text"] for x in c if x.get("type") == "text")
+            out.append({"role": m["role"], "content": c})
+        return out
+
+    def encode(self, messages):
+        msgs = self.flatten(messages)
+        if self.text_only:
+            ids = self.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
+                                                     return_dict=True, return_tensors="pt")
+            return ids.to(self.net.device)
+        return self.processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True,
+                                                  return_tensors="pt").to(self.net.device)
 
     def memory(self) -> str:
         """GPU memory in use, for the server log and the self-test."""
@@ -69,10 +101,8 @@ class TransformersBackend:
                 f"peak {self.torch.cuda.max_memory_allocated() / gb:.1f} GB")
 
     def generate(self, instruction: str, images: Sequence[str], use_images: bool) -> str:
-        messages = chat_messages(instruction, images, use_images)
-        inputs = self.processor.apply_chat_template(
-            messages, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt"
-        ).to(self.net.device)
+        messages = chat_messages(instruction, images, use_images and not self.text_only)
+        inputs = self.encode(messages)
         with self.torch.inference_mode():
             out = self.net.generate(**inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=False)
         if self.torch.cuda.is_available():

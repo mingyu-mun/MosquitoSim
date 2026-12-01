@@ -445,8 +445,8 @@ class ArenaPlanner:
     def _gen(self, system: str, content: List[dict], max_new: int, sample: bool = False, temp: float = 0.7, n: int = 1) -> List[str]:
         torch = self.b.torch
         messages = [{"role": "system", "content": [{"type": "text", "text": system}]}] + self._history_turns +             [{"role": "user", "content": content}]
-        inputs = self.b.processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
-                                                      return_dict=True, return_tensors="pt").to(self.b.net.device)
+        inputs = self.b.encode(messages) if hasattr(self.b, "encode") else self.b.processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt").to(self.b.net.device)
         kw = dict(max_new_tokens=max_new)
         if sample:
             kw.update(do_sample=True, temperature=temp, top_p=0.95, num_return_sequences=n)
